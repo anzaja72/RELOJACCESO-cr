@@ -1,0 +1,29 @@
+# Segunda instancia de Reloj para el piloto de Costa Rica, junto al ambiente de pruebas de Colombia.
+# Es un proyecto Docker aparte (-p reloj-cr-piloto): su propio contenedor, su propio volumen de datos y sus
+# propios secretos. No comparte base de datos ni claves con ninguna otra instancia.
+# Uso (en el servidor, desde la carpeta del clon):  docker compose -p reloj-cr-piloto -f deploy/costarica/docker-compose.cr.yml --env-file .env.cr up -d --build
+services:
+  reloj-cr-piloto:
+    build:
+      context: ../..
+      args:
+        NEXT_PUBLIC_APP_COUNTRY: CR
+    container_name: reloj-cr-piloto
+    restart: unless-stopped
+    # Solo en el propio servidor: el proxy HTTPS (Caddy/Traefik/nginx) lo publica con su dirección.
+    ports:
+      - "127.0.0.1:${CR_PORT:-47322}:47321"
+    environment:
+      NEXT_PUBLIC_APP_COUNTRY: CR
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD en .env.cr}
+      SUPERVISOR_PIN: ${SUPERVISOR_PIN:?Defina SUPERVISOR_PIN en .env.cr}
+      TEMPLATE_KEY: ${TEMPLATE_KEY:?Defina TEMPLATE_KEY en .env.cr}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET en .env.cr}
+      DATA_DIR: /data
+      PORT: "47321"
+      HOSTNAME: 0.0.0.0
+    volumes:
+      - reloj-cr-piloto-data:/data
+
+volumes:
+  reloj-cr-piloto-data:

@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de usuarios Reloj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bone: #F5EBDC;
+  --paper: #FFF9F0;
+  --cocoa: #502314;
+  --cocoa-2: #6E3B26;
+  --cocoa-3: #8A5A44;
+  --scarlet: #D62300;
+  --scarlet-soft: #FBE3D9;
+  --olive: #424B08;
+  --olive-soft: #E7EAD2;
+  --amber-soft: #FBEFD0;
+  --line: rgba(80, 35, 20, 0.16);
+  --line-soft: rgba(80, 35, 20, 0.08);
+  --display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--cocoa);
+  font: 16px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--scarlet); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: 0.005em; }
+h4 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 28px 0 10px; color: var(--cocoa-2); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin: 4px 0; }
+li::marker { color: var(--scarlet); font-weight: 700; }
+code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.88em; background: var(--paper); border: 1px solid var(--line-soft); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.ui { font-weight: 700; color: var(--cocoa); background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 7px; padding: 0 7px; font-size: 0.9em; white-space: nowrap; }
+
+/* ---------- barra superior ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--cocoa); color: var(--bone);
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 24px;
+}
+.topbar strong { font-family: var(--display); font-weight: 400; font-size: 20px; white-space: nowrap; }
+.topbar nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a {
+  color: var(--bone); text-decoration: none; font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap; border: 1px solid rgba(245,235,220,0.25);
+}
+.topbar nav a:hover { background: var(--scarlet); border-color: var(--scarlet); }
+
+/* ---------- portada ---------- */
+.cover {
+  background: var(--scarlet); color: var(--bone);
+  padding: 72px 24px 64px; position: relative; overflow: hidden;
+}
+.cover::after {
+  content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px;
+  border-radius: 50%; background: rgba(245,235,220,0.10);
+}
+.cover-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+.cover h1 { font-size: clamp(40px, 7vw, 76px); margin: 14px 0 18px; }
+.cover p { font-size: 18px; max-width: 640px; opacity: 0.95; }
+.cover-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.cover-meta span { background: rgba(80,35,20,0.28); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+/* ---------- contenido ---------- */
+main { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+section.block { padding-top: 56px; }
+.section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+.section-head .num { font-family: var(--display); color: var(--scarlet); font-size: 22px; }
+.section-head h2 { font-size: clamp(28px, 4.4vw, 40px); }
+.lead { font-size: 18px; color: var(--cocoa-2); max-width: 720px; }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+
+/* tarjetas de perfil en el índice */
+.who { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+.who a {
+  display: block; text-decoration: none; color: var(--cocoa);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+  transition: transform .12s ease, border-color .12s ease;
+}
+.who a:hover { transform: translateY(-2px); border-color: var(--scarlet); }
+.who .ico { font-size: 26px; line-height: 1; }
+.who b { display: block; font-family: var(--display); font-weight: 400; font-size: 19px; margin: 8px 0 4px; }
+.who small { color: var(--cocoa-3); font-size: 13px; line-height: 1.4; display: block; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cocoa-2); background: var(--bone); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.table-wrap table th:first-child, .table-wrap table td:first-child { position: sticky; left: 0; background: inherit; }
+.table-wrap tbody tr { background: var(--paper); }
+.matrix td:not(:first-child), .matrix th:not(:first-child) { text-align: center; white-space: nowrap; }
+.matrix td:first-child { min-width: 220px; }
+.y, .v, .n { display: inline-block; min-width: 38px; border-radius: 999px; font-size: 12px; font-weight: 700; padding: 2px 8px; }
+.y { background: var(--olive-soft); color: var(--olive); }
+.v { background: var(--amber-soft); color: #7A4A00; }
+.n { color: var(--cocoa-3); opacity: 0.6; }
+
+/* ciclo semanal */
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; counter-reset: step; margin-top: 18px; }
+.flow div {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px 14px; position: relative;
+}
+.flow div::before {
+  counter-increment: step; content: counter(step);
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--scarlet); color: var(--bone); font-weight: 700; font-size: 14px; margin-bottom: 10px;
+}
+.flow b { display: block; font-size: 15px; margin-bottom: 4px; }
+.flow small { display: block; font-size: 13px; color: var(--cocoa-2); line-height: 1.45; }
+.flow em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--scarlet); }
+
+/* glosario */
+dl.gloss { display: grid; grid-template-columns: 200px 1fr; gap: 0; margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--paper); }
+dl.gloss dt, dl.gloss dd { margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
+dl.gloss dt { font-weight: 700; background: var(--bone); }
+dl.gloss dt:last-of-type, dl.gloss dd:last-of-type { border-bottom: 0; }
+
+/* capítulos de perfil */
+.profile { margin-top: 72px; }
+.profile-head {
+  background: var(--cocoa); color: var(--bone); border-radius: 22px; padding: 28px 28px 24px;
+  display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+}
+.profile-head .badge {
+  width: 72px; height: 72px; border-radius: 20px; background: var(--scarlet);
+  display: grid; place-items: center; font-size: 36px;
+}
+.profile-head .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; opacity: .75; }
+.profile-head h2 { font-size: clamp(30px, 4.6vw, 44px); margin: 4px 0 6px; }
+.profile-head p { margin: 0; opacity: .9; max-width: 640px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 14px 0 0; }
+.facts div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.facts span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cocoa-3); }
+.facts b { font-size: 15px; overflow-wrap: anywhere; }
+
+.screens { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.screens div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.screens b { display: block; font-size: 15px; }
+.screens small { color: var(--cocoa-2); font-size: 13.5px; line-height: 1.45; display: block; margin-top: 2px; }
+
+details.task { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; margin: 10px 0; }
+details.task > summary {
+  cursor: pointer; list-style: none; padding: 16px 20px; font-weight: 700; font-size: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+details.task > summary::-webkit-details-marker { display: none; }
+details.task > summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--scarlet); font-weight: 400; line-height: 1; }
+details.task[open] > summary::after { content: "–"; }
+details.task > summary .when { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--scarlet); background: var(--scarlet-soft); padding: 3px 9px; border-radius: 999px; }
+details.task .body { padding: 0 22px 18px; border-top: 1px dashed var(--line); }
+details.task .body > :first-child { margin-top: 16px; }
+ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 40px; margin: 10px 0; }
+ol.steps > li::before {
+  content: counter(s); position: absolute; left: 0; top: 0;
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--scarlet); color: var(--scarlet);
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+}
+
+.note { border-left: 4px solid var(--scarlet); background: var(--scarlet-soft); padding: 12px 16px; border-radius: 0 12px 12px 0; margin: 14px 0; font-size: 15px; }
+.note.ok { border-color: var(--olive); background: var(--olive-soft); }
+.note.info { border-color: var(--cocoa-3); background: var(--paper); }
+.note b:first-child { display: block; margin-bottom: 2px; }
+
+.cant { display: grid; grid-template-columns: 1fr auto; gap: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--paper); }
+.cant div { padding: 10px 16px; border-bottom: 1px solid var(--line-soft); font-size: 15px; }
+.cant div:nth-child(even) { color: var(--cocoa-2); font-size: 14px; text-align: right; }
+.cant div:nth-last-child(-n+2) { border-bottom: 0; }
+
+.say { display: grid; gap: 8px; }
+.say p { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 15px; max-width: 640px; }
+.say p::before { content: "🗣 "; }
+
+.kiosk-demo { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+.kiosk-demo span { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 8px; text-align: center; font-weight: 700; font-size: 14px; }
+.kiosk-demo span.out { color: var(--scarlet); }
+.kiosk-demo small { display: block; font-weight: 500; font-size: 12px; color: var(--cocoa-3); margin-top: 2px; }
+
+/* capturas */
+figure.shot { margin: 18px 0 8px; }
+figure.shot a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 28px -14px rgba(80,35,20,.35); background: #fff; }
+figure.shot img { display: block; width: 100%; height: auto; }
+figure.shot figcaption { font-size: 13.5px; color: var(--cocoa-2); margin-top: 8px; line-height: 1.45; }
+figure.shot figcaption b { color: var(--cocoa); }
+
+/* descargas de skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.skill { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; }
+.skill-top { display: flex; gap: 10px; align-items: center; }
+.skill-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--bone); display: grid; place-items: center; font-size: 20px; flex: none; }
+.skill-top b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+.skill-top small { color: var(--scarlet); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.skill p { font-size: 14px; color: var(--cocoa-2); margin: 10px 0 14px; flex: 1; line-height: 1.5; }
+.skill-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dl { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 14px; padding: 9px 8px; border-radius: 10px; background: var(--scarlet); color: var(--bone); }
+.dl:hover { background: var(--cocoa); }
+.dl.alt { background: #fff; color: var(--cocoa); border: 1px solid var(--line); }
+.dl.alt:hover { border-color: var(--cocoa); background: #fff; }
+.dl small { font-weight: 500; opacity: .8; }
+.grid-2 > details.task { margin: 0; }
+
+footer { max-width: 960px; margin: 0 auto; padding: 24px; font-size: 13px; color: var(--cocoa-3); border-top: 1px solid var(--line); }
+
+@media (max-width: 820px) {
+  .who { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .flow { grid-template-columns: 1fr; }
+  .grid-3, .facts { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar { padding: 10px 16px; }
+  .topbar strong { display: none; }
+  .cover { padding: 48px 16px 44px; }
+  main { padding: 0 16px 64px; }
+  .grid-2, .screens, .skills { grid-template-columns: 1fr; }
+  .profile-head { grid-template-columns: 1fr; padding: 22px; }
+  .profile-head .badge { width: 56px; height: 56px; font-size: 28px; border-radius: 16px; }
+  dl.gloss { grid-template-columns: 1fr; }
+  dl.gloss dt { border-bottom: 0; padding-bottom: 2px; }
+  dl.gloss dd { padding-top: 2px; }
+  .kiosk-demo { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  details.task > summary { padding: 14px 16px; flex-wrap: wrap; }
+  details.task .body { padding: 0 16px 16px; }
+  .cant { grid-template-columns: 1fr; }
+  .cant div:nth-child(odd) { border-bottom: 0; padding-bottom: 0; }
+  .cant div:nth-child(even) { text-align: left; }
+  figure.shot figcaption::after { content: " Toque la imagen para ampliarla."; color: var(--cocoa-3); }
+}
+@media print {
+  @page { margin: 16mm 14mm; }
+  body { background: #fff; font-size: 11pt; }
+  .topbar { display: none; }
+  .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 40px 28px; }
+  .profile { break-before: page; margin-top: 0; }
+  .profile-head, .flow div::before, .y, .v, .badge, th, dl.gloss dt, .note { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  details.task { break-inside: auto; }
+  details.task:not([open]) > .body { display: block; }
+  figure.shot { break-inside: avoid; }
+  figure.shot a { box-shadow: none; }
+  details.task > summary::after { content: ""; }
+  .table-wrap { overflow: visible; }
+  a { color: var(--cocoa); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <strong>Reloj · Manual</strong>
+  <nav aria-label="Perfiles">
+    <a href="#basicos">Lo básico</a>
+    <a href="#diciembre">Novedades dic.</a>
+    <a href="#permisos">Permisos</a>
+    <a href="#colaborador">Colaborador</a>
+    <a href="#kiosco">Kiosco</a>
+    <a href="#coordinador">Coordinador</a>
+    <a href="#gerente">Gerente de tienda</a>
+    <a href="#regional">Gerente de zona</a>
+    <a href="#rrhh">RR. HH.</a>
+    <a href="#auditor">Auditor</a>
+    <a href="#superadmin">Superadmin</a>
+    <a href="#claude">Con Claude</a>
+    <a href="#descargas">Skills</a>
+    <a href="#problemas">Si algo falla</a>
+  </nav>
+</header>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="eyebrow">Manual de usuarios · Piloto Barranquilla</div>
+    <h1>Reloj, paso a paso para cada perfil</h1>
+    <p>Cómo marcar, programar turnos, aprobar, liquidar horas y revisar, explicado para quien lo hace. Busque su perfil y siga sus pasos.</p>
+    <div class="cover-meta">
+      <span>Alto Prado (AP)</span>
+      <span>Buenavista (BV)</span>
+      <span>Región Caribe</span>
+      <span>Versión diciembre 2026</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- =================== 1. LO BÁSICO =================== -->
+<section class="block" id="basicos">
+  <div class="section-head"><span class="num">01</span><h2>Lo básico</h2></div>
+  <p class="lead">Reloj registra cuándo entra, sale y almuerza cada persona, con reconocimiento de rostro en una tablet de la tienda. Con esas marcas y el cronograma aprobado calcula llegadas tarde, almuerzos excedidos y horas para nómina.</p>
+
+  <div class="note info"><b>Sobre las imágenes</b> Las capturas de este manual son de una copia de prueba con personas ficticias (marcadas «demo»). Su pantalla mostrará su tienda y su gente.</div>
+
+  <h4>¿Cuál es su perfil?</h4>
+  <div class="who">
+    <a href="#colaborador"><span class="ico">🍔</span><b>Colaborador</b><small>Trabaja en tienda. Solo marca en la tablet; no tiene usuario.</small></a>
+    <a href="#kiosco"><span class="ico">📱</span><b>Kiosco</b><small>El usuario de la tablet de la tienda.</small></a>
+    <a href="#coordinador"><span class="ico">🧑‍🍳</span><b>Coordinador</b><small>Apoya la operación diaria de una tienda.</small></a>
+    <a href="#gerente"><span class="ico">🏪</span><b>Gerente de tienda</b><small>Arma el cronograma de su tienda y lo envía.</small></a>
+    <a href="#regional"><span class="ico">🗺️</span><b>Gerente de zona</b><small>Aprueba cronogramas y autoriza excepciones de su región.</small></a>
+    <a href="#rrhh"><span class="ico">🗂️</span><b>Recursos Humanos</b><small>Fichas de personas, novedades y horas para nómina.</small></a>
+    <a href="#auditor"><span class="ico">🔎</span><b>Auditor</b><small>Consulta todo, no cambia nada.</small></a>
+    <a href="#superadmin"><span class="ico">⚙️</span><b>Superadmin</b><small>Administra el sistema completo.</small></a>
+  </div>
+
+  <h4>Direcciones</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Para qué</th><th>Dirección</th><th>Quién</th></tr></thead>
+      <tbody>
+        <tr><td>La aplicación</td><td><code>https://reloj.leia-softwarelab.tech</code></td><td>Todos los perfiles con usuario, menos kiosco</td></tr>
+        <tr><td>La tablet de marcación</td><td><code>https://reloj.leia-softwarelab.tech/kiosco</code><br><small>con «c» y en minúsculas</small></td><td>Kiosco de cada tienda</td></tr>
+        <tr><td>Consulta del colaborador (celular)</td><td><code>https://reloj.leia-softwarelab.tech/colaborador</code></td><td>Colaboradores, con su cédula y un PIN</td></tr>
+        <tr><td>Conector para Claude o ChatGPT</td><td><code>https://timermcp.leia-softwarelab.tech/mcp</code></td><td>Todos los perfiles con usuario, menos kiosco</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Entrar a la aplicación</h4>
+  <ol class="steps">
+    <li>Abra la dirección de la aplicación en el computador o en el celular.</li>
+    <li>Pulse <b>Personal administrativo</b>, escriba su correo de Reloj y su contraseña, y pulse <span class="ui">Entrar</span>.</li>
+    <li>A la izquierda (o arriba en el celular) está el menú. Debajo aparece su <b>alcance</b>: las tiendas que usted puede ver. Si una tienda no aparece, no está a su cargo.</li>
+  </ol>
+  <figure class="shot"><a href="img/login.jpg" target="_blank" rel="noopener"><img src="img/login.jpg" width="1600" height="950" alt="Pantalla de entrada" loading="lazy"></a><figcaption><b>Pantalla de entrada.</b> Correo y contraseña; el código TOTP solo si su usuario lo tiene activado.</figcaption></figure>
+  <div class="note info"><b>Bueno saber</b>
+    La sesión dura 12 horas; después la app pide entrar de nuevo. Si se equivoca varias veces con la contraseña, espere un minuto: la app limita los intentos para proteger las cuentas. Si la olvida, pídala al administrador; la app no envía correos de recuperación.</div>
+  <div class="note info"><b>Cada perfil ve su menú</b>
+    El menú muestra solo las pantallas de su perfil, agrupadas en Operación, Personal, Administración y Parametrización de nómina. Si abre una dirección que no le corresponde, la app lo devuelve a Inicio. No es un error.</div>
+
+  <h4>Cómo fluye la semana</h4>
+  <div class="flow">
+    <div><em>Gerente de tienda</em><b>Arma el cronograma</b><small>Turnos, descansos y novedades de cada persona. Lo envía.</small></div>
+    <div><em>Gerente de zona</em><b>Revisa y aprueba</b><small>O lo devuelve con observaciones para corregir.</small></div>
+    <div><em>Colaboradores</em><b>Marcan en la tablet</b><small>Entrada, salida y regreso de almuerzo, y salida.</small></div>
+    <div><em>Reloj</em><b>Compara</b><small>Marcas contra el turno aprobado: tardanzas, almuerzo, horas.</small></div>
+    <div><em>RR. HH.</em><b>Cierra el periodo</b><small>Horas por tipo para nómina y novedades del periodo.</small></div>
+  </div>
+  <div class="note"><b>La regla más importante</b>
+    Reloj solo mide llegadas tarde, almuerzos y horas programadas contra un cronograma <b>aprobado</b>. Si la semana de una tienda queda en borrador o enviada sin aprobar, la app registra las marcas, pero no tiene contra qué compararlas.</div>
+
+  <h4>Palabras que verá en la app</h4>
+  <dl class="gloss">
+    <dt>Cronograma</dt><dd>La programación semanal de turnos de una tienda, de lunes a domingo. Pasa por estos estados: <b>borrador</b> (se está armando), <b>enviado</b> (espera al gerente de zona), <b>aprobado</b> (vigente), <b>devuelto</b> (con observaciones para corregir) y <b>sustituido</b> (lo reemplazó una versión nueva).</dd>
+    <dt>Turno</dt><dd>Hora de entrada, hora de salida y minutos de almuerzo de un día. Un turno puede cruzar la medianoche: 20:00 a 04:00 es un solo turno.</dd>
+    <dt>Responsable de turno</dt><dd>Gerente o coordinador. Siempre debe haber uno en tienda mientras está abierta.</dd>
+    <dt>Franja sin responsable</dt><dd>Horas del día en que la tienda abre y no hay gerente ni coordinador en turno.</dd>
+    <dt>Novedad</dt><dd>Vacaciones, incapacidad, capacitación, licencia o retiro. La <b>programada</b> se registra con anticipación. La <b>urgente</b> pasa el mismo día, exige causa y la aprueba el gerente de zona.</dd>
+    <dt>Excepción del día</dt><dd>Un ajuste puntual de asistencia: justificado (por ejemplo, una cita médica), franco o no labora, o cambio de turno.</dd>
+    <dt>Enrolar</dt><dd>Registrar el rostro de un colaborador para que la tablet lo reconozca. Requiere su consentimiento.</dd>
+    <dt>Acceso</dt><dd>Permiso para que un colaborador marque en otra tienda de la región, además de la suya.</dd>
+    <dt>Movilidad</dt><dd>Préstamo de un colaborador a otra tienda por unos días: cobertura, capacitación o apoyo. No cambia su tienda base.</dd>
+    <dt>Llegada tarde</dt><dd>Entrada después de la hora del turno aprobado, con 10 minutos de gracia.</dd>
+    <dt>Almuerzo excedido</dt><dd>El tiempo entre «Salida almuerzo» y «Entrada almuerzo» supera los minutos de almuerzo del turno.</dd>
+    <dt>Respaldo PIN</dt><dd>Marcación excepcional cuando la tablet no reconoce a alguien. La autoriza un supervisor con su PIN y un motivo, y queda en la auditoría.</dd>
+  </dl>
+
+  <h4>Usuarios del piloto</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Perfil</th><th>Usuario</th><th>Qué tiendas ve</th></tr></thead>
+      <tbody>
+        <tr><td>Superadmin</td><td><code>admin@reloj.cr</code></td><td>Todo el sistema</td></tr>
+        <tr><td>Gerente de zona</td><td><code>regional.caribe@reloj.cr</code></td><td>Región Caribe: AP y BV</td></tr>
+        <tr><td>Gerente de tienda</td><td><code>gerente.ap@reloj.cr</code></td><td>Solo Alto Prado</td></tr>
+        <tr><td>Gerente de tienda</td><td><code>gerente.bv@reloj.cr</code></td><td>Solo Buenavista</td></tr>
+        <tr><td>Coordinador</td><td><code>coordinador.ap@reloj.cr</code></td><td>Solo Alto Prado</td></tr>
+        <tr><td>Recursos Humanos</td><td><code>rrhh@reloj.cr</code></td><td>Todas las tiendas</td></tr>
+        <tr><td>Auditor</td><td><code>auditor.prueba@reloj.cr</code></td><td>Todas, solo lectura</td></tr>
+        <tr><td>Kiosco</td><td><code>kiosco.ap@reloj.cr</code> · <code>kiosco.bv@reloj.cr</code></td><td>La tablet de su tienda</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:10px;font-size:14px;color:var(--cocoa-3)">Las contraseñas las entrega el administrador a cada persona; no se escriben en este manual. El superadmin los crea en la app: <b>Ajustes del sistema › Gestión de usuarios</b>.</p>
+</section>
+
+<!-- =================== NOVEDADES DICIEMBRE =================== -->
+<section class="block" id="diciembre">
+  <div class="section-head"><span class="num">★</span><h2>Qué cambió en diciembre</h2></div>
+  <p class="lead">Desde el 11 de diciembre de 2026 la app tiene un diseño nuevo y RR. HH. maneja la nómina de la quincena. Lo principal:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tema</th><th>Cómo es ahora</th><th>Para</th></tr></thead>
+    <tbody>
+      <tr><td><b>Menú</b></td><td>Barra de iconos con grupos: Inicio, Operación, Personal, Administración, Parametrización de nómina y Asistente IA. Cada perfil ve solo lo suyo; una pantalla ajena vuelve a Inicio.</td><td>Todos</td></tr>
+      <tr><td><b>Nombres de pantallas</b></td><td>Personas → <b>Colaboradores</b> · Planificador → <b>Turnos</b> · Operación → <b>Marcaciones</b> · Horas → <b>Horas laboradas</b> · Enrolar → <b>Enrolamiento biométrico</b> · Estructura → <b>Tiendas</b> y <b>Dispositivos</b>. El gerente regional se llama <b>gerente de zona</b>.</td><td>Todos</td></tr>
+      <tr><td><b>Colaboradores</b></td><td>Tabla con filtros y ficha en 4 pasos con los campos del maestro de nómina. La cédula repetida dice en qué ficha está.</td><td>RR. HH.</td></tr>
+      <tr><td><b>Carga del maestro</b></td><td>El Excel de personal activo se carga desde el asistente: actualiza a quien existe y crea a quien falta.</td><td>RR. HH.</td></tr>
+      <tr><td><b>Nómina de la quincena</b></td><td>Consolidado de horas con el archivo plano para Siesa y el cálculo detallado; marcas redondeadas a la media hora. Nadie ve salarios ni valores en pesos.</td><td>RR. HH.</td></tr>
+      <tr><td><b>Correcciones de marcas</b></td><td>Solo RR. HH.: la hora dentro del mismo día, con motivo, y marcas faltantes. Cada marca muestra su historial.</td><td>RR. HH. · gerentes</td></tr>
+      <tr><td><b>Novedades</b></td><td>Filtros por tipo, fechas y texto; Aprobar en la fila; «nueva entrada fuera de turno» la aprueban el gerente de tienda o RR. HH.</td><td>Gerentes · RR. HH.</td></tr>
+      <tr><td><b>Turnos</b></td><td>Gerencia y coordinación aparte con cobertura por día, navegación por semana e historial de versiones. Una semana aprobada queda cerrada: la corrige RR. HH.</td><td>Gerentes · RR. HH.</td></tr>
+      <tr><td><b>Horario de tienda</b></td><td>Apertura y cierre por día de la semana, con fecha de vigencia.</td><td>Gerente de zona · RR. HH.</td></tr>
+      <tr><td><b>Usuarios</b></td><td>El superadmin crea usuarios, les pone contraseña nueva y los desactiva desde <b>Ajustes del sistema › Gestión de usuarios</b>.</td><td>Superadmin</td></tr>
+      <tr><td><b>Dispositivos</b></td><td>Renombrar tablets, ver su IP pública y, el superadmin, cambiar la contraseña del kiosco de la tienda.</td><td>Gerente de zona · superadmin</td></tr>
+      <tr><td><b>Enrolamiento</b></td><td>Búsqueda por cédula, primero los no enrolados; exige las 3 muestras. La cámara se ve en espejo.</td><td>Gerentes · coordinadores</td></tr>
+      <tr><td><b>Skills</b></td><td>Nueve skills nuevas de productividad (SPLH, TPLH, Labor %, horas ideales, cobertura por franja, fuga de horas, puente de variación, punto de equilibrio y costo primo). Las seis de operación se actualizaron: descárguelas de nuevo (<a href="#descargas">Skills</a>).</td><td>Gerentes · RR. HH. · Finanzas</td></tr>
+      <tr><td><b>Colaborador</b></td><td>Consulta sus marcas, su malla y su puntualidad en <code>/colaborador</code> con su cédula y un PIN que le da su gerente o RR. HH.</td><td>Colaboradores</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note ok"><b>Recursos Humanos</b>Su capítulo está actualizado con las pantallas nuevas, y el manual completo paso a paso está en <a href="Manual-RRHH-Reloj.pdf" download>PDF</a>.</div>
+  <div class="note info"><b>Sobre las capturas de otros perfiles</b>Las capturas de los capítulos de colaborador, kiosco, coordinador, gerentes, auditor y superadmin son de noviembre: las pantallas cambiaron de diseño y de nombre (tabla de arriba), pero los pasos siguen siendo los mismos salvo donde el texto ya lo indica.</div>
+</section>
+
+<!-- =================== 2. PERMISOS =================== -->
+<section class="block" id="permisos">
+  <div class="section-head"><span class="num">02</span><h2>Qué puede hacer cada perfil</h2></div>
+  <p class="lead">Cada perfil hace solo lo de su rol y solo en sus tiendas. La app vuelve a comprobar el permiso en cada acción, también cuando se trabaja con Claude o ChatGPT.</p>
+  <p><span class="y">Sí</span> puede hacerlo · <span class="v">Ver</span> solo consulta · <span class="n">—</span> no puede</p>
+  <div class="table-wrap">
+    <table class="matrix">
+      <thead><tr><th>Acción</th><th>Kiosco</th><th>Coord.</th><th>Gerente</th><th>G. de zona</th><th>RR. HH.</th><th>Auditor</th><th>Superadmin</th></tr></thead>
+      <tbody>
+        <tr><td>Marcar en la tablet (los colaboradores)</td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td></tr>
+        <tr><td>Agregar tablets a una tienda</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Activar una tablet en /kiosco (con el usuario kiosco)</td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td></tr>
+        <tr><td>Revocar una tablet</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Enrolar rostros</td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Ver marcaciones y asistencia</td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="v">Ver</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Registrar excepciones del día</td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Corregir o agregar marcaciones (mismo día, con motivo)</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Ver el cronograma</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="v">Ver</span></td><td><span class="v">Ver</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Corregir una semana aprobada (cerrada) o días pasados</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Armar y enviar el cronograma</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Aprobar o devolver el cronograma</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Registrar novedades</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="v">Ver</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Aprobar novedades urgentes, programadas y horas adicionales</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Aprobar una «nueva entrada fuera de turno»</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Autorizar accesos y movilidad entre tiendas</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Control de horas</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="v">Ver</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Crear, editar, trasladar o retirar personas</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Consolidado de horas y archivo de nómina para Siesa</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Ver salarios o valores en pesos</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td></tr>
+        <tr><td>Configurar tipos de jornada</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Expediente del colaborador en PDF</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="v">Ver</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Historial de auditoría</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="v">Ver</span></td><td><span class="v">Ver</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Crear regiones y tiendas, ajustes globales</td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="n">—</span></td><td><span class="y">Sí</span></td></tr>
+        <tr><td>Trabajar con Claude o ChatGPT</td><td><span class="n">—</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- =================== COLABORADOR =================== -->
+<section class="profile" id="colaborador">
+  <div class="profile-head">
+    <div class="badge">🍔</div>
+    <div>
+      <div class="tag">Perfil · Sin usuario</div>
+      <h2>Colaborador de tienda</h2>
+      <p>Usted no necesita usuario ni contraseña. Solo marca con su rostro en la tablet de la tienda, cuatro veces al día.</p>
+    </div>
+  </div>
+
+  <h4>Antes del primer día</h4>
+  <p>Su gerente o coordinador lo <b>enrola</b>: le toma tres fotos del rostro en la app y le pide su consentimiento para usar sus datos biométricos (Ley 1581 de 2012). Sin ese paso la tablet no lo reconoce.</p>
+
+  <h4>Sus cuatro marcas</h4>
+  <div class="kiosk-demo">
+    <span>→ Entrada<small>al llegar</small></span>
+    <span class="out">🍴 Salida almuerzo<small>al salir a almorzar</small></span>
+    <span>🍴 Entrada almuerzo<small>al volver</small></span>
+    <span class="out">← Salida<small>al terminar</small></span>
+  </div>
+  <ol class="steps">
+    <li>Párese frente a la tablet y ponga el rostro dentro del óvalo. Quítese gorra o tapabocas si los tiene puestos.</li>
+    <li>Cuando aparezca el recuadro verde sobre su cara, pulse el botón que corresponde.</li>
+    <li>La pantalla muestra su nombre, la marca, la fecha, la hora y la tienda. Si dice otro nombre, avise de inmediato a su coordinador o gerente.</li>
+  </ol>
+  <figure class="shot"><a href="img/kiosco-marcar.jpg" target="_blank" rel="noopener"><img src="img/kiosco-marcar.jpg" width="1600" height="1075" alt="La tablet lista para marcar" loading="lazy"></a><figcaption><b>La tablet lista para marcar.</b> Arriba, la tienda y «En línea». Debajo de la cámara, los cuatro botones. En la tablet verá su cara en el óvalo; la copia de prueba muestra un patrón verde porque no tiene cámara real.</figcaption></figure>
+  <div class="note info"><b>Si pulsa dos veces</b>
+    La tablet ignora una segunda marca igual dentro de los siguientes 45 segundos. No hace falta volver a marcar.</div>
+  <div class="note info"><b>Si al volver del almuerzo pulsa «Entrada»</b>
+    Reloj la registra igual como «Entrada almuerzo», porque ya había salido a almorzar.</div>
+
+  <h4>Cómo se mide su día</h4>
+  <ul>
+    <li><b>Llegada tarde:</b> cuenta si su Entrada es más de 10 minutos después de la hora de su turno aprobado.</li>
+    <li><b>Almuerzo:</b> se compara el tiempo entre sus dos marcas de almuerzo con los minutos que tenía programados (normalmente 30).</li>
+    <li><b>Horas trabajadas:</b> de Entrada a Salida, menos el almuerzo. El trabajo después de las 19:00 cuenta como nocturno.</li>
+  </ul>
+
+  <h4>Si algo sale mal</h4>
+  <div class="cant">
+    <div>La tablet no lo reconoce</div><div>Pida al coordinador o gerente la marcación con PIN de supervisor.</div>
+    <div>Olvidó marcar</div><div>Avise el mismo día a su coordinador o gerente; RR. HH. registra la marca que falta con un motivo.</div>
+    <div>Lo enviaron a otra tienda</div><div>Marque en la tablet de esa tienda. El gerente de zona debe haberlo autorizado antes.</div>
+    <div>No hay internet</div><div>Marque normal: la tablet guarda la marca y la envía cuando vuelve la conexión.</div>
+  </div>
+</section>
+
+<!-- =================== KIOSCO =================== -->
+<section class="profile" id="kiosco">
+  <div class="profile-head">
+    <div class="badge">📱</div>
+    <div>
+      <div class="tag">Perfil · Tablet de la tienda</div>
+      <h2>Kiosco</h2>
+      <p>Un usuario por tienda que solo sirve para activar la tablet de marcación. Una vez activa, la tablet muestra únicamente la cámara y los cuatro botones.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuarios del piloto</span><b>kiosco.ap@reloj.cr · kiosco.bv@reloj.cr</b></div>
+    <div><span>Dirección</span><b>/kiosco</b></div>
+    <div><span>Quién lo maneja</span><b>Gerente o coordinador de la tienda</b></div>
+  </div>
+
+  <details class="task" open>
+    <summary>Activar la tablet <span class="when">Una sola vez</span></summary>
+    <div class="body">
+      <div class="note info"><b>Antes de empezar</b>
+        El superadmin debe haber agregado la tablet a la tienda en <b>Tiendas</b>. Si no lo ha hecho, al activar aparece «Esta tienda no tiene tablets creadas».</div>
+      <ol class="steps">
+        <li>En la tablet, abra Chrome y vaya a <code>https://reloj.leia-softwarelab.tech/kiosco</code> (con «c» y en minúsculas). Esta dirección no aparece en el menú de la app: escríbala.</li>
+        <li>En <b>Tienda</b> escriba el código o el nombre: <code>AP</code> o <code>Alto Prado</code>.</li>
+        <li>En <b>Contraseña del kiosco</b> escriba la contraseña que le entregó el administrador y pulse <span class="ui">Activar kiosco</span>.</li>
+        <li>Cuando el navegador pregunte, pulse <span class="ui">Permitir</span> para usar la cámara.</li>
+        <li>Espere a que abajo a la izquierda diga <b>Modelos listos</b>. La tablet ya puede marcar.</li>
+      </ol>
+      <figure class="shot"><a href="img/kiosco-activar.jpg" target="_blank" rel="noopener"><img src="img/kiosco-activar.jpg" width="1600" height="950" alt="Activación del kiosco" loading="lazy"></a><figcaption><b>Activación del kiosco.</b> Tienda (código o nombre) y la contraseña del kiosco. Se hace una sola vez por tablet.</figcaption></figure>
+      <div class="note ok"><b>Queda en modo tienda</b>
+        Aunque se recargue o se apague, la tablet vuelve sola a la pantalla de marcación. No muestra menú ni datos de la app.</div>
+      <div class="note info"><b>Recomendaciones de instalación</b>
+        Fije la tablet a la altura de la cara, con luz de frente y no a contraluz. Déjela conectada a la corriente. En Chrome use «Agregar a la pantalla principal» para abrirla a pantalla completa.</div>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Marcación con PIN de supervisor <span class="when">Excepción</span></summary>
+    <div class="body">
+      <p>Cuando la tablet no reconoce a alguien (rostro sin enrolar, mala luz, cámara dañada), un supervisor puede registrar la marca:</p>
+      <ol class="steps">
+        <li>Pulse <span class="ui">Respaldo PIN supervisor</span>.</li>
+        <li>Elija el <b>tipo de evento</b> (Entrada, Salida, etc.) y al <b>colaborador</b>.</li>
+        <li>Escriba el <b>motivo</b> y el <b>PIN de supervisor</b>, y pulse <span class="ui">Autorizar marcación</span>.</li>
+      </ol>
+      <figure class="shot"><a href="img/kiosco-pin.jpg" target="_blank" rel="noopener"><img src="img/kiosco-pin.jpg" width="1600" height="1125" alt="Respaldo con PIN de supervisor, a la derecha: tipo de evento, colaborador, motivo y PIN" loading="lazy"></a><figcaption><b>Respaldo con PIN de supervisor</b>, a la derecha: tipo de evento, colaborador, motivo y PIN. Los tres datos son obligatorios.</figcaption></figure>
+      <p>Los tres datos son obligatorios y la marca queda en la auditoría con el motivo. No la use como costumbre: si alguien no es reconocido seguido, enróllelo de nuevo.</p>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Tablet dañada, perdida o cambiada <span class="when">Cuando pase</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>Cambiar de equipo en una tienda con una sola tablet:</b> active el equipo nuevo en <code>/kiosco</code> como siempre. Ocupa el lugar de la tablet anterior, que deja de marcar en ese momento. No se crea una tablet más.</li>
+        <li><b>Tienda con varias tablets:</b> un equipo nuevo solo se puede activar si hay una tablet libre. Si aparece «Todas las tablets de esta tienda ya están en uso», pida al superadmin que agregue otra.</li>
+        <li><b>Tablet perdida o robada:</b> el gerente de tienda o el gerente de zona entra a <b>Tiendas</b> y pulsa <span class="ui">Revocar</span> en esa tablet. Revocar es definitivo: para reemplazarla, el superadmin agrega otra.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h4>El kiosco no puede</h4>
+  <p>Entrar a la aplicación, consultar datos, ni conectarse a Claude o ChatGPT. Si alguien intenta entrar con este usuario en la página normal, la app responde «Este usuario es solo de kiosco: ábralo en /kiosco».</p>
+</section>
+
+<!-- =================== COORDINADOR =================== -->
+<section class="profile" id="coordinador">
+  <div class="profile-head">
+    <div class="badge">🧑‍🍳</div>
+    <div>
+      <div class="tag">Perfil · Una tienda</div>
+      <h2>Coordinador</h2>
+      <p>Apoya la operación diaria de su tienda: que la tablet funcione, que todos estén enrolados y que las marcas del día estén completas. En la app su perfil aparece como «Operador».</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuario del piloto</span><b>coordinador.ap@reloj.cr</b></div>
+    <div><span>Ve</span><b>Solo su tienda</b></div>
+    <div><span>Responde a</span><b>Gerente de tienda</b></div>
+  </div>
+
+  <h4>Pantallas que usa</h4>
+  <div class="screens">
+    <div><b>Enrolamiento biométrico</b><small>Registrar el rostro de colaboradores nuevos o de quienes la tablet no reconoce.</small></div>
+    <div><b>Marcaciones</b><small>Marcaciones del día, anomalías abiertas y estado de las tablets.</small></div>
+    <div><b>Reportes</b><small>Asistencia por día: presentes, tarde, ausentes, salida temprana, omisiones. Registrar excepciones del día.</small></div>
+  </div>
+
+  <h4>Su rutina</h4>
+  <details class="task" open>
+    <summary>Al abrir la tienda <span class="when">Diario</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Verifique que la tablet esté encendida, en la pantalla de marcación y con <b>Modelos listos</b>. Arriba a la derecha debe decir <b>En línea</b>.</li>
+        <li>Si muestra la pantalla de activación, vuelva a activarla en <code>/kiosco</code> con el usuario kiosco de la tienda. Recupera su misma tablet; no se crea otra.</li>
+        <li>En <b>Marcaciones</b>, revise en <b>Terminales</b> que la tablet haya reportado señal reciente.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Enrolar a un colaborador <span class="when">Ingresos</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Entre a <b>Enrolamiento biométrico</b> y elija al colaborador de la lista. Si no aparece, RR. HH. todavía no lo ha creado: pídaselo.</li>
+        <li>Léale el texto de consentimiento y, si acepta, marque la casilla. Sin consentimiento no se puede enrolar.</li>
+        <li>Con el rostro frente a la cámara, capture las <b>3 muestras</b> (mínimo 2). Pida que gire un poco la cabeza entre una y otra.</li>
+        <li>Pulse <span class="ui">Guardar</span>. Pida que haga una marca de prueba en la tablet.</li>
+      </ol>
+      <figure class="shot"><a href="img/coord-enrolar.jpg" target="_blank" rel="noopener"><img src="img/coord-enrolar.jpg" width="1600" height="1007" alt="Enrolar" loading="lazy"></a><figcaption><b>Enrolar.</b> A la izquierda, la gente de la tienda con «sin enrolar» en quien falta. A la derecha, la cámara, el botón <b>Capturar</b> (1, 2, 3) y el consentimiento.</figcaption></figure>
+      <div class="note info"><b>Datos sensibles</b> El rostro es un dato biométrico. Solo se guarda una plantilla cifrada, no la foto.</div>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Revisar las marcas del día <span class="when">Diario</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Reportes</b>, elija su tienda y el día. Verá cada persona con su estado: Presente, Tarde, Ausente, Salida temprana u Omisión (le falta una marca).</li>
+        <figure class="shot"><a href="img/coord-reportes.jpg" target="_blank" rel="noopener"><img src="img/coord-reportes.jpg" width="1600" height="1054" alt="Reportes" loading="lazy"></a><figcaption><b>Reportes.</b> Filtros arriba (tienda, colaborador, día, mes); tarjetas con presentes, ausentes, tardes y omisiones; abajo, gráficos del mes.</figcaption></figure>
+        <li>En <b>Marcaciones</b>, revise las <b>Anomalías</b> abiertas (por ejemplo, una marca muy fuera de turno o en otra tienda).</li>
+        <li>Si alguien olvidó marcar o marcó mal, avise a RR. HH. con el nombre, el día, la hora real y el motivo: solo nómina corrige o agrega marcas, y la corrección queda en la auditoría.</li>
+      </ol>
+      <figure class="shot"><a href="img/coord-operacion.jpg" target="_blank" rel="noopener"><img src="img/coord-operacion.jpg" width="1600" height="1007" alt="Operación" loading="lazy"></a><figcaption><b>Operación.</b> Elija su tienda arriba. A la izquierda, las marcas del día; al seleccionar una, a la derecha aparece su detalle y su historial de cambios.</figcaption></figure>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Registrar una excepción del día <span class="when">Cuando pase</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Reportes</b>, seleccione la fila del colaborador y el día.</li>
+        <li>En <b>Excepción del día</b> elija: <b>Justificado</b> (cita médica, diligencia autorizada), <b>Franco / no labora</b> o <b>Cambio de turno</b>.</li>
+        <li>Escriba el motivo y guarde. La ausencia o tardanza deja de contar como injustificada.</li>
+      </ol>
+      <p>Vacaciones, incapacidades y licencias no son excepciones: son novedades y las registra el gerente o RR. HH.</p>
+    </div>
+  </details>
+
+  <h4>No puede, y a quién acudir</h4>
+  <div class="cant">
+    <div>Ver o armar el cronograma</div><div>Gerente de tienda</div>
+    <div>Corregir o agregar marcaciones</div><div>RR. HH.</div>
+    <div>Registrar vacaciones, incapacidades o licencias</div><div>Gerente de tienda o RR. HH.</div>
+    <div>Revocar una tablet</div><div>Gerente de tienda o gerente de zona</div>
+    <div>Ver otras tiendas o salarios</div><div>No aplica a su perfil</div>
+  </div>
+</section>
+
+<!-- =================== GERENTE DE TIENDA =================== -->
+<section class="profile" id="gerente">
+  <div class="profile-head">
+    <div class="badge">🏪</div>
+    <div>
+      <div class="tag">Perfil · Una tienda</div>
+      <h2>Gerente de tienda</h2>
+      <p>Arma cada semana el cronograma de su tienda, lo envía al gerente de zona y vela por que las marcas y novedades de su gente estén al día.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuarios del piloto</span><b>gerente.ap@reloj.cr · gerente.bv@reloj.cr</b></div>
+    <div><span>Ve</span><b>Solo su tienda</b></div>
+    <div><span>Responde a</span><b>Gerente de zona</b></div>
+  </div>
+
+  <h4>Pantallas que usa</h4>
+  <div class="screens">
+    <div><b>Turnos</b><small>Armar, guardar y enviar el cronograma semanal. Horario de apertura de la tienda.</small></div>
+    <div><b>Novedades</b><small>Vacaciones, incapacidades, capacitaciones, licencias y urgencias.</small></div>
+    <div><b>Horas laboradas</b><small>Horas programadas frente a trabajadas, excesos e incidencias por persona.</small></div>
+    <div><b>Marcaciones</b><small>Marcaciones del día y anomalías. Las correcciones las hace RR. HH.</small></div>
+    <div><b>Reportes</b><small>Asistencia diaria y mensual; excepciones del día.</small></div>
+    <div><b>Enrolamiento biométrico · Dispositivos</b><small>Registrar rostros; revocar una tablet perdida.</small></div>
+  </div>
+
+  <h4>Su semana</h4>
+  <div class="flow" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div><em>Miércoles o jueves</em><b>Armar</b><small>El cronograma de la semana siguiente.</small></div>
+    <div><em>Antes del viernes</em><b>Enviar</b><small>Sin pendientes por corregir.</small></div>
+    <div><em>Si vuelve devuelto</em><b>Corregir</b><small>Leer observaciones y enviar de nuevo.</small></div>
+    <div><em>Diario</em><b>Revisar</b><small>Marcas, correcciones y novedades.</small></div>
+  </div>
+
+  <details class="task" open>
+    <summary>Armar el cronograma en Turnos <span class="when">Semanal</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Entre a <b>Turnos</b>. En <b>Semana (lunes)</b> elija el lunes de la semana a programar.</li>
+        <li>Si la tienda no tiene cronograma esa semana, pulse <span class="ui">Crear cronograma</span>. Queda en <b>borrador</b>.</li>
+        <li>En la grilla verá a su gente en filas y los días en columnas. Seleccione una o varias celdas (una persona, uno o varios días).</li>
+        <li>Elija qué poner:
+          <ul>
+            <li><b>Turno:</b> escriba entrada, salida y minutos de almuerzo (normalmente 30).</li>
+            <li><b>Descanso:</b> el día libre de la semana.</li>
+            <li><b>Novedad:</b> vacaciones, incapacidad, etc., ya registradas.</li>
+            <li><b>Vaciar:</b> borra lo que había en la celda.</li>
+          </ul>
+        </li>
+        <li>Pulse <span class="ui">Aplicar</span>. Verá «N celda(s) modificadas; pulse Guardar».</li>
+        <li>Repita con el resto de su equipo y pulse <span class="ui">Guardar (N)</span>. Los totales se recalculan al guardar.</li>
+      </ol>
+      <figure class="shot"><a href="img/gerente-planificador.jpg" target="_blank" rel="noopener"><img src="img/gerente-planificador.jpg" width="1600" height="1088" alt="Turnos en borrador" loading="lazy"></a><figcaption><b>Turnos en borrador.</b> Arriba, semana y tienda. En rojo, las franjas sin gerente ni coordinador; en amarillo, las advertencias. En la grilla, cada persona con su jornada y la etiqueta <b>Responsable</b> si es encargado. Abajo, <b>Guardar</b> y <b>Enviar al gerente de zona</b>.</figcaption></figure>
+      <div class="note info"><b>Turnos que pasan la medianoche</b>
+        Un cierre de 20:00 a 04:00 se escribe así, con salida menor que la entrada. En la planilla de Excel se escribía «20 a 28»: es lo mismo. Alto Prado abre de 08:00 a 04:00.</div>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Revisar antes de enviar <span class="when">Semanal</span></summary>
+    <div class="body">
+      <p>Antes de enviar, revise en la misma pantalla:</p>
+      <ul>
+        <li><b>Total</b> de cada persona: debe coincidir con su jornada (42 horas a tiempo completo desde julio de 2026). Cada día de vacaciones o incapacidad descuenta 7 horas.</li>
+        <li><b>Ningún día vacío:</b> cada persona debe tener turno, descanso o novedad los siete días.</li>
+        <li><b>Un descanso por semana</b> como mínimo.</li>
+        <li><b>Responsable:</b> franjas en que la tienda abre sin gerente ni coordinador. Corríjalas moviendo un turno.</li>
+        <li><b>Advertencias:</b> más de 9 horas en un día, turnos fuera del horario de la tienda o días distintos a la jornada de la persona.</li>
+        <li><b>Ficha incompleta:</b> la persona no tiene tipo de jornada o cédula. Pídale a RR. HH. que la complete.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Enviar al gerente de zona y corregir si vuelve <span class="when">Semanal</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Con todo guardado, pulse <span class="ui">Enviar al gerente de zona</span>. El estado cambia a <b>enviado</b> y la pantalla dice «En revisión del gerente de zona». Ya no se puede editar.</li>
+        <li>Si el gerente de zona lo <b>aprueba</b>, queda vigente y Reloj empieza a medir tardanzas y almuerzos contra esos turnos.</li>
+        <li>Si lo <b>devuelve</b>, lea sus observaciones arriba de la grilla, corrija, pulse <span class="ui">Guardar</span> y envíe de nuevo.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Cambiar un cronograma ya aprobado <span class="when">Cuando pase</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En el Turnos, con la semana aprobada en pantalla, escriba la <b>justificación del cambio</b> (obligatoria) y pulse <span class="ui">Nueva versión</span>.</li>
+        <li>Se crea un borrador con los mismos turnos. La versión aprobada <b>sigue vigente</b> mientras tanto.</li>
+        <li>Haga los cambios, guarde y envíe. Cuando el gerente de zona apruebe la nueva versión, la anterior queda como <b>sustituida</b>.</li>
+      </ol>
+      <figure class="shot"><a href="img/gerente-planificador-aprobado.jpg" target="_blank" rel="noopener"><img src="img/gerente-planificador-aprobado.jpg" width="1600" height="1103" alt="Cronograma aprobado" loading="lazy"></a><figcaption><b>Cronograma aprobado.</b> Junto a la tienda dice «v1 · aprobado». Abajo están la justificación del cambio y el botón <b>Nueva versión</b>.</figcaption></figure>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Registrar una novedad <span class="when">Cuando pase</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Entre a <b>Novedades</b> y pulse <span class="ui">Registrar novedad</span>.</li>
+        <li>Elija al empleado, el tipo (vacaciones, incapacidad, capacitación, licencia) y las fechas.</li>
+        <li>Elija la clase:
+          <ul>
+            <li><b>Programada:</b> se sabe con anticipación. Queda en el cronograma de inmediato.</li>
+            <li><b>Urgente:</b> pasó hoy o no estaba prevista. Escriba la causa; la aprueba el gerente de zona.</li>
+          </ul>
+        </li>
+      </ol>
+      <figure class="shot"><a href="img/gerente-novedades.jpg" target="_blank" rel="noopener"><img src="img/gerente-novedades.jpg" width="1600" height="1007" alt="Novedades" loading="lazy"></a><figcaption><b>Novedades.</b> Pestañas por estado arriba; a la izquierda la lista con etiquetas (urgente, pendiente); a la derecha el formulario <b>Registrar novedad</b>.</figcaption></figure>
+      <div class="note info"><b>Incapacidades</b> Basta con las fechas. No escriba diagnósticos en la app.</div>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Revisar el día <span class="when">Diario</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Marcaciones</b> verá las marcaciones del día. Cada marca muestra su <b>historial de cambios</b> (antes → después, motivo, quién y cuándo).</li>
+        <li>Si alguien olvidó marcar o marcó mal, pida a RR. HH. la corrección con el motivo. Si una persona vuelve a marcar Entrada después de su salida y fuera de su turno, en <b>Novedades</b> aparece «Nueva entrada fuera de turno»: usted o RR. HH. la aprueban o rechazan.</li>
+        <li>En <b>Horas laboradas</b>, elija la semana y abra la fila de una persona para ver cada día: programado, entrada, salida a almuerzo, regreso, salida, neto, almuerzo e incidencias. Si dice <b>sin aprobado</b>, esa semana no tiene cronograma aprobado.</li>
+      </ol>
+      <figure class="shot"><a href="img/gerente-horas-detalle.jpg" target="_blank" rel="noopener"><img src="img/gerente-horas-detalle.jpg" width="1600" height="1054" alt="Control de horas con el detalle de una persona" loading="lazy"></a><figcaption><b>Control de horas con el detalle de una persona.</b> Por día: lo programado, las cuatro marcas, las horas netas, el almuerzo y las incidencias («sin marcas», «sin salida»). Arriba, <b>CSV</b> y <b>XLSX</b> para exportar.</figcaption></figure>
+    </div>
+  </details>
+
+  <h4>No puede, y a quién acudir</h4>
+  <div class="cant">
+    <div>Aprobar su propio cronograma</div><div>Gerente de zona</div>
+    <div>Aprobar novedades urgentes u horas adicionales</div><div>Gerente de zona</div>
+    <div>Prestar personal a otra tienda o recibirlo</div><div>Gerente de zona (movilidad)</div>
+    <div>Crear, editar o retirar personas</div><div>RR. HH.</div>
+    <div>Ver otras tiendas</div><div>No aplica a su perfil</div>
+  </div>
+</section>
+
+<!-- =================== REGIONAL =================== -->
+<section class="profile" id="regional">
+  <div class="profile-head">
+    <div class="badge">🗺️</div>
+    <div>
+      <div class="tag">Perfil · Una región</div>
+      <h2>Gerente de zona</h2>
+      <p>Revisa y aprueba los cronogramas de las tiendas de su región, programa a gerentes, coordinadores y relevos, y autoriza lo que sale de lo normal.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuario del piloto</span><b>regional.caribe@reloj.cr</b></div>
+    <div><span>Ve</span><b>Alto Prado y Buenavista</b></div>
+    <div><span>Pantalla de inicio</span><b>Regional</b></div>
+  </div>
+
+  <h4>Pantallas que usa</h4>
+  <div class="screens">
+    <div><b>Regional</b><small>Estado de los cronogramas de cada tienda y lo pendiente por aprobar.</small></div>
+    <div><b>Turnos</b><small>Revisar, aprobar o devolver. También armar turnos de encargados.</small></div>
+    <div><b>Novedades</b><small>Aprobar o rechazar urgentes, horas adicionales y marcas en tienda no autorizada.</small></div>
+    <div><b>Accesos</b><small>Tiendas donde puede marcar cada persona y movilidad entre tiendas.</small></div>
+    <div><b>Horas · Reportes</b><small>Horas trabajadas, excesos y asistencia de toda la región.</small></div>
+    <div><b>Tiendas</b><small>Tablets de cada tienda; revocar las que ya no se usan.</small></div>
+  </div>
+
+  <details class="task" open>
+    <summary>Programar a los encargados de la región <span class="when">Semanal, primero</span></summary>
+    <div class="body">
+      <p>Antes de que cada gerente arme su tienda, defina dónde trabaja cada encargado (gerente, coordinador, relevo) y sus descansos:</p>
+      <ol class="steps">
+        <li>En el <b>Turnos</b>, en cada tienda, ponga el turno o el descanso de su gerente y coordinadores.</li>
+        <li>Si un encargado cubre el descanso del gerente de otra tienda, primero autorice su <b>movilidad</b> (abajo) y luego póngale el turno en la tienda destino.</li>
+        <li>Confirme que todas las tiendas tienen encargado todos los días y que nadie queda en dos tiendas el mismo día.</li>
+      </ol>
+      <p>Con Claude esto se hace en un solo mensaje («Alto Prado D lunes, Leidy cubre el lunes…»): vea la skill <b>cronograma-encargados</b> en el capítulo «Con Claude».</p>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Aprobar o devolver un cronograma <span class="when">Semanal</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Regional</b> verá cada tienda con su estado: <b>sin cronograma</b>, borrador, <b>enviado</b>, aprobado o devuelto, y si <b>hay versión vigente</b>.</li>
+        <figure class="shot"><a href="img/regional-inicio.jpg" target="_blank" rel="noopener"><img src="img/regional-inicio.jpg" width="1600" height="1007" alt="Inicio regional" loading="lazy"></a><figcaption><b>Inicio regional.</b> Arriba, lo pendiente de la semana (cronogramas por revisar, urgentes, excesos). Una tarjeta por tienda con su estado, franjas sin responsable y advertencias.</figcaption></figure>
+        <li>Abra el enviado en el <b>Turnos</b>. Revise totales, descansos, franjas sin responsable y advertencias.</li>
+        <li>Si está bien, pulse <span class="ui">Aprobar</span>. Pasa a ser la versión vigente y Reloj mide la semana contra él.</li>
+        <li>Si no, escriba en <b>Observaciones</b> qué corregir (obligatorio) y pulse <span class="ui">Devolver</span>. El gerente lo verá arriba de su grilla.</li>
+      </ol>
+      <figure class="shot"><a href="img/regional-aprobar.jpg" target="_blank" rel="noopener"><img src="img/regional-aprobar.jpg" width="1600" height="1275" alt="Revisión de un cronograma enviado" loading="lazy"></a><figcaption><b>Revisión de un cronograma enviado.</b> Revise franjas y advertencias. Al final, el campo <b>Observaciones</b> y los botones <b>Aprobar</b> y <b>Devolver</b>. «Fuera de movilidad» indica días en que un relevo no está autorizado en esa tienda.</figcaption></figure>
+      <div class="note"><b>No deje semanas sin aprobar</b> Sin cronograma aprobado no se calculan tardanzas, almuerzos excedidos ni horas programadas, y el corte de nómina de RR. HH. lo marca como pendiente.</div>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Decidir novedades <span class="when">Diario</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Novedades</b> use las pestañas <b>Pendientes</b>, <b>Urgentes</b> y <b>Horas adicionales</b>.</li>
+        <li>Seleccione una para ver empleado, tienda, periodo, horas excedentes, causa, evidencia y quién la registró.</li>
+        <li>Pulse <span class="ui">Aprobar</span> o <span class="ui">Rechazar</span>. Rechazar exige un comentario.</li>
+      </ol>
+      <figure class="shot"><a href="img/regional-novedades.jpg" target="_blank" rel="noopener"><img src="img/regional-novedades.jpg" width="1600" height="1007" alt="Novedad urgente seleccionada" loading="lazy"></a><figcaption><b>Novedad urgente seleccionada.</b> A la derecha, empleado, tienda, periodo, causa, evidencia y quién la registró; abajo, el comentario y <b>Aprobar</b> o <b>Rechazar</b>.</figcaption></figure>
+      <p>Las <b>horas adicionales</b> aparecen cuando una persona supera su jornada semanal. Aprobarlas es lo que permite pagarlas como extra; el máximo legal es 12 horas extra por semana.</p>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Accesos y movilidad entre tiendas <span class="when">Cuando pase</span></summary>
+    <div class="body">
+      <p><b>Acceso:</b> en <b>Accesos</b>, busque al empleado y marque las <b>tiendas habilitadas para el biométrico</b>. Así puede marcar en otra tienda de su región, de forma permanente o hasta una fecha.</p>
+      <p><b>Movilidad:</b> para prestar a alguien unos días a otra tienda:</p>
+      <ol class="steps">
+        <li>En <b>Accesos</b> pulse <span class="ui">Autorizar movilidad</span>.</li>
+        <li>Elija empleado, tienda destino, fechas desde y hasta, y motivo (cobertura, capacitación, apoyo).</li>
+        <li>Guarde. La persona aparece en el cronograma y en la tablet de la tienda destino esos días. Su tienda base no cambia.</li>
+      </ol>
+      <p>En <b>Historial de autorizaciones</b> verá todas, con su estado (vigente o fuera de periodo). Puede <span class="ui">Revocar</span> una antes de tiempo.</p>
+      <figure class="shot"><a href="img/regional-accesos.jpg" target="_blank" rel="noopener"><img src="img/regional-accesos.jpg" width="1600" height="1054" alt="Accesos y movilidad" loading="lazy"></a><figcaption><b>Accesos y movilidad.</b> La tabla marca en qué tiendas puede marcar cada persona (<b>Base</b> es su tienda). Debajo, el formulario <b>Autorizar movilidad</b> y el historial.</figcaption></figure>
+    </div>
+  </details>
+
+  <h4>No puede, y a quién acudir</h4>
+  <div class="cant">
+    <div>Crear, editar, trasladar o retirar personas</div><div>RR. HH.</div>
+    <div>Configurar tipos de jornada</div><div>RR. HH.</div>
+    <div>Ver tiendas de otras regiones</div><div>No aplica a su perfil</div>
+    <div>Crear tiendas o cambiar ajustes globales</div><div>Superadmin</div>
+  </div>
+</section>
+
+<!-- =================== RR. HH. =================== -->
+<section class="profile" id="rrhh">
+  <div class="profile-head">
+    <div class="badge">🗂️</div>
+    <div>
+      <div class="tag">Perfil · Todas las tiendas</div>
+      <h2>Recursos Humanos</h2>
+      <p>Es dueño de la información de las personas y de la nómina: fichas, cargas desde el maestro, correcciones de marcas y el archivo de la quincena para Siesa.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuario del piloto</span><b>rrhh@reloj.cr</b></div>
+    <div><span>Ve</span><b>Todas las tiendas</b></div>
+    <div><span>Único perfil que</span><b>Crea personas y corrige marcas</b></div>
+  </div>
+  <div class="note ok"><b>Manual completo de RR. HH. en PDF</b>Cada tarea paso a paso, con capturas: <a href="Manual-RRHH-Reloj.pdf" download>descargar el Manual para Recursos Humanos (PDF)</a>.</div>
+
+  <h4>Pantallas que usa</h4>
+  <div class="screens">
+    <div><b>Personal › Colaboradores</b><small>Fichas en 4 pasos, cédula repetida, traslados, bajas, PIN del colaborador, expediente y tipos de jornada.</small></div>
+    <div><b>Operación › Marcaciones</b><small>Corregir la hora (mismo día) y agregar marcas faltantes, con su historial.</small></div>
+    <div><b>Operación › Novedades</b><small>Registrar novedades y aprobar «nueva entrada fuera de turno».</small></div>
+    <div><b>Operación › Turnos</b><small>Consultar mallas y corregir semanas cerradas.</small></div>
+    <div><b>Operación › Horas laboradas</b><small>Horas de la semana, pendientes y descarga.</small></div>
+    <div><b>Parametrización de nómina</b><small>Consolidado de horas, archivo Siesa y conceptos de nómina.</small></div>
+    <div><b>Operación › Tiendas</b><small>Horario de apertura y cierre por día, con vigencia.</small></div>
+    <div><b>Personal › Accesos y traslados</b><small>Tiendas donde marca cada persona y traslados temporales.</small></div>
+  </div>
+
+  <details class="task" open>
+    <summary>Crear una persona <span class="when">Ingresos</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Colaboradores</b>, pulse <span class="ui">+ Agregar persona</span>. La ficha se abre en una ventana.</li>
+        <li><b>Paso 1 · Identificación:</b> cédula (columna «Empleado» del maestro), nombre completo, código en Reloj (por ejemplo BV-16) y centro de operación (tienda).</li>
+        <li><b>Paso 2 · Datos laborales:</b> cargo, modalidad, centro de costo, <b>tipo de jornada</b>, fecha de ingreso, estado y contrato en Siesa.</li>
+        <li><b>Paso 3 · Contacto:</b> género, fecha de nacimiento, celular, email y ciudad.</li>
+        <li>Pulse <span class="ui">Crear colaborador</span>. Si un dato está mal, el aviso sale debajo del botón y no se guarda nada.</li>
+        <li>Avise a la tienda para que <b>enrolen su rostro</b> (3 muestras). Hasta entonces no puede marcar.</li>
+      </ol>
+      <figure class="shot"><a href="img/rrhh-v2-colaboradores.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-colaboradores.jpg" width="1600" height="1000" alt="Colaboradores" loading="lazy"></a><figcaption><b>Colaboradores.</b> Filtros por región, ciudad, tienda y estado; buscador por nombre, código o cédula; <b>Exportar</b> y <b>Agregar persona</b>. Al final, los tipos de jornada.</figcaption></figure>
+      <div class="grid-2"><figure class="shot"><a href="img/rrhh-v2-ficha-1c.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-ficha-1c.jpg" width="1600" height="1000" alt="Paso 1" loading="lazy"></a><figcaption><b>Paso 1 · Identificación.</b></figcaption></figure><figure class="shot"><a href="img/rrhh-v2-ficha-2.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-ficha-2.jpg" width="1600" height="1000" alt="Paso 2" loading="lazy"></a><figcaption><b>Paso 2 · Datos laborales.</b></figcaption></figure></div>
+      <div class="note"><b>Sin cédula o sin tipo de jornada no se puede programar</b> La persona aparece como «ficha incompleta» en Turnos.</div>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Cargar el maestro de nómina <span class="when">Listados</span></summary>
+    <div class="body">
+      <p>El Excel de personal activo (Empleado, Nombre, Cargo, modalidad, C.O., centro de costo, fecha de ingreso, género, celular, email, ciudad y fecha de nacimiento) se carga de una vez con el asistente: «Carga este personal en Reloj CR; primero muéstrame la simulación». Reloj reconoce a cada persona por su cédula: a quien existe le actualiza la ficha sin cambiar nombre, código ni tienda; a quien falta la crea en la tienda de su C.O. Nada se escribe hasta que usted lo confirme. Detalle en la sección <a href="#claude">Con Claude</a> y en el PDF.</p>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>«Esa cédula ya está en la ficha de…» <span class="when">Fichas repetidas</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>El aviso nombra la ficha que tiene la cédula, con su tienda y estado. En el filtro <b>Estado</b> elija <b>Inactivas</b> o <b>De baja</b> y ábrala.</li>
+        <li>Borre su cédula, guarde y, en el paso 4, pulse <span class="ui">Dar de baja y borrar rostro</span>.</li>
+        <li>Abra la ficha correcta (la que tiene el rostro enrolado), escriba la cédula y guarde.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Trasladar, retirar y PIN del colaborador <span class="when">Cuando pase</span></summary>
+    <div class="body">
+      <ul>
+        <li><b>Traslado definitivo:</b> cambie el centro de operación en el paso 1. Para unos días en otra tienda use <b>Accesos y traslados</b> (traslado temporal).</li>
+        <li><b>Retiro:</b> estado <b>Retirado</b> y fecha de retiro en el paso 2. Después de cerrar la nómina del periodo, en el paso 4 pulse <span class="ui">Dar de baja y borrar rostro</span> (Ley 1581). Se puede restaurar.</li>
+        <li><b>PIN de consulta:</b> paso 4 › <span class="ui">Generar PIN</span>. Se muestra una vez; el colaborador entra en <code>/colaborador</code> con su cédula y ese PIN para ver sus marcas y su malla.</li>
+        <li><b>Expediente en PDF:</b> paso 4, entre dos fechas.</li>
+      </ul>
+      <figure class="shot"><a href="img/rrhh-v2-ficha-4.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-ficha-4.jpg" width="1600" height="1000" alt="Paso 4" loading="lazy"></a><figcaption><b>Paso 4 · Rostro, PIN y baja.</b></figcaption></figure>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Corregir o agregar marcaciones <span class="when">Mismo día</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Marcaciones</b>, elija la tienda y seleccione la marca.</li>
+        <li>En <b>Corregir esta marcación</b>, escriba la nueva hora (solo dentro del mismo día), el tipo si estaba mal y el motivo. Pulse <span class="ui">Registrar corrección</span>.</li>
+        <li>Para una marca que falta, use <b>Agregar marcación faltante</b>: persona, fecha y hora, tipo y motivo.</li>
+        <li>Cada marca muestra su <b>Historial de cambios</b>: antes → después, motivo, quién y cuándo.</li>
+      </ol>
+      <figure class="shot"><a href="img/rrhh-v2-marcacion-detalle.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-marcacion-detalle.jpg" width="1600" height="1000" alt="Marcaciones" loading="lazy"></a><figcaption><b>Marcaciones.</b> A la derecha, el detalle de la marca, su corrección, su historial y «Agregar marcación faltante».</figcaption></figure>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Novedades <span class="when">Diario</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li><span class="ui">+ Reportar novedad</span>: persona, tipo, fechas, observación y evidencia (número de incapacidad u otra referencia, sin datos médicos). Pulse <span class="ui">Registrar</span>.</li>
+        <li>Use las pestañas y los filtros por tienda, colaborador, tipo, fechas o texto (nombre, código o cédula).</li>
+        <li>RR. HH. aprueba o rechaza la <b>nueva entrada fuera de turno</b> con los botones de la fila. Las demás (programadas, urgentes, horas adicionales) las decide el gerente de zona.</li>
+      </ol>
+      <figure class="shot"><a href="img/rrhh-v2-novedades.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-novedades.jpg" width="1600" height="1000" alt="Novedades" loading="lazy"></a><figcaption><b>Novedades.</b> Pendientes, urgentes y aprobadas hoy; pestañas por estado y filtros.</figcaption></figure>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Corregir una semana aprobada <span class="when">Solo RR. HH.</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Turnos</b>, abra la tienda y la semana aprobada.</li>
+        <li>Escriba la justificación del cambio y pulse <span class="ui">Nueva versión</span>. La aprobada sigue vigente mientras tanto.</li>
+        <li>Haga el cambio en la celda y pulse <span class="ui">Aprobar corrección</span>. El historial de versiones guarda quién y por qué.</li>
+      </ol>
+      <figure class="shot"><a href="img/rrhh-v2-turnos.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-turnos.jpg" width="1600" height="1000" alt="Turnos" loading="lazy"></a><figcaption><b>Turnos.</b> Franjas sin gerente ni coordinador, advertencias de jornada y la fila <b>Cobertura</b> por día.</figcaption></figure>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Cerrar la quincena y descargar el archivo Siesa <span class="when">Quincenal</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Confirme que todas las semanas del periodo tengan malla <b>aprobada</b>. Sin ella, todo cuenta como ordinario.</li>
+        <li>En <b>Horas laboradas</b>, revise «Con pendientes» y resuelva marcas incompletas y excesos.</li>
+        <li>En <b>Parametrización de nómina › Consolidado de horas</b>, ponga las fechas de la quincena y corrija las <b>inconsistencias</b> (falta entrada, falta salida, sin malla, tardanzas críticas).</li>
+        <li>En <b>Nómina de la quincena (Siesa)</b>, elija mes, quincena y tienda; lea los avisos (por ejemplo, cédulas con letras, que no van al archivo).</li>
+        <li>Descargue el <span class="ui">Archivo Siesa (Excel)</span> o <span class="ui">(CSV)</span> (Cédula, Valor, Fecha, Concepto, Contrato) y entréguelo a nómina. El <span class="ui">Cálculo detallado</span> muestra cada día.</li>
+      </ol>
+      <figure class="shot"><a href="img/rrhh-v2-consolidado.jpg" target="_blank" rel="noopener"><img src="img/rrhh-v2-consolidado.jpg" width="1600" height="1000" alt="Consolidado de horas" loading="lazy"></a><figcaption><b>Consolidado de horas.</b> Arriba, la nómina de la quincena para Siesa; debajo, indicadores e inconsistencias por corregir.</figcaption></figure>
+      <p>Las marcas se redondean a la media hora antes de calcular (0–19 min → en punto, 20–49 → y media, 50–59 → la hora siguiente). Reloj no muestra salarios ni valores en pesos: Siesa liquida.</p>
+    </div>
+  </details>
+
+  <details class="task" open>
+    <summary>Horario de cada tienda <span class="when">Cuando cambie</span></summary>
+    <div class="body">
+      <p>En <b>Operación › Tiendas</b>, <span class="ui">Horarios</span> en la fila de la tienda: apertura y cierre de cada día (o cerrado) desde una fecha de vigencia. La malla calcula con ese horario la cobertura obligatoria de gerente o coordinador.</p>
+    </div>
+  </details>
+
+  <h4>No puede, y a quién acudir</h4>
+  <div class="cant">
+    <div>Armar, enviar o aprobar mallas (salvo corregir semanas cerradas)</div><div>Gerente de tienda y gerente de zona</div>
+    <div>Aprobar novedades urgentes, programadas u horas adicionales</div><div>Gerente de zona</div>
+    <div>Crear usuarios de la app</div><div>Superadmin (Ajustes del sistema)</div>
+    <div>Ver salarios o valores en pesos</div><div>Nadie en Reloj: los liquida Siesa</div>
+  </div>
+</section>
+
+<!-- =================== AUDITOR =================== -->
+<section class="profile" id="auditor">
+  <div class="profile-head">
+    <div class="badge">🔎</div>
+    <div>
+      <div class="tag">Perfil · Solo lectura</div>
+      <h2>Auditor</h2>
+      <p>Consulta todo, en todas las tiendas, y no cambia nada. Verifica que lo registrado sea confiable.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuario del piloto</span><b>auditor.prueba@reloj.cr</b></div>
+    <div><span>Ve</span><b>Todas las tiendas</b></div>
+    <div><span>Puede cambiar</span><b>Nada</b></div>
+  </div>
+
+  <details class="task" open>
+    <summary>Revisar la integridad <span class="when">Mensual</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Entre a <b>Auditoría</b>. Arriba verá el sello de integridad. <b>En verde</b> significa que ningún registro fue alterado por fuera de la app.</li>
+        <li>Cada evento muestra cuándo, quién lo hizo, sobre quién y en qué sede. Seleccione uno para ver los datos técnicos.</li>
+        <li>Fíjese en correcciones de marcación, marcas con PIN de supervisor y novedades urgentes: son las excepciones que vale la pena muestrear.</li>
+      </ol>
+      <figure class="shot"><a href="img/auditor-auditoria.jpg" target="_blank" rel="noopener"><img src="img/auditor-auditoria.jpg" width="1600" height="1007" alt="Auditoría" loading="lazy"></a><figcaption><b>Auditoría.</b> Arriba, el sello de integridad («Todo en orden»). La lista de eventos con quién y cuándo; a la derecha, el detalle del evento elegido.</figcaption></figure>
+    </div>
+  </details>
+  <details class="task" open>
+    <summary>Qué más puede consultar</summary>
+    <div class="body">
+      <ul>
+        <li><b>Reportes y Horas:</b> asistencia, horas por tipo y excesos.</li>
+        <li><b>Turnos y Novedades:</b> cronogramas y novedades de todas las tiendas, con su historial de aprobación.</li>
+        <li><b>Personas:</b> el expediente en PDF de un colaborador entre dos fechas.</li>
+      </ul>
+    </div>
+  </details>
+  <h4>No puede</h4>
+  <p>Marcar, enrolar, activar tablets, crear o editar datos, ni aprobar nada.</p>
+</section>
+
+<!-- =================== SUPERADMIN =================== -->
+<section class="profile" id="superadmin">
+  <div class="profile-head">
+    <div class="badge">⚙️</div>
+    <div>
+      <div class="tag">Perfil · Todo el sistema</div>
+      <h2>Superadmin</h2>
+      <p>Administra la estructura, los ajustes y la seguridad. Tiene todos los permisos de los demás perfiles, en todas las tiendas.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><span>Usuario del piloto</span><b>admin@reloj.cr</b></div>
+    <div><span>Ve</span><b>Todo</b></div>
+    <div><span>Úselo para</span><b>Administrar, no para operar</b></div>
+  </div>
+
+  <details class="task" open>
+    <summary>Estructura: regiones y tiendas</summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Tiendas</b>, use <b>Nueva región</b> (nombre y país) y <b>Nueva sede</b> (código, nombre, ciudad y región).</li>
+        <li>En cada sede verá sus tablets: <b>en línea</b>, con su <b>última señal</b>, o <b>sin activar</b>. Solo usted puede pulsar <span class="ui">Agregar tablet</span>: póngale un nombre (por ejemplo «Tablet caja») y luego actívela en el equipo abriendo <code>/kiosco</code> con el usuario kiosco de la tienda.</li>
+        <li>Agregue solo las tablets que la tienda de verdad usa: con una por tienda basta. Si un equipo se cambia, el nuevo ocupa el lugar del anterior sin crear otra.</li>
+        <li><span class="ui">Revocar</span> retira una tablet para siempre (pérdida o robo). Las revocadas no aparecen en la lista.</li>
+        <li>Los usuarios nuevos (gerentes, coordinadores, kioscos) se crean en <b>Ajustes del sistema › Gestión de usuarios</b> (siguiente tarea).</li>
+      </ol>
+      <figure class="shot"><a href="img/admin-estructura.jpg" target="_blank" rel="noopener"><img src="img/admin-estructura.jpg" width="1600" height="1054" alt="Estructura" loading="lazy"></a><figcaption><b>Estructura.</b> Regiones y sedes con sus tablets, su estado y los botones <b>Revocar</b> y <b>Agregar tablet</b>. A la derecha, su alcance y los formularios <b>Nueva región</b> y <b>Nueva sede</b>.</figcaption></figure>
+    </div>
+  </details>
+  <details class="task" open>
+    <summary>Crear y administrar usuarios <span class="when">Nuevo</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En <b>Configuración › Ajustes del sistema</b>, pestaña <b>Usuarios</b>: escriba nombre completo y correo, elija el perfil y, si lo pide, la zona o la tienda. Pulse <span class="ui">Crear usuario</span>.</li>
+        <li>La contraseña generada aparece <b>una sola vez</b> en un recuadro verde: <span class="ui">Copiar</span> y entréguela por un canal privado, nunca por chat.</li>
+        <li><span class="ui">Nueva contraseña</span> en la fila de una persona la cambia (la anterior deja de servir).</li>
+        <li><span class="ui">Desactivar</span> le quita el acceso a la app y al asistente de inmediato, incluso con la sesión abierta. <span class="ui">Activar</span> lo devuelve. Nadie se desactiva a sí mismo y siempre queda un superadmin activo.</li>
+      </ol>
+      <figure class="shot"><a href="img/admin-usuarios-v2.jpg" target="_blank" rel="noopener"><img src="img/admin-usuarios-v2.jpg" width="1600" height="1000" alt="Gestión de usuarios" loading="lazy"></a><figcaption><b>Gestión de usuarios.</b> Lista con perfil, alcance y estado; en cada fila, <b>Nueva contraseña</b> y <b>Desactivar</b> o <b>Activar</b>. Arriba, el formulario <b>Nuevo usuario</b>.</figcaption></figure>
+      <p>Todo queda en Auditoría a su nombre; la contraseña nunca se registra. El procedimiento completo, con la alternativa desde el servidor, está en el instructivo interno de usuarios.</p>
+    </div>
+  </details>
+  <details class="task" open>
+    <summary>Ajustes</summary>
+    <div class="body">
+      <ul>
+        <li><b>Política de software:</b> tipos de evento de la tablet, retención de datos en días y nuevo PIN de supervisor.</li>
+        <li><b>Condiciones legales:</b> recargos de extra diurna, nocturna y festiva, ventana nocturna, plazo para corregir marcas, alerta por faltas injustificadas y máximo de horas por semana.</li>
+        <li><b>Informe mensual:</b> dirección a la que se envía el informe de nómina firmado.</li>
+      </ul>
+      <figure class="shot"><a href="img/admin-ajustes.jpg" target="_blank" rel="noopener"><img src="img/admin-ajustes.jpg" width="1600" height="1054" alt="Ajustes" loading="lazy"></a><figcaption><b>Ajustes.</b> Política de software, marca del cliente, turnos y contratos. Más abajo, las condiciones legales y el informe mensual.</figcaption></figure>
+      <div class="note"><b>Cambie el PIN de supervisor de fábrica</b> y entréguelo solo a gerentes y coordinadores.</div>
+    </div>
+  </details>
+  <div class="note info"><b>Buenas prácticas</b>
+    Todo lo que hace queda registrado a su nombre en la auditoría. Para el día a día de una tienda use el usuario de esa persona. La limpieza de datos y otras tareas de mantenimiento se hacen desde el servidor, siempre con respaldo previo.</div>
+</section>
+
+<!-- =================== CLAUDE =================== -->
+<section class="block" id="claude">
+  <div class="section-head"><span class="num">03</span><h2>Trabajar con Claude o ChatGPT</h2></div>
+  <p class="lead">Con el conector, cada persona le pide las cosas a Claude o a ChatGPT por texto o por voz, con su propio usuario. Tiene los mismos permisos y las mismas tiendas que en la app, y todo queda en la auditoría a su nombre.</p>
+
+  <details class="task" open>
+    <summary>Conectar <span class="when">Una vez por persona</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>En Claude: <b>Configuración › Conectores › Añadir conector personalizado</b>. En ChatGPT: <b>Ajustes › Aplicaciones</b> (modo desarrollador).</li>
+        <li>Nombre: <code>Reloj CR</code>. URL: <code>https://timermcp.leia-softwarelab.tech/mcp</code>.</li>
+        <li>Se abre la página «Reloj CR pide actuar como usted». Escriba su correo y contraseña de Reloj.</li>
+        <li>En cada chat, active <b>Reloj CR</b> en el menú de herramientas. La conexión dura 12 horas.</li>
+      </ol>
+      <p>Si aparece «No se pudo añadir el conector», use <b>Usar tu propio cliente OAuth</b> con el ID de cliente que le dé el administrador.</p>
+    </div>
+  </details>
+
+  <h4 id="descargas">Descargue las skills</h4>
+  <p>Una skill le enseña al asistente a hacer completa una tarea de su operación: qué preguntar, qué herramientas de Reloj usar, qué validar y cómo mostrar el resultado. Es el mismo contenido para Claude y para ChatGPT; solo cambia el archivo. Descargue solo las de su perfil. Hay dos grupos: las de <b>operación</b> (cronogramas, nómina, personal y jornada) y las de <b>productividad</b> (indicadores de la tienda).</p>
+  <p><b>Actualizadas el 11 de diciembre de 2026.</b> Si ya instaló una skill antes de esa fecha, descárguela de nuevo y reemplácela: ahora usa «gerente de zona», el horario de tienda por día, la foto de la planilla, la carga del maestro de empleados y las reglas nuevas de entradas fuera de turno y salidas faltantes.</p>
+  <h4 id="descargas-operacion" style="margin-top:14px">Skills de operación</h4>
+  <div class="skills">
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🏪</span><div><b>cronograma-tienda</b><small>Gerente de tienda</small></div></div>
+      <p>Arma el cronograma de la semana desde mensajes de voz, texto o la foto de la planilla, revisa horas, descansos y cobertura con el horario de cada día, y lo muestra como la planilla de la tienda.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/cronograma-tienda.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/cronograma-tienda.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🗺️</span><div><b>cronograma-encargados</b><small>Gerente de zona</small></div></div>
+      <p>Programa descansos y relevos de gerentes y coordinadores entre tiendas (con su movilidad), muestra la planilla de la zona con la «D» de cada tienda y, al aprobar una malla atrasada, revisa las entradas fuera de turno.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/cronograma-encargados.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/cronograma-encargados.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🗂️</span><div><b>nomina-corte</b><small>RR. HH.</small></div></div>
+      <p>Cierra la quincena o el mes: Excel con horas por tipo y la lista de pendientes (incluidas las entradas fuera de turno y las salidas faltantes) con quién debe resolverlos.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/nomina-corte.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/nomina-corte.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">⏰</span><div><b>tardanzas-almuerzos</b><small>RR. HH. · Gerente de zona</small></div></div>
+      <p>Puntualidad y almuerzos excedidos por tienda y persona, con reincidentes. Separa los cambios de turno no registrados de las tardanzas reales.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/tardanzas-almuerzos.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/tardanzas-almuerzos.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🧾</span><div><b>ingresos-retiros</b><small>RR. HH.</small></div></div>
+      <p>Guía altas, traslados y retiros, carga el maestro de empleados de nómina, resuelve cédulas repetidas y dice quién falta por enrolar.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/ingresos-retiros.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/ingresos-retiros.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">📊</span><div><b>control-jornada</b><small>RR. HH. · Gerente de zona</small></div></div>
+      <p>Semanas sobre 42 horas, extras sobre 12, semanas sin descanso y trabajo dominical habitual.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/control-jornada.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/control-jornada.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+  </div>
+
+  <h4 id="descargas-productividad">Skills de productividad (indicadores Burger King)</h4>
+  <p>Nueve skills para medir la productividad de la tienda. Toman de Reloj las horas trabajadas, programadas y por categoría de nómina, y le piden a usted lo que Reloj no tiene: ventas y tickets del POS, costo de la hora, presupuesto, costo de insumos o comisiones de domicilios. Calculan con un script incluido en cada skill, así que el resultado es el mismo cada vez.</p>
+  <div class="skills">
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">💵</span><div><b>bk-kpi-splh</b><small>Gerente de tienda · Zona</small></div></div>
+      <p>Ventas por hora-hombre (SPLH) por día y semana: cruza las horas netas de Reloj con las ventas del POS.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-splh.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-splh.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🧾</span><div><b>bk-kpi-tplh</b><small>Gerente de tienda · Zona</small></div></div>
+      <p>Transacciones por hora-hombre (TPLH) y ticket promedio, con los tickets diarios del POS.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-tplh.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-tplh.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">📈</span><div><b>bk-kpi-labor-pct</b><small>RR. HH. · Finanzas</small></div></div>
+      <p>Labor %: costo laboral sobre ventas con recargos nocturnos, dominicales, festivos y extras del corte de nómina.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-labor-pct.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-labor-pct.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🎯</span><div><b>bk-kpi-horas-ideales</b><small>Gerente de tienda · Zona</small></div></div>
+      <p>Horas reales y programadas frente a las horas que justifica la venta: dónde recortar o reforzar.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-horas-ideales.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-horas-ideales.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🕒</span><div><b>bk-kpi-cobertura-franja</b><small>Gerente de tienda · Zona</small></div></div>
+      <p>Personas en piso hora por hora frente a las que pide la venta de cada franja: horas muertas y picos sin gente.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-cobertura-franja.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-cobertura-franja.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🚰</span><div><b>bk-kpi-fuga-horas</b><small>Gerente de zona · RR. HH.</small></div></div>
+      <p>Entradas antes del turno, salidas tarde y días sin turno aprobado, valorizados con el costo de la hora.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-fuga-horas.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-fuga-horas.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🌉</span><div><b>bk-kpi-puente-variacion</b><small>Gerente de zona · Finanzas</small></div></div>
+      <p>Explica la desviación del Labor % contra el presupuesto en tres efectos: ventas, horas y tarifa.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-puente-variacion.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-puente-variacion.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">⚖️</span><div><b>bk-kpi-punto-equilibrio</b><small>Gerente de zona · Operaciones</small></div></div>
+      <p>Cuánto debe vender una hora o un turno adicional para pagarse, y qué franjas no cubren su costo.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-punto-equilibrio.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-punto-equilibrio.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+    <div class="skill">
+      <div class="skill-top"><span class="skill-ico">🍔</span><div><b>bk-kpi-costo-primo</b><small>Finanzas · Gerente de zona</small></div></div>
+      <p>Costo primo (insumos + nómina sobre ventas), con el efecto de las comisiones de domicilios.</p>
+      <div class="skill-dl">
+        <a class="dl" href="https://manual.reloj.leia-softwarelab.tech/descargas/claude/bk-kpi-costo-primo.skill" download>⬇ Claude <small>.skill</small></a>
+        <a class="dl alt" href="https://manual.reloj.leia-softwarelab.tech/descargas/chatgpt/bk-kpi-costo-primo.zip" download>⬇ ChatGPT <small>.zip</small></a>
+      </div>
+    </div>
+  </div>
+  <div class="note info"><b>Lo que Reloj no entrega</b> Reloj nunca le pasa al asistente salarios, valor de la hora, ventas ni costos. Por eso estas skills se los piden al empezar, y los cálculos en pesos son responsabilidad de quien entrega esos datos. <b>bk-kpi-labor-pct</b> y <b>bk-kpi-costo-primo</b> usan el corte de nómina, que solo ven RR. HH. y el superadmin; con otro perfil calculan un estimado sin recargos y lo dicen.</div>
+  <div class="grid-2" style="margin-top:14px">
+    <details class="task" open>
+      <summary>Instalar en Claude</summary>
+      <div class="body">
+        <ol class="steps">
+          <li>Descargue el archivo <b>.skill</b> de su skill.</li>
+          <li>En Claude, abra <b>Configuración › Capacidades</b> y active <b>Ejecución de código y creación de archivos</b>.</li>
+          <li>En la misma página, en <b>Habilidades</b>, pulse <span class="ui">Subir habilidad</span> y elija el archivo.</li>
+          <li>Verifique que la habilidad quede activada.</li>
+          <li>Abra un chat nuevo, active <b>Reloj CR</b> en el menú de herramientas y pida la tarea con sus palabras, por ejemplo «Arma el cronograma de la semana del 23».</li>
+        </ol>
+      </div>
+    </details>
+    <details class="task" open>
+      <summary>Instalar en ChatGPT</summary>
+      <div class="body">
+        <ol class="steps">
+          <li>Descargue el archivo <b>.zip</b> de su skill. No lo descomprima.</li>
+          <li>En ChatGPT, abra <b>Skills</b> (en el menú lateral o en <b>Plugins › Skills</b>), pulse <span class="ui">Crear</span> y luego <b>Subir desde el computador</b>.</li>
+          <li>Elija el .zip y confirme.</li>
+          <li>En un chat nuevo, active el conector <b>Reloj CR</b> y pida la tarea.</li>
+        </ol>
+        <div class="note info"><b>Si su plan de ChatGPT no muestra «Skills»</b> Cree un <b>Proyecto</b> (o un GPT personalizado). Descomprima el .zip, pegue el texto de <code>SKILL.md</code> en las instrucciones y suba como archivos lo que haya en las carpetas <code>assets</code> y <code>scripts</code>.</div>
+      </div>
+    </details>
+  </div>
+  <div class="note"><b>Las skills necesitan el conector</b> Sin Reloj CR conectado con su usuario, la skill no puede leer ni guardar nada. Y solo hace lo que su perfil permite: por ejemplo, un gerente de tienda no puede aprobar aunque use la skill del gerente de zona.</div>
+
+  <h4>Ejemplos de lo que puede pedir</h4>
+  <div class="grid-2">
+    <div class="card"><b>Gerente de tienda</b>
+      <div class="say" style="margin-top:10px">
+        <p>Para la semana del 16, Melissa de 9 y media a 6 lunes y martes, el viernes descansa.</p>
+        <p>¿Qué me falta para enviar el cronograma?</p>
+        <p>Envíalo al gerente de zona.</p>
+      </div></div>
+    <div class="card"><b>Gerente de zona</b>
+      <div class="say" style="margin-top:10px">
+        <p>Alto Prado D lunes y martes; Leidy cubre esos días.</p>
+        <p>¿Qué cronogramas están pendientes de aprobar?</p>
+        <p>Devuelve el de Buenavista: falta cubrir el domingo.</p>
+      </div></div>
+    <div class="card"><b>Recursos Humanos</b>
+      <div class="say" style="margin-top:10px">
+        <p>Cierra la segunda quincena de noviembre de Alto Prado.</p>
+        <p>¿Quién llegó tarde la semana pasada?</p>
+        <p>¿Quién falta por enrolar?</p>
+      </div></div>
+    <div class="card"><b>Coordinador · Auditor</b>
+      <div class="say" style="margin-top:10px">
+        <p>¿Quién no ha marcado hoy en Alto Prado?</p>
+        <p>Resumen de alertas y anomalías de la semana.</p>
+      </div></div>
+  </div>
+  <div class="note info"><b>Antes de guardar, Claude pregunta</b>
+    Enviar, aprobar, devolver, decidir novedades y autorizar accesos o movilidad piden su confirmación. Ninguna herramienta crea marcaciones ni muestra salarios.</div>
+  <div class="note"><b>Lo que consulta pasa por el proveedor de IA</b>
+    Use la cuenta de la empresa. No pegue cédulas ni diagnósticos médicos en el chat.</div>
+</section>
+
+<!-- =================== PROBLEMAS =================== -->
+<section class="block" id="problemas">
+  <div class="section-head"><span class="num">04</span><h2>Si algo falla</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Qué pasa</th><th>Por qué suele pasar</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>La tablet no reconoce a alguien</td><td>No está enrolado, mala luz o cambió mucho su aspecto</td><td>Marcar con PIN de supervisor y volver a enrolarlo</td></tr>
+        <tr><td>La tablet dice «No se pudo abrir la cámara»</td><td>Se negó el permiso de cámara o se abrió en otro navegador</td><td>Abrirla en Chrome y permitir la cámara en la configuración del sitio</td></tr>
+        <tr><td>La tablet pide activarse otra vez</td><td>Se borraron los datos del navegador, o se activó otro equipo en esa tienda</td><td>Activarla en <code>/kiosco</code> con el usuario kiosco de la tienda</td></tr>
+        <tr><td>«Esta tienda no tiene tablets creadas»</td><td>El superadmin no ha agregado la tablet, o la revocaron</td><td>Pedir al superadmin que use <b>Agregar tablet</b> en Estructura</td></tr>
+        <tr><td>«Todas las tablets de esta tienda ya están en uso»</td><td>La tienda tiene varias tablets y todas están activadas en otros equipos</td><td>Pedir al superadmin que agregue otra o revocar la que ya no se usa</td></tr>
+        <tr><td>La página <code>/kiosco</code> da error</td><td>Se escribió con mayúscula o con «k»</td><td>Escribir exactamente <code>/kiosco</code></td></tr>
+        <tr><td>«Credenciales inválidas»</td><td>Correo o contraseña con un error, o usuario desactivado</td><td>Revisar mayúsculas; si persiste, pedir al administrador</td></tr>
+        <tr><td>«Demasiados intentos»</td><td>Varios intentos fallidos seguidos</td><td>Esperar un minuto e intentar de nuevo</td></tr>
+        <tr><td>«Sin permiso» o «solo consulta» en una pantalla</td><td>Esa acción no es de su perfil</td><td>Ver la tabla de permisos y acudir a quien corresponde</td></tr>
+        <tr><td>No puedo editar el cronograma</td><td>Está enviado o aprobado</td><td>Enviado: pedir al gerente de zona que lo devuelva. Aprobado: crear una nueva versión</td></tr>
+        <tr><td>Horas dice «sin aprobado»</td><td>La semana no tiene cronograma aprobado</td><td>Enviar y pedir al gerente de zona que lo apruebe</td></tr>
+        <tr><td>Un colaborador no aparece en Turnos</td><td>No está creado, está en otra tienda o tiene ficha incompleta</td><td>RR. HH. lo crea o completa; para préstamos, movilidad del gerente de zona</td></tr>
+        <tr><td>Claude no ve las herramientas de Reloj</td><td>El conector no está activo en ese chat o venció la sesión</td><td>Activar Reloj CR en el menú de herramientas o reconectar</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Reloj CR · Manual de usuarios del piloto Barranquilla · Versión noviembre 2026. Las reglas laborales citadas: Ley 2101 de 2021 (jornada de 42 horas desde julio de 2026), Ley 2466 de 2025 (trabajo nocturno desde las 19:00), Código Sustantivo del Trabajo, y Ley 1581 de 2012 (datos personales).
+</footer>
+
+</body>
+</html>

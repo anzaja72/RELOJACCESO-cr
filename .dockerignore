@@ -1,0 +1,8 @@
+node_modules
+.next
+data
+.git
+agent-tools
+*.md
+!README.md
+mcp/node_modules

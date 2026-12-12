@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Reloj CR para Recursos Humanos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta del cliente (Burger King Colombia): Fiery Red, BBQ Brown, Mayo, Flaming Orange y Crunchy Green.
+   La tipografía de marca (Flame) es propietaria: se usa Caprasimo como sustituto de exhibición e Inter para el texto. */
+:root {
+  --mayo: #F5EBDC;
+  --paper: #FFF9F0;
+  --bbq: #502314;
+  --bbq-2: #6E3B26;
+  --bbq-3: #8A5A44;
+  --fiery: #D62300;
+  --fiery-soft: #FBE3D9;
+  --orange: #FF8732;
+  --orange-soft: #FFE8D6;
+  --green: #198737;
+  --green-soft: #DDF1E2;
+  --line: rgba(80, 35, 20, 0.18);
+  --line-soft: rgba(80, 35, 20, 0.09);
+  --display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--mayo); color: var(--bbq); font: 15px/1.55 var(--body); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+h4 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--bbq-2); margin: 22px 0 8px; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 3px 0; }
+li::marker { color: var(--fiery); font-weight: 700; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em; background: var(--paper); border: 1px solid var(--line-soft); padding: 1px 5px; border-radius: 5px; }
+.ui { font-weight: 700; background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: .9em; white-space: nowrap; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 28px 40px; }
+
+/* portada */
+.cover { background: var(--fiery); color: var(--mayo); min-height: 100vh; padding: 64px 56px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.cover::after { content: ""; position: absolute; right: -140px; bottom: -180px; width: 520px; height: 520px; border-radius: 50%; background: rgba(245,235,220,.10); }
+.cover::before { content: ""; position: absolute; right: 90px; top: 120px; width: 160px; height: 160px; border-radius: 50%; background: var(--orange); opacity: .35; }
+.mark { width: 72px; height: 72px; border-radius: 22px; background: var(--mayo); color: var(--fiery); display: grid; place-items: center; font: 800 26px var(--body); letter-spacing: -.02em; }
+.cover .eyebrow { margin-top: auto; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+.cover h1 { font-size: 64px; margin: 14px 0 18px; max-width: 640px; position: relative; z-index: 1; }
+.cover p { font-size: 18px; max-width: 560px; opacity: .95; position: relative; z-index: 1; }
+.cover .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; position: relative; z-index: 1; }
+.cover .meta span { background: rgba(80,35,20,.30); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+/* índice */
+.toc { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; columns: 2; column-gap: 28px; }
+.toc a { display: block; color: var(--bbq); text-decoration: none; padding: 4px 0; break-inside: avoid; font-size: 14.5px; }
+.toc a b { color: var(--fiery); font-family: var(--display); font-weight: 400; display: inline-block; width: 30px; }
+
+/* capítulos */
+section.ch { padding-top: 36px; }
+.ch-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 3px solid var(--fiery); padding-bottom: 10px; margin-bottom: 14px; }
+.ch-head .num { font-family: var(--display); color: var(--fiery); font-size: 30px; }
+.ch-head h2 { font-size: 30px; }
+.ch-head small { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--bbq-3); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.lead { font-size: 16.5px; color: var(--bbq-2); }
+
+.task { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px 8px; margin: 14px 0; break-inside: avoid-page; }
+.task h3 { font-family: var(--body); font-weight: 700; font-size: 16.5px; display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.task h3 .when { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fiery); background: var(--fiery-soft); padding: 3px 9px; border-radius: 999px; }
+ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 38px; margin: 9px 0; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--fiery); color: var(--mayo); display: grid; place-items: center; font-weight: 700; font-size: 12.5px; }
+
+.note { border-left: 4px solid var(--fiery); background: var(--fiery-soft); padding: 10px 14px; border-radius: 0 12px 12px 0; margin: 12px 0; font-size: 14px; break-inside: avoid; }
+.note.ok { border-color: var(--green); background: var(--green-soft); }
+.note.info { border-color: var(--orange); background: var(--orange-soft); }
+.note b:first-child { display: block; margin-bottom: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--mayo); background: var(--bbq); }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+.tag.new { background: var(--fiery-soft); color: var(--fiery); }
+
+figure { margin: 12px 0 6px; break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 8px 22px -14px rgba(80,35,20,.4); background: #fff; }
+figure.half img { width: 70%; margin: 0 auto; }
+figcaption { font-size: 12.5px; color: var(--bbq-2); margin-top: 6px; }
+figcaption b { color: var(--bbq); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-2 figure { margin: 0; }
+
+footer.end { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--bbq-3); }
+
+@page { size: A4; margin: 16mm 14mm 18mm; }
+@media print {
+  body { background: #fff; font-size: 10.6pt; }
+  .cover { min-height: auto; height: 296mm; margin: 0; padding: 30mm 24mm; }
+  .wrap { max-width: none; padding: 0; }
+  section.ch { padding-top: 26px; }
+  .ch-head { break-after: avoid; }
+  h4 { break-after: avoid; }
+  .toc-page { break-after: page; }
+  #cambios { break-before: page; padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="mark">BK</div>
+  <div class="eyebrow">Reloj CR · Burger King Colombia</div>
+  <h1>Manual para Recursos Humanos</h1>
+  <p>Cada tarea de RR. HH. en Reloj, paso a paso: fichas del personal, cargas desde el maestro de nómina, marcaciones, novedades, turnos, horas y el archivo de la quincena para Siesa.</p>
+  <div class="meta">
+    <span>Versión diciembre 2026</span>
+    <span>Despliegue del 11-dic-2026</span>
+    <span>Perfil: Recursos Humanos</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="toc-page">
+<section class="ch cont" style="padding-top:36px">
+  <div class="ch-head"><span class="num">·</span><h2>Contenido</h2></div>
+  <nav class="toc">
+    <a href="#cambios"><b>1</b>Qué cambió en diciembre</a>
+    <a href="#entrar"><b>2</b>Entrar y moverse en la app</a>
+    <a href="#colaboradores"><b>3</b>Colaboradores: la ficha</a>
+    <a href="#maestro"><b>4</b>Cargar el maestro de nómina</a>
+    <a href="#marcaciones"><b>5</b>Marcaciones: corregir y agregar</a>
+    <a href="#novedades"><b>6</b>Novedades</a>
+    <a href="#turnos"><b>7</b>Turnos (malla)</a>
+    <a href="#horas"><b>8</b>Horas laboradas</a>
+    <a href="#siesa"><b>9</b>Consolidado y archivo Siesa</a>
+    <a href="#tiendas"><b>10</b>Tiendas: horario por día</a>
+    <a href="#accesos"><b>11</b>Accesos y traslados</a>
+    <a href="#auditoria"><b>12</b>Auditoría y reportes</a>
+    <a href="#asistente"><b>13</b>El asistente (Claude o ChatGPT)</a>
+    <a href="#problemas"><b>14</b>Problemas frecuentes</a>
+  </nav>
+  <div class="note info" style="margin-top:18px"><b>Sobre las imágenes</b>Las capturas son de una copia de prueba con personas ficticias (marcadas «demo»). En su pantalla verá sus tiendas y su gente.</div>
+  <table>
+    <thead><tr><th>Dirección</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td><code>https://reloj.leia-softwarelab.tech</code></td><td>La aplicación (entre con su usuario de RR. HH.)</td></tr>
+      <tr><td><code>https://reloj.leia-softwarelab.tech/colaborador</code></td><td>Consulta del colaborador desde el celular, con cédula y PIN</td></tr>
+      <tr><td><code>https://timermcp.leia-softwarelab.tech/mcp</code></td><td>Conector del asistente en Claude o ChatGPT</td></tr>
+      <tr><td><code>https://manual.reloj.leia-softwarelab.tech</code></td><td>Manual de todos los perfiles</td></tr>
+    </tbody>
+  </table>
+</section>
+</div>
+
+<!-- 1 -->
+<section class="ch" id="cambios">
+  <div class="ch-head"><span class="num">1</span><h2>Qué cambió en diciembre</h2><small>Despliegue 11-dic</small></div>
+  <p class="lead">La app tiene un diseño nuevo y RR. HH. gana tareas de nómina. Esto es lo que cambia en su trabajo diario.</p>
+  <table>
+    <thead><tr><th>Tema</th><th>Cómo es ahora</th><th>Capítulo</th></tr></thead>
+    <tbody>
+      <tr><td><b>Menú</b></td><td>Barra de iconos a la izquierda con grupos: Inicio, Operación, Personal, Administración, Parametrización de nómina y Asistente IA. Cada perfil ve solo lo suyo; una pantalla ajena devuelve a Inicio.</td><td>2</td></tr>
+      <tr><td><b>Colaboradores</b> <span class="tag new">nuevo</span></td><td>«Personas» pasa a llamarse Colaboradores: tabla con filtros por región, ciudad, tienda y estado. La ficha se llena en 4 pasos con los campos del maestro de nómina.</td><td>3</td></tr>
+      <tr><td><b>Cédula repetida</b></td><td>Se avisa al salir del campo y dice en qué ficha está (nombre, código, tienda y estado) y qué hacer.</td><td>3</td></tr>
+      <tr><td><b>Carga del maestro</b> <span class="tag new">nuevo</span></td><td>El Excel de personal activo se carga de una vez desde el asistente o con un programa: actualiza a quien ya existe y crea a quien falta.</td><td>4</td></tr>
+      <tr><td><b>Salarios</b></td><td>Nadie ve sueldos ni valores en pesos en Reloj. Siesa liquida. Reloj entrega horas y conceptos.</td><td>9</td></tr>
+      <tr><td><b>Nómina de la quincena</b> <span class="tag new">nuevo</span></td><td>Consolidado de horas con el archivo plano para Siesa (Excel o CSV) y el cálculo detallado por día. Marcas redondeadas a la media hora.</td><td>9</td></tr>
+      <tr><td><b>Conceptos de nómina</b> <span class="tag new">nuevo</span></td><td>Catálogo fijo de conceptos Siesa (005 a 011) que usa el consolidado.</td><td>9</td></tr>
+      <tr><td><b>Novedades</b></td><td>Filtros por tipo, fechas y texto (nombre, código o cédula), contador y «Limpiar». Botón Aprobar en la fila y confirmación visible de quién aprobó.</td><td>6</td></tr>
+      <tr><td><b>Marcaciones</b></td><td>RR. HH. corrige la hora (mismo día, con motivo) y agrega marcas faltantes. Cada marca muestra su historial de cambios.</td><td>5</td></tr>
+      <tr><td><b>Turnos</b></td><td>Gerencia y coordinación aparte, con fila de cobertura por día. Navegación por semana e historial de versiones. RR. HH. corrige semanas cerradas.</td><td>7</td></tr>
+      <tr><td><b>Horario de tienda</b> <span class="tag new">nuevo</span></td><td>Apertura y cierre por día de la semana, con fecha de vigencia. La cobertura de cada día se calcula con él.</td><td>10</td></tr>
+      <tr><td><b>Enrolamiento</b></td><td>Búsqueda por cédula, primero los no enrolados; exige las 3 muestras.</td><td>3</td></tr>
+      <tr><td><b>«Gerente de zona»</b></td><td>Es el nombre que usa la app para el antiguo «gerente regional» o «distrital».</td><td>—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="entrar">
+  <div class="ch-head"><span class="num">2</span><h2>Entrar y moverse en la app</h2></div>
+  <div class="task">
+    <h3>Entrar <span class="when">Diario</span></h3>
+    <ol class="steps">
+      <li>Abra <code>https://reloj.leia-softwarelab.tech</code> y pulse <b>Personal administrativo</b>.</li>
+      <li>Escriba su correo y su contraseña de RR. HH. (y el código de verificación si lo tiene activo). Pulse <span class="ui">Entrar</span>.</li>
+      <li>Llega a <b>Inicio</b>: los módulos que su perfil puede abrir y, abajo, los pendientes y alertas (por ejemplo, franjas de una malla sin gerente ni coordinador).</li>
+    </ol>
+    <figure><img src="img/rrhh-v2-inicio.jpg" alt="Inicio"><figcaption><b>Inicio.</b> Tarjetas de los módulos de RR. HH. Las alertas se cierran con «Marcar revisada».</figcaption></figure>
+  </div>
+  <h4>Dónde está cada cosa (menú de RR. HH.)</h4>
+  <table>
+    <thead><tr><th>Grupo del menú</th><th>Pantallas</th></tr></thead>
+    <tbody>
+      <tr><td>Operación</td><td>Tiendas · Novedades · Turnos · Horas laboradas · Marcaciones</td></tr>
+      <tr><td>Personal</td><td>Colaboradores · Enrolamiento biométrico · Accesos y traslados · Historial de autorizaciones</td></tr>
+      <tr><td>Administración</td><td>Reportes · Reportes gerenciales · Dispositivos · Auditoría</td></tr>
+      <tr><td>Parametrización de nómina</td><td>Conceptos de nómina · Consolidado de horas</td></tr>
+      <tr><td>Asistente IA</td><td>Preguntas sobre asistencia y horas con gráficos</td></tr>
+    </tbody>
+  </table>
+  <div class="note info"><b>La sesión dura 12 horas</b>Después la app pide entrar de nuevo. Si olvida la contraseña, pídala al administrador: la app no envía correos de recuperación.</div>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="colaboradores">
+  <div class="ch-head"><span class="num">3</span><h2>Colaboradores: la ficha</h2><small>Personal › Colaboradores</small></div>
+  <p class="lead">RR. HH. es el único perfil que crea, edita, traslada, activa, desactiva y da de baja personas. Los demás ven la ficha en consulta.</p>
+  <figure><img src="img/rrhh-v2-colaboradores.jpg" alt="Colaboradores"><figcaption><b>Colaboradores.</b> Filtros por región, ciudad, tienda y estado, buscador por nombre, código o cédula, <b>Exportar</b> y <b>Agregar persona</b>. Debajo del nombre se avisa lo que falta («sin cédula», «sin fecha de ingreso»).</figcaption></figure>
+
+  <div class="task">
+    <h3>Crear una persona <span class="when">Ingresos</span></h3>
+    <ol class="steps">
+      <li>Pulse <span class="ui">+ Agregar persona</span>. Se abre la ficha en una ventana, en 3 pasos.</li>
+      <li><b>Paso 1 · Identificación:</b> cédula (columna «Empleado» del maestro), nombre completo (nombres y apellidos), código en Reloj (por ejemplo, <code>BV-16</code>) y centro de operación (la tienda).</li>
+      <li><b>Paso 2 · Datos laborales:</b> cargo, modalidad, centro de costo, <b>tipo de jornada</b>, fecha de ingreso, estado laboral y contrato en Siesa.</li>
+      <li><b>Paso 3 · Contacto:</b> género, fecha de nacimiento, celular, email y ciudad de contacto.</li>
+      <li>Pulse <span class="ui">Crear colaborador</span>. Si un dato está mal (código o cédula repetidos, email o celular inválidos), el aviso sale debajo del botón y no se guarda nada.</li>
+      <li>Avise a la tienda: el gerente o coordinador debe <b>enrolar su rostro</b> (Personal › Enrolamiento biométrico, 3 muestras) antes de que pueda marcar.</li>
+    </ol>
+    <div class="grid-2">
+      <figure><img src="img/rrhh-v2-ficha-1c.jpg" alt="Paso 1"><figcaption><b>Paso 1 · Identificación.</b></figcaption></figure>
+      <figure><img src="img/rrhh-v2-ficha-2.jpg" alt="Paso 2"><figcaption><b>Paso 2 · Datos laborales.</b> El tipo de jornada define las horas de referencia y si es responsable de turno.</figcaption></figure>
+    </div>
+    <div class="note"><b>Sin cédula o sin tipo de jornada no se puede programar</b>La persona aparece como «ficha incompleta» en Turnos y el gerente no le puede asignar turnos.</div>
+  </div>
+
+  <div class="task">
+    <h3>Editar una ficha <span class="when">Cuando cambie un dato</span></h3>
+    <ol class="steps">
+      <li>Filtre por tienda o busque a la persona, y pulse <span class="ui">Editar</span> en su fila.</li>
+      <li>Cambie de paso con los números (1 a 4); los datos se conservan entre pasos.</li>
+      <li>Pulse <span class="ui">Guardar</span>. El cambio queda en Auditoría con el valor anterior y el nuevo.</li>
+    </ol>
+    <figure class="half"><img src="img/rrhh-v2-ficha-3.jpg" alt="Paso 3"><figcaption><b>Paso 3 · Contacto y datos personales.</b></figcaption></figure>
+  </div>
+
+  <div class="task">
+    <h3>«Esa cédula ya está en la ficha de…» <span class="when">Fichas repetidas</span></h3>
+    <p>Reloj no permite la misma cédula en dos fichas, aunque una esté inactiva o de baja. El aviso dice cuál la tiene. Si es la misma persona creada dos veces:</p>
+    <ol class="steps">
+      <li>En el filtro <b>Estado</b>, elija <b>Inactivas</b> o <b>De baja</b> y abra la ficha que nombra el aviso.</li>
+      <li>Borre el campo «Empleado (cédula)» y pulse <span class="ui">Guardar</span>.</li>
+      <li>En el paso 4, pulse <span class="ui">Dar de baja y borrar rostro</span> para que no vuelva a aparecer. Sus marcas se conservan.</li>
+      <li>Abra la ficha correcta (la que tiene el rostro enrolado), escriba la cédula y guarde.</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h3>Trasladar, desactivar o dar de baja <span class="when">Cuando pase</span></h3>
+    <ul>
+      <li><b>Traslado definitivo:</b> en el paso 1 cambie el <b>centro de operación</b> y guarde. Para unos días en otra tienda no use esto: es un traslado temporal (capítulo 11).</li>
+      <li><b>Desactivar / Activar:</b> botón en la ficha. La persona inactiva no marca ni aparece en la malla, pero conserva todo.</li>
+      <li><b>Retiro:</b> en el paso 2 ponga el estado <b>Retirado</b> y la fecha de retiro. Después de cerrar la nómina del periodo, en el paso 4 pulse <span class="ui">Dar de baja y borrar rostro</span> (Ley 1581). Se puede <b>Restaurar</b> si fue un error.</li>
+      <li><b>Borrar rostro para volver a enrolar:</b> cuando se enroló a la persona equivocada. No la da de baja.</li>
+    </ul>
+    <figure class="half"><img src="img/rrhh-v2-ficha-4.jpg" alt="Paso 4"><figcaption><b>Paso 4 · Rostro, PIN y baja.</b> Dar de baja, PIN de consulta del colaborador y expediente en PDF.</figcaption></figure>
+  </div>
+
+  <div class="task">
+    <h3>PIN para que el colaborador consulte sus horas <span class="when">A pedido</span></h3>
+    <ol class="steps">
+      <li>Abra la ficha y vaya al paso 4, «Consulta desde el celular (no marca)».</li>
+      <li>Pulse <span class="ui">Generar PIN</span>. El PIN de 6 dígitos se muestra <b>una sola vez</b>: entréguelo en persona. Si la ficha no tiene cédula, el botón está desactivado.</li>
+      <li>El colaborador abre <code>/colaborador</code> en su celular y entra con su cédula y ese PIN. Ve su malla, sus marcas, sus horas y si llegó tarde. No puede marcar desde ahí.</li>
+    </ol>
+    <p>Generar un PIN nuevo anula el anterior.</p>
+  </div>
+
+  <div class="task">
+    <h3>Exportar la lista y el expediente</h3>
+    <ul>
+      <li><b>Exportar</b> descarga la lista visible (con los filtros aplicados) con las columnas del maestro de nómina: Empleado, Nombre, Cargo, modalidad, C.O., centro de costo, fecha de ingreso, género, celular, email, ciudad y fecha de nacimiento.</li>
+      <li><b>Expediente de cumplimiento (PDF)</b>, en el paso 4: horas, marcaciones, correcciones aprobadas y alertas de una persona entre dos fechas.</li>
+    </ul>
+  </div>
+
+  <div class="task">
+    <h3>Tipos de jornada <span class="when">Configuración</span></h3>
+    <p>Al final de Colaboradores está la tabla <b>Tipos de jornada</b>: días y horas por semana (o mínimo), almuerzo, si es responsable de turno y vigencia. Pulse <span class="ui">Editar</span> en una fila o <span class="ui">Nuevo tipo</span>. Las horas del tipo son la referencia para validar mallas y detectar excesos (42 h semanales desde julio de 2026, Ley 2101 de 2021).</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="maestro">
+  <div class="ch-head"><span class="num">4</span><h2>Cargar el maestro de nómina</h2><small>Asistente o programa</small></div>
+  <p class="lead">El Excel de personal activo que exporta nómina se carga de una vez. Reloj reconoce a cada persona por su cédula: nunca la duplica.</p>
+  <h4>Columnas del Excel</h4>
+  <p>Empleado (cédula) · Nombre del empleado · Descripcion del cargo · modalidad · Descripcion C.O. (tienda) · Descripcion ccosto · Fecha ingreso · Genero del empleado · Celular del contacto · Email del contacto · Ciudad de contacto · fecha de nacimiento.</p>
+  <h4>Qué hace con cada fila</h4>
+  <table>
+    <thead><tr><th>Caso</th><th>Qué hace Reloj</th></tr></thead>
+    <tbody>
+      <tr><td>La cédula ya existe</td><td>Actualiza cargo, modalidad, centro de costo, fechas, género y contacto. No cambia nombre, código, tienda ni tipo de jornada; si algo no coincide, lo avisa.</td></tr>
+      <tr><td>La cédula no existe</td><td>Crea la ficha en la tienda del C.O., con el siguiente código libre de esa tienda y el tipo de jornada deducido del cargo y la modalidad.</td></tr>
+      <tr><td>Dato vacío en el Excel</td><td>No borra el que ya tiene Reloj.</td></tr>
+      <tr><td>Persona dada de baja</td><td>No la restaura sola: lo avisa. Para restaurarla hay que pedirlo expresamente y volver a enrolarla.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Cargo o modalidad en el Excel</th><th>Tipo de jornada en Reloj</th></tr></thead>
+    <tbody>
+      <tr><td>Coordinador de Turno</td><td>Coordinador de Turno</td></tr>
+      <tr><td>Gerente de Restaurante o Gerente Junior</td><td>Gerente Junior (se avisa si el cargo no dice «Junior»)</td></tr>
+      <tr><td>Amigo-BK</td><td>AMIGO BK</td></tr>
+      <tr><td>Modalidad «Medio tiempo»</td><td>Medio Tiempo Jornada Variable</td></tr>
+      <tr><td>Cualquier otro</td><td>Empleado General Tiempo Completo</td></tr>
+    </tbody>
+  </table>
+  <div class="task">
+    <h3>Con el asistente <span class="when">Recomendado</span></h3>
+    <ol class="steps">
+      <li>En Claude o ChatGPT, abra una conversación con el conector <b>Reloj CR</b> activo (capítulo 13) y adjunte o pegue el Excel.</li>
+      <li>Escriba: «Carga este personal en Reloj CR. Primero muéstrame la simulación».</li>
+      <li>Revise el resumen: cuántas personas se <b>crean</b>, cuáles se <b>actualizan</b> (con cada cambio), cuáles tienen <b>error</b> y los <b>avisos</b> (bajas, otra tienda, nombres distintos, cargos asimilados).</li>
+      <li>Corrija en el Excel lo que tenga error, o pida dejar esas filas por fuera.</li>
+      <li>Si está de acuerdo, responda «Sí, aplícalo». El asistente informa creados, actualizados y errores.</li>
+      <li>Avise a cada tienda que enrole a las personas <b>nuevas</b>.</li>
+    </ol>
+    <p>Repetir la carga con el mismo archivo no duplica nada: informa «sin cambios».</p>
+  </div>
+  <div class="note info"><b>Sin asistente</b>Soporte técnico tiene la misma carga como programa (<code>scripts/cargar-maestro.mjs</code>), con el Excel guardado como CSV. Primero simula y solo escribe con confirmación.</div>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="marcaciones">
+  <div class="ch-head"><span class="num">5</span><h2>Marcaciones: corregir y agregar</h2><small>Operación › Marcaciones</small></div>
+  <p class="lead">Solo RR. HH. (y el superadministrador) corrige marcas. Toda corrección exige motivo y deja el valor anterior en el historial.</p>
+  <figure><img src="img/rrhh-v2-marcacion-detalle.jpg" alt="Marcaciones"><figcaption><b>Marcaciones.</b> Elija la tienda arriba. A la izquierda, las marcas; al seleccionar una, a la derecha su detalle, <b>Corregir esta marcación</b>, su <b>Historial de cambios</b> y <b>Agregar marcación faltante</b>.</figcaption></figure>
+  <div class="task">
+    <h3>Corregir la hora de una marca <span class="when">Mismo día</span></h3>
+    <ol class="steps">
+      <li>Elija la tienda arriba y seleccione la marca a la izquierda.</li>
+      <li>En <b>Corregir esta marcación</b>, escriba la nueva fecha y hora. Solo se puede mover <b>dentro del mismo día</b>.</li>
+      <li>Si el tipo estaba mal (por ejemplo, marcó Salida en vez de Entrada), elíjalo en «Nuevo tipo».</li>
+      <li>Escriba el motivo y pulse <span class="ui">Registrar corrección</span>.</li>
+      <li>Abajo, <b>Historial de cambios</b> muestra antes → después, motivo, quién y cuándo.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h3>Agregar una marca que falta <span class="when">Olvidos</span></h3>
+    <ol class="steps">
+      <li>En <b>Agregar marcación faltante</b>, elija la persona, la fecha y hora y el tipo (Entrada, Salida almuerzo, Salida).</li>
+      <li>Escriba el motivo (por ejemplo, «Olvidó marcar; confirmado por el gerente») y guarde.</li>
+      <li>La marca queda como manual, con su motivo, y cuenta para las horas. Para mover una marca a otro día, use esta opción, no la corrección.</li>
+    </ol>
+  </div>
+  <div class="note info"><b>Nueva entrada después de la salida</b>Si alguien marca Entrada otra vez después de su Salida, la tablet la registra. Si cae fuera de su turno aprobado, queda como novedad «Nueva entrada fuera de turno» para que la apruebe el gerente o RR. HH. (capítulo 6).</div>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="novedades">
+  <div class="ch-head"><span class="num">6</span><h2>Novedades</h2><small>Operación › Novedades</small></div>
+  <p class="lead">Vacaciones, incapacidades, licencias, retiros, marcas en tienda no autorizada, horas adicionales y entradas fuera de turno, cada una con quién la registró y quién la decidió.</p>
+  <figure><img src="img/rrhh-v2-novedades.jpg" alt="Novedades"><figcaption><b>Novedades.</b> Tarjetas de pendientes, urgentes y aprobadas hoy; pestañas por estado; filtros por tienda, colaborador, tipo, fechas y texto.</figcaption></figure>
+  <div class="task">
+    <h3>Registrar una novedad <span class="when">Programada</span></h3>
+    <ol class="steps">
+      <li>Pulse <span class="ui">+ Reportar novedad</span>.</li>
+      <li>Elija la persona, el tipo (vacaciones, incapacidad, capacitación, licencia, retiro…), la fecha de inicio y la de fin (si es un solo día, deje «Hasta» vacío) y escriba la observación.</li>
+      <li>En <b>Evidencia</b> escriba el número de incapacidad u otra referencia. No escriba datos médicos.</li>
+      <li>Pulse <span class="ui">Registrar</span>. La novedad aparece en la malla de esa semana y afecta la cobertura de la tienda.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h3>Buscar y revisar</h3>
+    <ol class="steps">
+      <li>Use las pestañas (Pendientes, Urgentes, Horas adicionales, Programadas, Aprobadas, Rechazadas, Todas).</li>
+      <li>Filtre por tienda, colaborador, tipo y fechas, o busque por nombre, código, cédula u observación. «Limpiar» quita los filtros.</li>
+      <li>Pulse <span class="ui">Ver</span> para el detalle: periodo, causa, evidencia, quién la registró y su estado.</li>
+    </ol>
+    <figure class="half"><img src="img/rrhh-v2-novedad-detalle.jpg" alt="Detalle"><figcaption><b>Detalle de una novedad.</b></figcaption></figure>
+  </div>
+  <h4>Quién aprueba cada novedad</h4>
+  <table>
+    <thead><tr><th>Novedad</th><th>La aprueba</th></tr></thead>
+    <tbody>
+      <tr><td>Nueva entrada fuera de turno</td><td><b>RR. HH.</b> o el gerente de tienda (botón <span class="ui">Aprobar</span> o <span class="ui">Revisar o rechazar</span> en la fila)</td></tr>
+      <tr><td>Programadas (vacaciones, incapacidad, licencia…)</td><td>Gerente de zona</td></tr>
+      <tr><td>Urgentes y marcas en tienda no autorizada</td><td>Gerente de zona</td></tr>
+      <tr><td>Horas adicionales (exceso sobre la jornada)</td><td>Gerente de zona. Aprobarlas <b>no</b> las liquida: el pago lo define nómina en Siesa.</td></tr>
+    </tbody>
+  </table>
+  <p>Rechazar exige un comentario. Una vez decidida, la fila muestra «Aprobada por… el…».</p>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="turnos">
+  <div class="ch-head"><span class="num">7</span><h2>Turnos (malla)</h2><small>Operación › Turnos</small></div>
+  <p class="lead">El gerente de tienda arma la malla del equipo, el gerente de zona programa a gerentes y coordinadores y la aprueba. Aprobada, la semana queda cerrada: solo RR. HH. la corrige.</p>
+  <figure><img src="img/rrhh-v2-turnos.jpg" alt="Turnos"><figcaption><b>Turnos.</b> Semana con flechas o fecha, tienda, estado de la versión. Arriba, franjas sin gerente ni coordinador y advertencias de jornada (enlazadas a la fila). Gerencia y coordinación van aparte, con la fila <b>Cobertura</b> por día; debajo, el Equipo.</figcaption></figure>
+  <div class="task">
+    <h3>Consultar una semana</h3>
+    <ol class="steps">
+      <li>Elija la tienda y la semana (flechas ‹ › o la fecha). La etiqueta dice el estado: borrador, enviada, aprobada (vigente) o devuelta.</li>
+      <li>Revise las <b>franjas sin gerente ni coordinador</b> (en rojo) y las <b>advertencias</b>: al tocar una, la app lleva a la fila de esa persona.</li>
+      <li>Al final está el <b>Historial de versiones</b>: quién la creó, la envió y la decidió, y el motivo de cada cambio. «Ver» abre una versión anterior en consulta, con las celdas distintas resaltadas.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h3>Corregir una semana ya aprobada <span class="when">Solo RR. HH.</span></h3>
+    <ol class="steps">
+      <li>Abra la semana aprobada, escriba la <b>justificación del cambio</b> (por ejemplo, «Incapacidad de Jesús el 3-dic») y pulse <span class="ui">Nueva versión</span>. Queda un borrador; la versión aprobada sigue vigente mientras tanto.</li>
+      <li>Haga el cambio en la celda: el editor se abre justo debajo de la persona, con selección de días.</li>
+      <li>Pulse <span class="ui">Aprobar corrección</span>: con un solo botón queda aprobada. La versión anterior queda en el historial.</li>
+    </ol>
+    <p>Los cambios en días que ya pasaron también son solo de RR. HH.</p>
+  </div>
+  <div class="note info"><b>Por qué importa una malla aprobada</b>Reloj mide llegadas tarde, almuerzos y horas programadas solo contra la malla <b>aprobada</b>. Sin ella, el consolidado lo cuenta todo como ordinario y lo marca como «sin malla aprobada».</div>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="horas">
+  <div class="ch-head"><span class="num">8</span><h2>Horas laboradas</h2><small>Operación › Horas laboradas</small></div>
+  <p class="lead">Horas de la semana por persona: referencia del tipo de jornada, programadas en la malla aprobada, trabajadas netas (sin almuerzo), diferencia y exceso, con el estado de cada caso.</p>
+  <figure><img src="img/rrhh-v2-horas.jpg" alt="Horas laboradas"><figcaption><b>Horas laboradas.</b> Filtros por semana, zona, tienda, empleado, revisión y búsqueda. A la derecha, el corte (fecha y hora del cálculo).</figcaption></figure>
+  <div class="task">
+    <h3>Revisar la semana <span class="when">Semanal</span></h3>
+    <ol class="steps">
+      <li>Elija la semana (lunes) y la tienda. En <b>Revisión</b> elija «Con pendientes» para ver solo lo que hay que resolver.</li>
+      <li>Lea el <b>Estado</b> de cada persona: incidencias (marcas faltantes, almuerzo), tardanzas, bajo mínimo o exceso sobre la jornada.</li>
+      <li>Resuelva cada caso: corrija o agregue marcas (capítulo 5), pida al gerente de zona aprobar la malla o las horas adicionales (capítulo 6).</li>
+      <li>Pulse <span class="ui">Descargar CSV / Excel</span>. La descarga respeta los filtros y la búsqueda, y lleva la fecha de corte.</li>
+    </ol>
+  </div>
+  <div class="note info"><b>«parcial»</b>Si a un día le falta una marca, las horas llevan la etiqueta «parcial»: Reloj no inventa la marca que falta y suma solo los tramos completos.</div>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="siesa">
+  <div class="ch-head"><span class="num">9</span><h2>Consolidado y archivo Siesa</h2><small>Parametrización de nómina</small></div>
+  <p class="lead">Al cierre de cada quincena, RR. HH. revisa el consolidado y descarga el archivo plano para Siesa. Reloj entrega horas por concepto, nunca valores en pesos: Siesa liquida.</p>
+  <figure><img src="img/rrhh-v2-consolidado.jpg" alt="Consolidado de horas"><figcaption><b>Consolidado de horas.</b> Arriba, <b>Nómina de la quincena (Siesa)</b> con sus descargas. Debajo, filtros, indicadores (total, ordinarias, extras, recargos), inconsistencias por corregir y el detalle por persona y día.</figcaption></figure>
+  <div class="task">
+    <h3>Cerrar la quincena <span class="when">Quincenal</span></h3>
+    <ol class="steps">
+      <li>Confirme que todas las semanas del periodo tengan malla <b>aprobada</b> en todas las tiendas (capítulo 7).</li>
+      <li>En <b>Consolidado de horas</b>, ponga las fechas de la quincena (Desde / Hasta) y, si quiere, la zona y la tienda.</li>
+      <li>Revise <b>Inconsistencias de marcación por corregir</b>: falta entrada, falta salida, sin malla aprobada y tardanzas críticas (más de 15 min). Corríjalas en Marcaciones con «Ir a Marcaciones».</li>
+      <li>En <b>Nómina de la quincena (Siesa)</b>, elija el mes, la quincena (1 al 15 o 16 al fin de mes) y la tienda. Marque «Incluir novedades (días)» si nómina las necesita en el archivo.</li>
+      <li>Lea los avisos sobre el archivo. Por ejemplo: personas con una identificación con letras u otros signos (no van al archivo hasta corregir la cédula) o días con una marca faltante.</li>
+      <li>Descargue <span class="ui">Archivo Siesa (Excel)</span> o <span class="ui">Archivo Siesa (CSV)</span>: columnas Cédula, Valor (horas), Fecha, Concepto y Contrato. Para revisar, <span class="ui">Cálculo detallado (Excel)</span> muestra el cálculo de cada día.</li>
+      <li>Entregue el archivo a nómina para cargarlo en Siesa.</li>
+    </ol>
+  </div>
+  <h4>Cómo calcula</h4>
+  <ul>
+    <li><b>Redondeo de marcas</b> antes de calcular: minutos 0–19 → en punto; 20–49 → y media; 50–59 → la hora siguiente. En el detalle, la flecha → indica la hora redondeada.</li>
+    <li><b>Dominical y festivo</b> van por separado (conceptos 006/007 y 008/009); un festivo en domingo cuenta como festivo; cada hora cuenta en el día en que ocurre.</li>
+    <li><b>Descanso sin regreso:</b> se asume el almuerzo programado. <b>Sin marcas de descanso:</b> se descuenta el almuerzo de la malla de las horas con menos recargo.</li>
+    <li><b>Falta la salida:</b> el día se cierra al fin del turno. Sin turno no se inventa nada hasta la medianoche.</li>
+    <li><b>Sin malla aprobada:</b> todo cuenta como ordinario y sin extras.</li>
+  </ul>
+  <div class="task">
+    <h3>Conceptos de nómina <span class="when">Consulta</span></h3>
+    <p>Parametrización de nómina › <b>Conceptos de nómina</b> muestra el catálogo fijo de conceptos Siesa que usa el archivo: ordinarias, recargos nocturno, dominical y festivo (005 a 009) y extras (010 y 011). Es de consulta: se cambia solo si nómina define otro código con soporte técnico.</p>
+    <figure class="half"><img src="img/rrhh-v2-conceptos.jpg" alt="Conceptos"><figcaption><b>Conceptos de nómina.</b> Catálogo fijo.</figcaption></figure>
+  </div>
+  <div class="note"><b>La cédula debe ser solo números</b>El archivo Siesa no recorta identificaciones: una cédula con letras o puntos deja a esa persona por fuera y el aviso la nombra. Corríjala en Colaboradores antes de descargar.</div>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="tiendas">
+  <div class="ch-head"><span class="num">10</span><h2>Tiendas: horario por día</h2><small>Operación › Tiendas</small></div>
+  <p class="lead">Cada tienda tiene apertura y cierre por día de la semana, desde una fecha de vigencia. La malla calcula con ese horario la cobertura obligatoria de gerente o coordinador.</p>
+  <figure><img src="img/rrhh-v2-tiendas-horario.jpg" alt="Tiendas"><figcaption><b>Tiendas.</b> La tabla resume el horario de cada tienda. Con <b>Horarios</b> se abre el editor por día con su vigencia.</figcaption></figure>
+  <div class="task">
+    <h3>Cambiar el horario de una tienda</h3>
+    <ol class="steps">
+      <li>Pulse <span class="ui">Horarios</span> en la fila de la tienda.</li>
+      <li>En <b>Nuevo horario</b>, ponga la fecha <b>Vigente desde</b>.</li>
+      <li>Escriba apertura y cierre de cada día, o márquelo como cerrado. «Copiar lunes…» repite el horario del lunes en los demás días.</li>
+      <li>Guarde. Rige desde esa fecha hasta el siguiente horario; las semanas anteriores conservan el suyo. Un día cerrado no exige gerente ni coordinador.</li>
+    </ol>
+    <p>El historial muestra el horario vigente, el programado y los anteriores. Solo se pueden borrar los que todavía no rigen.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="ch" id="accesos">
+  <div class="ch-head"><span class="num">11</span><h2>Accesos y traslados</h2><small>Personal › Accesos y traslados</small></div>
+  <p class="lead">Dónde puede marcar cada persona, además de su tienda base, y los préstamos por días a otra tienda.</p>
+  <figure><img src="img/rrhh-v2-accesos.jpg" alt="Accesos"><figcaption><b>Accesos y traslados.</b> El formulario de traslado temporal queda fijo arriba; debajo, la tabla de tiendas por persona. El historial está en «Historial de autorizaciones».</figcaption></figure>
+  <div class="task">
+    <h3>Traslado temporal (movilidad) <span class="when">Coberturas</span></h3>
+    <ol class="steps">
+      <li>Elija la persona, la tienda destino, las fechas y el motivo (cobertura, incapacidad, capacitación…).</li>
+      <li>Autorice. La persona aparece en la malla y en la tablet de la tienda destino esos días, sin cambiar su tienda base.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h3>Habilitar una tienda o revocar un acceso</h3>
+    <p>En la tabla, marque la casilla de la tienda donde la persona puede marcar (permanente o hasta una fecha). Para quitarlo, revóquelo: queda en el <b>Historial de autorizaciones</b>.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="ch" id="auditoria">
+  <div class="ch-head"><span class="num">12</span><h2>Auditoría y reportes</h2><small>Administración</small></div>
+  <div class="task">
+    <h3>Auditoría</h3>
+    <p>Cada cambio queda registrado: quién, cuándo, sobre quién y en qué tienda, con el valor anterior y el nuevo. Arriba, el sello de integridad: en verde significa que ningún registro se alteró por fuera de la app.</p>
+    <figure><img src="img/rrhh-v2-auditoria.jpg" alt="Auditoría"><figcaption><b>Auditoría.</b> Eventos con quién y cuándo; a la derecha, el detalle del evento.</figcaption></figure>
+  </div>
+  <div class="task">
+    <h3>Reportes</h3>
+    <p>Abre en <b>Resumen del mes</b> (asistencia, tardanzas, ausentismo, omisiones y horas); la pestaña <b>Un día específico</b> muestra un día. Exporta a CSV, XLSX y PDF. Muestra horas y días, nunca valores en pesos.</p>
+    <figure><img src="img/rrhh-v2-reportes.jpg" alt="Reportes"><figcaption><b>Reportes.</b></figcaption></figure>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="ch" id="asistente">
+  <div class="ch-head"><span class="num">13</span><h2>El asistente (Claude o ChatGPT)</h2></div>
+  <p class="lead">Con el conector, RR. HH. consulta y carga información conversando, con su propio usuario y sus mismos permisos. Todo queda en la auditoría a su nombre.</p>
+  <div class="task">
+    <h3>Conectar <span class="when">Una vez</span></h3>
+    <ol class="steps">
+      <li>En Claude: Ajustes › Conectores › <b>Agregar conector personalizado</b>. Nombre <code>Reloj CR</code>, URL <code>https://timermcp.leia-softwarelab.tech/mcp</code>. En ChatGPT: Ajustes › Conectores (modo desarrollador) con la misma URL.</li>
+      <li>En la pantalla «Reloj CR — pide actuar como usted», escriba su correo y contraseña de Reloj.</li>
+      <li>Pruebe: «¿Quién soy en Reloj?». Debe responder con su nombre y el perfil RR. HH.</li>
+    </ol>
+  </div>
+  <table>
+    <thead><tr><th>Para</th><th>Escriba</th></tr></thead>
+    <tbody>
+      <tr><td>Cargar personal</td><td>«Carga este listado de personal activo. Primero muéstrame qué vas a crear y qué vas a actualizar.»</td></tr>
+      <tr><td>Completar una ficha</td><td>«A Kelly Manjarres ponle centro de costo PUNTOS DE VENTA y celular 300 000 0000.»</td></tr>
+      <tr><td>Retiro</td><td>«Jonathan Castañeda se retira; ponle estado retirado con fecha 2026-12-15.»</td></tr>
+      <tr><td>Novedad</td><td>«Registra incapacidad de Jesús Cantillo del 3 al 5 de diciembre.»</td></tr>
+      <tr><td>Fichas incompletas</td><td>«¿Quién en Alto Prado no tiene cédula, tipo de jornada o fecha de ingreso?»</td></tr>
+      <tr><td>Corte de quincena</td><td>«Dame el corte de la primera quincena de diciembre de Alto Prado, con recargos nocturnos y dominicales.»</td></tr>
+      <tr><td>Puntualidad</td><td>«¿Quién llegó tarde esta semana en Buenavista y cuántos minutos?»</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Antes de responder «sí»</b>El asistente pide confirmación antes de cargar, crear, trasladar o cambiar una ficha. Lea lo que va a hacer. No puede crear ni corregir marcas, ver salarios, enrolar rostros ni dar de baja: eso se hace en la web.</div>
+  <div class="note info"><b>Datos personales</b>Lo que el asistente consulta viaja al proveedor de IA conectado (Anthropic u OpenAI). Úselo con la cuenta corporativa autorizada y sin entrenamiento con sus datos. No comparta los Excel del maestro por canales abiertos.</div>
+</section>
+
+<!-- 14 -->
+<section class="ch" id="problemas">
+  <div class="ch-head"><span class="num">14</span><h2>Problemas frecuentes</h2></div>
+  <table>
+    <thead><tr><th>Qué pasa</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>«Esa cédula ya está en la ficha de…»</td><td>Es una ficha repetida: siga los pasos del capítulo 3.</td></tr>
+      <tr><td>No veo a alguien en Colaboradores</td><td>Revise los filtros: <b>Tienda</b> y <b>Estado</b> (por defecto, solo activas). Use «Limpiar filtros» o busque por cédula.</td></tr>
+      <tr><td>Una persona nueva no aparece en la tablet</td><td>Falta enrolar su rostro (3 muestras). La tablet se actualiza sola al terminar.</td></tr>
+      <tr><td>Alguien quedó fuera del archivo Siesa</td><td>Su cédula tiene letras u otros signos: corríjala en la ficha y descargue de nuevo.</td></tr>
+      <tr><td>Las horas salen todas ordinarias</td><td>La semana no tiene malla aprobada. Pida al gerente de zona aprobarla.</td></tr>
+      <tr><td>«parcial» en las horas</td><td>Falta una marca ese día: agréguela en Marcaciones con su motivo.</td></tr>
+      <tr><td>No puedo mover una marca a otro día</td><td>La corrección es solo dentro del mismo día. Use «Agregar marcación faltante» en el día correcto.</td></tr>
+      <tr><td>El colaborador no entra en <code>/colaborador</code></td><td>No tiene PIN o su ficha no tiene cédula: genérelo en el paso 4 de su ficha.</td></tr>
+      <tr><td>El asistente no ofrece cargar personal</td><td>Entró con un usuario que no es de RR. HH.: conecte de nuevo con el suyo.</td></tr>
+    </tbody>
+  </table>
+  <p>Si algo no se resuelve, escriba al administrador de Reloj CR con la pantalla, el usuario, la hora y, si fue en el asistente, su pedido y la respuesta.</p>
+  <footer class="end">Reloj CR · Manual para Recursos Humanos · Versión diciembre 2026. Las capturas usan datos ficticios. Manual de todos los perfiles: manual.reloj.leia-softwarelab.tech</footer>
+</section>
+
+</div>
+</body>
+</html>

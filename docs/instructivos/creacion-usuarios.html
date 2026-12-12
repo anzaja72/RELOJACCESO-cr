@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo: crear y administrar usuarios en Reloj CR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta del cliente (Burger King Colombia): Fiery Red, BBQ Brown, Mayo, Flaming Orange y Crunchy Green.
+   La tipografía de marca (Flame) es propietaria: se usa Caprasimo como sustituto de exhibición e Inter para el texto. */
+:root {
+  --mayo: #F5EBDC;
+  --paper: #FFF9F0;
+  --bbq: #502314;
+  --bbq-2: #6E3B26;
+  --bbq-3: #8A5A44;
+  --fiery: #D62300;
+  --fiery-soft: #FBE3D9;
+  --orange: #FF8732;
+  --orange-soft: #FFE8D6;
+  --green: #198737;
+  --green-soft: #DDF1E2;
+  --line: rgba(80, 35, 20, 0.18);
+  --line-soft: rgba(80, 35, 20, 0.09);
+  --display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--mayo); color: var(--bbq); font: 15px/1.55 var(--body); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+h4 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--bbq-2); margin: 22px 0 8px; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 3px 0; }
+li::marker { color: var(--fiery); font-weight: 700; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em; background: var(--paper); border: 1px solid var(--line-soft); padding: 1px 5px; border-radius: 5px; }
+.ui { font-weight: 700; background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: .9em; white-space: nowrap; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 28px 40px; }
+
+/* portada */
+.cover { background: var(--fiery); color: var(--mayo); min-height: 100vh; padding: 64px 56px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.cover::after { content: ""; position: absolute; right: -140px; bottom: -180px; width: 520px; height: 520px; border-radius: 50%; background: rgba(245,235,220,.10); }
+.cover::before { content: ""; position: absolute; right: 90px; top: 120px; width: 160px; height: 160px; border-radius: 50%; background: var(--orange); opacity: .35; }
+.mark { width: 72px; height: 72px; border-radius: 22px; background: var(--mayo); color: var(--fiery); display: grid; place-items: center; font: 800 26px var(--body); letter-spacing: -.02em; }
+.cover .eyebrow { margin-top: auto; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+.cover h1 { font-size: 64px; margin: 14px 0 18px; max-width: 640px; position: relative; z-index: 1; }
+.cover p { font-size: 18px; max-width: 560px; opacity: .95; position: relative; z-index: 1; }
+.cover .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; position: relative; z-index: 1; }
+.cover .meta span { background: rgba(80,35,20,.30); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+/* índice */
+.toc { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; columns: 2; column-gap: 28px; }
+.toc a { display: block; color: var(--bbq); text-decoration: none; padding: 4px 0; break-inside: avoid; font-size: 14.5px; }
+.toc a b { color: var(--fiery); font-family: var(--display); font-weight: 400; display: inline-block; width: 30px; }
+
+/* capítulos */
+section.ch { padding-top: 36px; }
+.ch-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 3px solid var(--fiery); padding-bottom: 10px; margin-bottom: 14px; }
+.ch-head .num { font-family: var(--display); color: var(--fiery); font-size: 30px; }
+.ch-head h2 { font-size: 30px; }
+.ch-head small { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--bbq-3); text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
+.lead { font-size: 16.5px; color: var(--bbq-2); }
+
+.task { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px 8px; margin: 14px 0; break-inside: avoid-page; }
+.task h3 { font-family: var(--body); font-weight: 700; font-size: 16.5px; display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.task h3 .when { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--fiery); background: var(--fiery-soft); padding: 3px 9px; border-radius: 999px; }
+ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 38px; margin: 9px 0; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--fiery); color: var(--mayo); display: grid; place-items: center; font-weight: 700; font-size: 12.5px; }
+
+.note { border-left: 4px solid var(--fiery); background: var(--fiery-soft); padding: 10px 14px; border-radius: 0 12px 12px 0; margin: 12px 0; font-size: 14px; break-inside: avoid; }
+.note.ok { border-color: var(--green); background: var(--green-soft); }
+.note.info { border-color: var(--orange); background: var(--orange-soft); }
+.note b:first-child { display: block; margin-bottom: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 14px; }
+th, td { text-align: left; padding: 8px 11px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--mayo); background: var(--bbq); }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+.tag.new { background: var(--fiery-soft); color: var(--fiery); }
+
+figure { margin: 12px 0 6px; break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 8px 22px -14px rgba(80,35,20,.4); background: #fff; }
+figure.half img { width: 70%; margin: 0 auto; }
+figcaption { font-size: 12.5px; color: var(--bbq-2); margin-top: 6px; }
+figcaption b { color: var(--bbq); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-2 figure { margin: 0; }
+
+footer.end { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--bbq-3); }
+
+@page { size: A4; margin: 16mm 14mm 18mm; }
+@media print {
+  body { background: #fff; font-size: 10.6pt; }
+  .cover { min-height: auto; height: 296mm; margin: 0; padding: 30mm 24mm; }
+  .wrap { max-width: none; padding: 0; }
+  section.ch { padding-top: 26px; }
+  .ch-head { break-after: avoid; }
+  h4 { break-after: avoid; }
+  .toc-page { break-after: page; }
+  
+}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="mark">BK</div>
+  <div class="eyebrow">Reloj CR · Burger King Colombia · Uso interno</div>
+  <h1>Crear y administrar usuarios</h1>
+  <p>Instructivo para el superadministrador: crear usuarios por perfil desde la app, entregar la contraseña, cambiarla y desactivar a quien sale.</p>
+  <div class="meta">
+    <span>Versión diciembre 2026</span>
+    <span>Para: superadministrador</span>
+    <span>No distribuir fuera del equipo técnico</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section class="ch" id="antes" style="padding-top:36px">
+  <div class="ch-head"><span class="num">1</span><h2>Antes de empezar</h2></div>
+  <p class="lead">Los usuarios se crean en la app, en <b>Configuración › Ajustes del sistema › Gestión de usuarios</b>. Solo el superadministrador ve esa sección.</p>
+  <table>
+    <thead><tr><th>Necesita</th><th>Detalle</th></tr></thead>
+    <tbody>
+      <tr><td>Usuario de superadministrador</td><td>Entre a <code>https://reloj.leia-softwarelab.tech</code> con su usuario de superadministrador.</td></tr>
+      <tr><td>Datos de la persona</td><td>Nombre completo, correo (corporativo), perfil y, según el perfil, su zona o su tienda.</td></tr>
+      <tr><td>Un canal privado</td><td>Para entregar la contraseña: en persona, por llamada o por un gestor de contraseñas. Nunca por chat, correo abierto ni en una imagen.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Las contraseñas no se pueden recuperar</b>Reloj guarda solo una huella de cada contraseña y la muestra una sola vez, al crearla. Si alguien la olvida, se le pone una nueva (capítulo 3).</div>
+  <h4>Perfiles y alcance</h4>
+  <table>
+    <thead><tr><th>Perfil</th><th>Qué hace</th><th>Alcance que pide la app</th></tr></thead>
+    <tbody>
+      <tr><td>Recursos Humanos</td><td>Fichas, marcas y nómina</td><td>Ninguno: todas las tiendas</td></tr>
+      <tr><td>Gerente de zona</td><td>Aprueba mallas y novedades de su zona</td><td>La zona</td></tr>
+      <tr><td>Gerente de tienda</td><td>Arma la malla y enrola</td><td>La tienda</td></tr>
+      <tr><td>Coordinador</td><td>Operación diaria y enrolamiento</td><td>La tienda</td></tr>
+      <tr><td>Auditor</td><td>Consulta todo, no cambia nada</td><td>Ninguno: todas las tiendas</td></tr>
+      <tr><td>Kiosco (tablet de una tienda)</td><td>Solo activa la tablet en <code>/kiosco</code>; no entra a la app</td><td>La tienda</td></tr>
+      <tr><td>Superadministrador</td><td>Todo el sistema (crear solo los necesarios)</td><td>Ninguno: todo</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="ch" id="crear">
+  <div class="ch-head"><span class="num">2</span><h2>Crear un usuario</h2><small>Ajustes del sistema › Usuarios</small></div>
+  <div class="task">
+    <h3>Paso a paso <span class="when">Cada usuario nuevo</span></h3>
+    <ol class="steps">
+      <li>Entre con su usuario de superadministrador y abra <b>Configuración › Ajustes del sistema</b>. Pulse la pestaña <b>Usuarios</b> (o baje hasta «Gestión de usuarios»).</li>
+      <li>En <b>Nuevo usuario</b>, escriba el <b>nombre completo</b> y el <b>correo</b>.</li>
+      <li>Elija el <b>perfil</b>. Debajo aparece qué hace ese perfil.</li>
+      <li>Si el perfil lo pide, elija la <b>zona</b> (gerente de zona) o la <b>tienda</b> (gerente de tienda, coordinador, kiosco). Para RR. HH., auditor y superadministrador dice «Todas las tiendas».</li>
+      <li>Pulse <span class="ui">Crear usuario</span>.</li>
+      <li>Aparece un recuadro verde con el correo y la <b>contraseña generada</b> (16 caracteres). Pulse <span class="ui">Copiar</span> y entréguela por un canal privado, junto con la dirección de la app. <b>No se vuelve a mostrar.</b></li>
+      <li>Pulse <span class="ui">Listo, ya la entregué</span>. Pídale a la persona que entre y confirme que ve su nombre, su perfil y sus tiendas.</li>
+    </ol>
+    <figure><img src="img/usuarios-form.jpg" alt="Nuevo usuario"><figcaption><b>Nuevo usuario.</b> Nombre, correo, perfil (con su descripción) y, si el perfil lo pide, la zona o la tienda.</figcaption></figure>
+    <figure><img src="img/usuarios-clave.jpg" alt="Contraseña generada"><figcaption><b>Usuario creado.</b> La contraseña se muestra una sola vez, con el botón Copiar. Los datos son de una copia de prueba.</figcaption></figure>
+  </div>
+  <div class="note info"><b>Reglas</b>El correo se guarda en minúsculas y no puede repetirse. La creación queda en <b>Auditoría</b> a su nombre; la contraseña nunca se registra.</div>
+</section>
+
+<section class="ch" id="clave">
+  <div class="ch-head"><span class="num">3</span><h2>Cambiar la contraseña</h2></div>
+  <div class="task">
+    <h3>Olvidó su contraseña o hay que cambiarla <span class="when">A pedido</span></h3>
+    <ol class="steps">
+      <li>En <b>Gestión de usuarios</b>, busque a la persona por nombre, correo o perfil.</li>
+      <li>Pulse <span class="ui">Nueva contraseña</span> en su fila y confirme.</li>
+      <li>Copie la contraseña del recuadro verde y entréguela por un canal privado. La anterior deja de servir.</li>
+    </ol>
+    <p>Cambiar la contraseña no cierra una sesión ya abierta (dura hasta 12 horas). Para sacar a alguien de inmediato, desactívelo (capítulo 4).</p>
+  </div>
+  <figure><img src="img/usuarios-lista.jpg" alt="Lista de usuarios"><figcaption><b>Lista de usuarios.</b> Nombre, correo, perfil, alcance y estado, con <b>Nueva contraseña</b> y <b>Desactivar</b> o <b>Activar</b> en cada fila. «Mostrar inactivos» incluye a los desactivados.</figcaption></figure>
+</section>
+
+<section class="ch" id="bloquear">
+  <div class="ch-head"><span class="num">4</span><h2>Desactivar a quien sale</h2></div>
+  <ol class="steps">
+    <li>En su fila, pulse <span class="ui">Desactivar</span> y confirme.</li>
+    <li>Desde ese momento no puede entrar a la app ni al asistente, y su sesión abierta deja de funcionar en el siguiente clic.</li>
+    <li>Para devolverle el acceso, marque «Mostrar inactivos» y pulse <span class="ui">Activar</span>; si no recuerda su contraseña, póngale una nueva.</li>
+    <li>Si la persona era colaborador de tienda, RR. HH. además la da de baja en <b>Personal › Colaboradores</b>.</li>
+  </ol>
+  <div class="note"><b>Protecciones</b>Nadie puede desactivar su propio usuario, y siempre debe quedar al menos un superadministrador activo.</div>
+</section>
+
+<section class="ch" id="kiosco">
+  <div class="ch-head"><span class="num">5</span><h2>Usuario de kiosco de una tienda</h2></div>
+  <p class="lead">Cada tienda tiene un usuario de kiosco. Solo sirve para activar la tablet en <code>/kiosco</code>; no entra a la app.</p>
+  <div class="task">
+    <h3>Crear el kiosco de una tienda <span class="when">Una vez por tienda</span></h3>
+    <ol class="steps">
+      <li>En <b>Gestión de usuarios</b>, cree un usuario con perfil <b>Kiosco (tablet de una tienda)</b> y elija la tienda. Por ejemplo, nombre «Kiosco Buenavista» y correo <code>kiosco.bv@empresa.co</code>.</li>
+      <li>Entregue la contraseña generada al gerente de la tienda.</li>
+      <li>La tablet debe existir en la tienda: el superadministrador la agrega en <b>Operación › Tiendas</b>. Luego, en la tablet, se abre <code>/kiosco</code>, se escribe la tienda y esta contraseña.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h3>Cambiar la contraseña del kiosco</h3>
+    <p>En <b>Administración › Dispositivos › Contraseña del kiosco de la tienda</b>: elija la tienda, pulse <span class="ui">Generar</span> (o escriba una de 12 caracteres o más), cópiela y guarde. Las tablets ya activadas siguen marcando; solo cambia la contraseña para activar un equipo nuevo.</p>
+    <figure><img src="img/admin-dispositivos.jpg" alt="Dispositivos"><figcaption><b>Dispositivos y kioscos.</b> Tablets de cada tienda con su IP pública y su última sincronización; abajo, la contraseña del kiosco de cada tienda.</figcaption></figure>
+  </div>
+</section>
+
+<section class="ch" id="servidor">
+  <div class="ch-head"><span class="num">6</span><h2>Alternativa: desde el servidor</h2></div>
+  <p class="lead">Solo si la app no está disponible o no hay ningún superadministrador activo. Lo hace el administrador técnico con acceso SSH (<code>ssh root@2.24.97.152</code>).</p>
+  <div class="task">
+    <h3>Comandos</h3>
+    <ol class="steps">
+      <li>Consultar zonas, tiendas y usuarios (solo lectura):
+        <pre style="white-space:pre-wrap;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0">docker exec reloj-cr node -e "const D=require('better-sqlite3')('/data/asistencia.db',{readonly:true});console.table(D.prepare('SELECT id,name FROM zones').all());console.table(D.prepare('SELECT id,code,name,city FROM sites').all());console.table(D.prepare('SELECT email,name,role,scope_type,scope_id,active FROM users ORDER BY role,email').all())"</pre></li>
+      <li>Crear un usuario (perfil en <code>--role</code>: <code>hr</code>, <code>zone_manager</code>, <code>site_manager</code>, <code>operator</code>, <code>auditor</code>, <code>kiosk</code> o <code>superadmin</code>; zona o tienda en <code>--scope-id</code> cuando el perfil la pide):
+        <pre style="white-space:pre-wrap;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0">PW=$(openssl rand -base64 24 | tr -d '/+=' | cut -c1-16)
+docker exec -e NEW_USER_PASSWORD="$PW" reloj-cr node scripts/create-user.mjs --email gerente.bv@empresa.co --name "Nombre Apellido" --role site_manager --scope-id site_baq_bv
+echo "Contraseña: $PW"; unset PW</pre></li>
+      <li>Poner una contraseña nueva (la muestra una sola vez):
+        <pre style="white-space:pre-wrap;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0">docker exec reloj-cr node scripts/reset-password.mjs --email nombre.apellido@empresa.co</pre></li>
+    </ol>
+    <p>El usuario kiosco por comando lleva además <code>--scope-type site</code>. Desactivar solo se hace en la app.</p>
+  </div>
+</section>
+
+<section class="ch" id="errores">
+  <div class="ch-head"><span class="num">7</span><h2>Mensajes y qué hacer</h2></div>
+  <table>
+    <thead><tr><th>La app dice</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>«Ya existe un usuario con el correo …»</td><td>Ese correo ya tiene usuario. Si es la misma persona y olvidó la clave, use «Nueva contraseña»; si estaba desactivada, márquela en «Mostrar inactivos» y actívela.</td></tr>
+      <tr><td>«Elija la tienda» o «Elija la zona del gerente de zona»</td><td>El perfil elegido necesita su alcance.</td></tr>
+      <tr><td>«El correo no es válido»</td><td>Revise el correo: sin espacios y con dominio.</td></tr>
+      <tr><td>«Escriba el nombre completo»</td><td>El nombre debe tener entre 3 y 80 caracteres.</td></tr>
+      <tr><td>«No puede desactivar su propio usuario»</td><td>Pídale a otro superadministrador que lo haga.</td></tr>
+      <tr><td>«Debe quedar al menos un superadmin activo»</td><td>Cree o active otro superadministrador antes de desactivar este.</td></tr>
+      <tr><td>La persona no puede entrar</td><td>Revise que esté activa y que escriba el correo exacto. Tras varios intentos fallidos la app pide esperar un minuto.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>Buenas prácticas</b>Un usuario por persona, con su correo corporativo; nunca compartido. Cree solo los superadministradores necesarios. Todo lo que hace cada usuario, incluidas la creación, el cambio de contraseña y la desactivación, queda en la Auditoría.</div>
+  <footer class="end">Reloj CR · Crear y administrar usuarios · diciembre 2026 · Uso interno del equipo técnico.</footer>
+</section>
+
+</div>
+</body>
+</html>

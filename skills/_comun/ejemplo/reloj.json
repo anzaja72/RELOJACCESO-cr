@@ -1,0 +1,870 @@
+{
+ "horas_semanales": [
+  {
+   "semana": "2026-11-16",
+   "corte": "2026-11-23T05:00:00Z",
+   "empleados": [
+    {
+     "empleado_id": "e1",
+     "empleado": "LAURA PEREZ",
+     "tienda": "Buenavista",
+     "tipo_jornada": "Gerente Junior",
+     "referencia_h": "42:00",
+     "programadas_h": "45:00",
+     "trabajadas_netas_h": "45:25",
+     "diferencia_h": "0:25",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "descanso"
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "7:30",
+       "turno": "07:00-15:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "06:57",
+       "salida": "15:00",
+       "sale_almuerzo": "11:00",
+       "regresa": "11:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "neto": "7:18",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "7:30",
+       "turno": "07:00-15:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "07:08",
+       "salida": "14:55",
+       "sale_almuerzo": "11:00",
+       "regresa": "11:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 8,
+       "neto": "7:17",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "7:30",
+       "turno": "07:00-15:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "07:15",
+       "salida": "15:22",
+       "sale_almuerzo": "11:00",
+       "regresa": "11:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 15,
+       "neto": "7:37",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "7:30",
+       "turno": "07:00-15:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "06:57",
+       "salida": "15:22",
+       "sale_almuerzo": "11:00",
+       "regresa": "11:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:55",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "7:30",
+       "turno": "07:00-15:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "07:02",
+       "salida": "15:00",
+       "sale_almuerzo": "11:00",
+       "regresa": "11:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 2,
+       "neto": "7:28",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "7:30",
+       "turno": "07:00-15:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "06:35",
+       "salida": "15:10",
+       "sale_almuerzo": "11:00",
+       "regresa": "11:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "neto": "7:50",
+       "incidencias": []
+      }
+     ]
+    },
+    {
+     "empleado_id": "e2",
+     "empleado": "JORGE DIAZ",
+     "tienda": "Buenavista",
+     "tipo_jornada": "Coordinador de Turno",
+     "referencia_h": "42:00",
+     "programadas_h": "45:00",
+     "trabajadas_netas_h": "46:57",
+     "diferencia_h": "1:57",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "7:30",
+       "turno": "14:00-22:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "13:35",
+       "salida": "22:00",
+       "sale_almuerzo": "18:00",
+       "regresa": "18:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:55",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "descanso"
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "7:30",
+       "turno": "14:00-22:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "14:02",
+       "salida": "22:10",
+       "sale_almuerzo": "18:00",
+       "regresa": "18:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 2,
+       "neto": "7:38",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "7:30",
+       "turno": "14:00-22:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "14:15",
+       "salida": "22:22",
+       "sale_almuerzo": "18:00",
+       "regresa": "18:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 15,
+       "neto": "7:37",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "7:30",
+       "turno": "14:00-22:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "13:48",
+       "salida": "22:35",
+       "sale_almuerzo": "18:00",
+       "regresa": "18:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "8:17",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "7:30",
+       "turno": "14:00-22:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "14:02",
+       "salida": "22:22",
+       "sale_almuerzo": "18:00",
+       "regresa": "18:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "llegada_tarde_min": 2,
+       "neto": "7:35",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "7:30",
+       "turno": "14:00-22:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "13:35",
+       "salida": "22:00",
+       "sale_almuerzo": "18:00",
+       "regresa": "18:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:55",
+       "incidencias": []
+      }
+     ]
+    },
+    {
+     "empleado_id": "e3",
+     "empleado": "CAMILO RUIZ",
+     "tienda": "Buenavista",
+     "tipo_jornada": "Empleado General Tiempo Completo",
+     "referencia_h": "42:00",
+     "programadas_h": "45:00",
+     "trabajadas_netas_h": "45:33",
+     "diferencia_h": "0:33",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "7:30",
+       "turno": "10:00-18:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "10:02",
+       "salida": "18:00",
+       "sale_almuerzo": "14:00",
+       "regresa": "14:35",
+       "almuerzo_tomado_min": 35,
+       "almuerzo_excedido_min": 5,
+       "llegada_tarde_min": 2,
+       "neto": "7:23",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "7:30",
+       "turno": "10:00-18:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "10:00",
+       "salida": "18:00",
+       "sale_almuerzo": "14:00",
+       "regresa": "14:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:30",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "descanso"
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "7:30",
+       "turno": "10:00-18:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "10:02",
+       "salida": "18:04",
+       "sale_almuerzo": "14:00",
+       "regresa": "14:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 2,
+       "neto": "7:32",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "7:30",
+       "turno": "10:00-18:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "09:35",
+       "salida": "18:22",
+       "sale_almuerzo": "14:00",
+       "regresa": "14:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "8:17",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "7:30",
+       "turno": "10:00-18:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "09:57",
+       "salida": "17:55",
+       "sale_almuerzo": "14:00",
+       "regresa": "14:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:28",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "7:30",
+       "turno": "10:00-18:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "10:02",
+       "salida": "17:55",
+       "sale_almuerzo": "14:00",
+       "regresa": "14:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 2,
+       "neto": "7:23",
+       "incidencias": []
+      }
+     ]
+    },
+    {
+     "empleado_id": "e4",
+     "empleado": "SOFIA MORA",
+     "tienda": "Buenavista",
+     "tipo_jornada": "Empleado General Tiempo Completo",
+     "referencia_h": "42:00",
+     "programadas_h": "45:00",
+     "trabajadas_netas_h": "44:39",
+     "diferencia_h": "-0:21",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "7:30",
+       "turno": "11:00-19:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:00",
+       "salida": "19:35",
+       "sale_almuerzo": "15:00",
+       "regresa": "15:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "neto": "7:50",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "7:30",
+       "turno": "11:00-19:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:15",
+       "salida": "19:04",
+       "sale_almuerzo": "15:00",
+       "regresa": "15:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "llegada_tarde_min": 15,
+       "neto": "7:04",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "7:30",
+       "turno": "11:00-19:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:02",
+       "salida": "19:10",
+       "sale_almuerzo": "15:00",
+       "regresa": "15:35",
+       "almuerzo_tomado_min": 35,
+       "almuerzo_excedido_min": 5,
+       "llegada_tarde_min": 2,
+       "neto": "7:33",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "descanso",
+       "entrada": "12:00",
+       "salida": "16:00",
+       "neto": "4:00",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "7:30",
+       "turno": "11:00-19:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "10:57",
+       "salida": "19:00",
+       "sale_almuerzo": "15:00",
+       "regresa": "15:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:33",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "7:30",
+       "turno": "11:00-19:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:08",
+       "salida": "19:00",
+       "sale_almuerzo": "15:00",
+       "regresa": "15:30",
+       "almuerzo_tomado_min": 30,
+       "llegada_tarde_min": 8,
+       "neto": "7:22",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "7:30",
+       "turno": "11:00-19:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:02",
+       "salida": "19:04",
+       "sale_almuerzo": "15:00",
+       "regresa": "15:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "llegada_tarde_min": 2,
+       "neto": "7:17",
+       "incidencias": []
+      }
+     ]
+    },
+    {
+     "empleado_id": "e5",
+     "empleado": "ANA GOMEZ",
+     "tienda": "Buenavista",
+     "tipo_jornada": "AMIGO BK",
+     "referencia_h": "42:00",
+     "programadas_h": "42:00",
+     "trabajadas_netas_h": "43:28",
+     "diferencia_h": "1:28",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "7:00",
+       "turno": "16:00-23:30",
+       "almuerzo_programado_min": 30,
+       "entrada": "15:57",
+       "salida": "00:05",
+       "sale_almuerzo": "19:45",
+       "regresa": "20:30",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "neto": "7:23",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "7:00",
+       "turno": "16:00-23:30",
+       "almuerzo_programado_min": 30,
+       "entrada": "15:57",
+       "salida": "23:52",
+       "sale_almuerzo": "19:45",
+       "regresa": "20:15",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:25",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "7:00",
+       "turno": "16:00-23:30",
+       "almuerzo_programado_min": 30,
+       "entrada": "15:35",
+       "salida": "23:52",
+       "sale_almuerzo": "19:45",
+       "regresa": "20:30",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "neto": "7:32",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "7:00",
+       "turno": "16:00-23:30",
+       "almuerzo_programado_min": 30,
+       "entrada": "15:48",
+       "salida": "23:34",
+       "sale_almuerzo": "19:45",
+       "regresa": "20:15",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:16",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "descanso"
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "7:00",
+       "turno": "16:00-23:30",
+       "almuerzo_programado_min": 30,
+       "entrada": "16:00",
+       "salida": "23:40",
+       "sale_almuerzo": "19:45",
+       "regresa": "20:15",
+       "almuerzo_tomado_min": 30,
+       "neto": "7:10",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "7:00",
+       "turno": "16:00-23:30",
+       "almuerzo_programado_min": 30,
+       "entrada": "16:08",
+       "salida": "23:25",
+       "sale_almuerzo": "19:45",
+       "regresa": "20:20",
+       "almuerzo_tomado_min": 35,
+       "almuerzo_excedido_min": 5,
+       "llegada_tarde_min": 8,
+       "neto": "6:42",
+       "incidencias": []
+      }
+     ]
+    },
+    {
+     "empleado_id": "e6",
+     "empleado": "LUIS TORRES",
+     "tienda": "Buenavista",
+     "tipo_jornada": "AMIGO BK",
+     "referencia_h": "42:00",
+     "programadas_h": "45:00",
+     "trabajadas_netas_h": "47:10",
+     "diferencia_h": "2:10",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "7:30",
+       "turno": "12:00-20:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:57",
+       "salida": "20:35",
+       "sale_almuerzo": "16:00",
+       "regresa": "16:35",
+       "almuerzo_tomado_min": 35,
+       "almuerzo_excedido_min": 5,
+       "neto": "8:03",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "7:30",
+       "turno": "12:00-20:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "12:02",
+       "salida": "20:10",
+       "sale_almuerzo": "16:00",
+       "regresa": "16:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "llegada_tarde_min": 2,
+       "neto": "7:23",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "7:30",
+       "turno": "12:00-20:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:35",
+       "salida": "19:55",
+       "sale_almuerzo": "16:00",
+       "regresa": "16:35",
+       "almuerzo_tomado_min": 35,
+       "almuerzo_excedido_min": 5,
+       "neto": "7:45",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "7:30",
+       "turno": "12:00-20:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "12:00",
+       "salida": "20:35",
+       "sale_almuerzo": "16:00",
+       "regresa": "16:30",
+       "almuerzo_tomado_min": 30,
+       "neto": "8:05",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "7:30",
+       "turno": "12:00-20:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "11:35",
+       "salida": "20:35",
+       "sale_almuerzo": "16:00",
+       "regresa": "16:35",
+       "almuerzo_tomado_min": 35,
+       "almuerzo_excedido_min": 5,
+       "neto": "8:25",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "descanso"
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "7:30",
+       "turno": "12:00-20:00",
+       "almuerzo_programado_min": 30,
+       "entrada": "12:08",
+       "salida": "20:22",
+       "sale_almuerzo": "16:00",
+       "regresa": "16:45",
+       "almuerzo_tomado_min": 45,
+       "almuerzo_excedido_min": 15,
+       "llegada_tarde_min": 8,
+       "neto": "7:29",
+       "incidencias": []
+      }
+     ]
+    },
+    {
+     "empleado_id": "e7",
+     "empleado": "MARTA ROJAS",
+     "tienda": "Buenavista",
+     "tipo_jornada": "Medio Tiempo Jornada Variable",
+     "referencia_h": "42:00",
+     "programadas_h": "24:00",
+     "trabajadas_netas_h": "26:24",
+     "diferencia_h": "2:24",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "4:00",
+       "turno": "11:30-15:30",
+       "almuerzo_programado_min": 0,
+       "entrada": "11:27",
+       "salida": "16:05",
+       "neto": "4:38",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "4:00",
+       "turno": "11:30-15:30",
+       "almuerzo_programado_min": 0,
+       "entrada": "11:30",
+       "salida": "16:05",
+       "neto": "4:35",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "4:00",
+       "turno": "11:30-15:30",
+       "almuerzo_programado_min": 0,
+       "entrada": "11:27",
+       "salida": "15:25",
+       "neto": "3:58",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "4:00",
+       "turno": "11:30-15:30",
+       "almuerzo_programado_min": 0,
+       "entrada": "11:30",
+       "salida": "15:34",
+       "neto": "4:04",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "4:00",
+       "turno": "11:30-15:30",
+       "almuerzo_programado_min": 0,
+       "entrada": "11:18",
+       "salida": "15:52",
+       "neto": "4:34",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "4:00",
+       "turno": "11:30-15:30",
+       "almuerzo_programado_min": 0,
+       "entrada": "11:05",
+       "salida": "15:40",
+       "neto": "4:35",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "descanso"
+      }
+     ]
+    },
+    {
+     "empleado_id": "e8",
+     "empleado": "PEDRO SILVA",
+     "tienda": "Buenavista",
+     "tipo_jornada": "Medio Tiempo Jornada Variable",
+     "referencia_h": "42:00",
+     "programadas_h": "24:00",
+     "trabajadas_netas_h": "25:58",
+     "diferencia_h": "1:58",
+     "dias": [
+      {
+       "fecha": "2026-11-16",
+       "programado": "descanso"
+      },
+      {
+       "fecha": "2026-11-17",
+       "programado": "4:00",
+       "turno": "18:00-22:00",
+       "almuerzo_programado_min": 0,
+       "entrada": "17:35",
+       "salida": "22:00",
+       "neto": "4:25",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-18",
+       "programado": "4:00",
+       "turno": "18:00-22:00",
+       "almuerzo_programado_min": 0,
+       "entrada": "18:15",
+       "salida": "22:04",
+       "llegada_tarde_min": 15,
+       "neto": "3:49",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-19",
+       "programado": "4:00",
+       "turno": "18:00-22:00",
+       "almuerzo_programado_min": 0,
+       "entrada": "17:48",
+       "salida": "22:35",
+       "neto": "4:47",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-20",
+       "programado": "4:00",
+       "turno": "18:00-22:00",
+       "almuerzo_programado_min": 0,
+       "entrada": "17:48",
+       "salida": "22:10",
+       "neto": "4:22",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-21",
+       "programado": "4:00",
+       "turno": "18:00-22:00",
+       "almuerzo_programado_min": 0,
+       "entrada": "18:00",
+       "salida": "22:10",
+       "neto": "4:10",
+       "incidencias": []
+      },
+      {
+       "fecha": "2026-11-22",
+       "programado": "4:00",
+       "turno": "18:00-22:00",
+       "almuerzo_programado_min": 0,
+       "entrada": "17:35",
+       "salida": "22:00",
+       "neto": "4:25",
+       "incidencias": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "horas_nomina": {
+  "periodo": {
+   "desde": "2026-11-16",
+   "hasta": "2026-11-22"
+  },
+  "categorias": {},
+  "empleados": [
+   {
+    "empleado_id": "e1",
+    "empleado": "LAURA PEREZ",
+    "tienda": "Buenavista",
+    "tipo_jornada": "Gerente Junior",
+    "horas_trabajadas": 45.42,
+    "horas": {
+     "ord_dia": 34.17,
+     "ord_dom_dia": 7.83,
+     "ext_dia": 3.42
+    }
+   },
+   {
+    "empleado_id": "e2",
+    "empleado": "JORGE DIAZ",
+    "tienda": "Buenavista",
+    "tipo_jornada": "Coordinador de Turno",
+    "horas_trabajadas": 46.95,
+    "horas": {
+     "ord_dia": 14.6,
+     "ord_noche": 19.48,
+     "ord_dom_dia": 7.92,
+     "ext_dia": 4.95
+    }
+   },
+   {
+    "empleado_id": "e3",
+    "empleado": "CAMILO RUIZ",
+    "tienda": "Buenavista",
+    "tipo_jornada": "Empleado General Tiempo Completo",
+    "horas_trabajadas": 45.55,
+    "horas": {
+     "ord_dia": 34.62,
+     "ord_dom_dia": 7.38,
+     "ext_dia": 3.55
+    }
+   },
+   {
+    "empleado_id": "e4",
+    "empleado": "SOFIA MORA",
+    "tienda": "Buenavista",
+    "tipo_jornada": "Empleado General Tiempo Completo",
+    "horas_trabajadas": 48.65,
+    "horas": {
+     "ord_dia": 33.83,
+     "ord_noche": 0.88,
+     "ord_dom_dia": 7.28,
+     "ext_dia": 6.65
+    }
+   },
+   {
+    "empleado_id": "e5",
+    "empleado": "ANA GOMEZ",
+    "tienda": "Buenavista",
+    "tipo_jornada": "AMIGO BK",
+    "horas_trabajadas": 43.47,
+    "horas": {
+     "ord_dia": 6.83,
+     "ord_noche": 28.47,
+     "ord_dom_dia": 6.7,
+     "ext_dia": 1.47
+    }
+   },
+   {
+    "empleado_id": "e6",
+    "empleado": "LUIS TORRES",
+    "tienda": "Buenavista",
+    "tipo_jornada": "AMIGO BK",
+    "horas_trabajadas": 47.17,
+    "horas": {
+     "ord_dia": 26.32,
+     "ord_noche": 8.2,
+     "ord_dom_dia": 7.48,
+     "ext_dia": 5.17
+    }
+   },
+   {
+    "empleado_id": "e7",
+    "empleado": "MARTA ROJAS",
+    "tienda": "Buenavista",
+    "tipo_jornada": "Medio Tiempo Jornada Variable",
+    "horas_trabajadas": 26.4,
+    "horas": {
+     "ord_dia": 26.4
+    }
+   },
+   {
+    "empleado_id": "e8",
+    "empleado": "PEDRO SILVA",
+    "tienda": "Buenavista",
+    "tipo_jornada": "Medio Tiempo Jornada Variable",
+    "horas_trabajadas": 25.97,
+    "horas": {
+     "ord_dia": 2.57,
+     "ord_noche": 18.98,
+     "ord_dom_dia": 4.42
+    }
+   }
+  ]
+ }
+}
