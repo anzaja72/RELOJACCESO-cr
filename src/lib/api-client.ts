@@ -104,7 +104,7 @@ export const api = {
     request<{
       sites: Site[];
       zones: Array<{ id: string; name: string; country_id: string }>;
-      countries: Array<{ id: string; name: string }>;
+      countries: Array<{ id: string; code?: string; name: string; timezone?: string | null }>;
     }>("/api/v1/sites", { admin: true }),
   catalog: () =>
     request<{
@@ -298,9 +298,21 @@ export const api = {
       admin: true,
       body: JSON.stringify(body),
     }),
-  createSite: (body: { code: string; name: string; city: string; zoneId: string }) =>
+  createCountry: (body: { code: string; name: string; timezone: string }) =>
+    request<{ country: { id: string; code: string; name: string; timezone: string } }>("/api/v1/countries", {
+      method: "POST",
+      admin: true,
+      body: JSON.stringify(body),
+    }),
+  updateCountry: (id: string, body: { code?: string; name?: string; timezone?: string }) =>
+    request<{ country: { id: string; code: string; name: string; timezone: string } }>(`/api/v1/countries/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      admin: true,
+      body: JSON.stringify(body),
+    }),
+  createSite: (body: { code: string; name: string; city: string; zoneId: string; timezone?: string }) =>
     request<{ site: Site }>("/api/v1/sites", { method: "POST", admin: true, body: JSON.stringify(body) }),
-  updateSite: (id: string, body: { name?: string; city?: string; zoneId?: string }) =>
+  updateSite: (id: string, body: { name?: string; city?: string; zoneId?: string; timezone?: string }) =>
     request<{ site: Site }>(`/api/v1/sites/${encodeURIComponent(id)}`, {
       method: "PATCH",
       admin: true,

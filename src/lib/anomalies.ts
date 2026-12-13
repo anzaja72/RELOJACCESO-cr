@@ -1,8 +1,8 @@
 import { ulid } from "ulidx";
 import { getDb, listEmployees, listPunches, listSites, listTerminals, recordEvent } from "@/lib/db";
-import { laborRules, reportForDay, todayLocal } from "@/lib/db-ops";
-import { analyzeLabor } from "@/lib/labor";
-import { TIMEZONE, dayBoundsUtc, localNoon } from "@/lib/config";
+import { laborRules, listCountries, reportForDay, todayLocal } from "@/lib/db-ops";
+import { analyzeLabor, overtimeCapFor } from "@/lib/labor";
+import { TIMEZONE, dayBoundsFor, localNoon } from "@/lib/config";
 
 export type AnomalyRow = {
   id: string;
@@ -125,18 +125,21 @@ function shiftDay(day: string, delta: number) {
 
 export function scanAnomalies(day?: string) {
   const d = day || todayLocal();
-  const { from, to } = dayBoundsUtc(d);
-  const hour = Number(
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: TIMEZONE,
-      hour: "2-digit",
-      hour12: false,
-    }).format(new Date()),
-  );
   const created: AnomalyRow[] = [];
   const updated: AnomalyRow[] = [];
+  const countryCodeById = new Map(listCountries().map((c) => [c.id, c.code]));
 
   for (const site of listSites()) {
+    const code = site.countryId ? countryCodeById.get(site.countryId) : undefined;
+    const tz = site.timezone || TIMEZONE;
+    const { from, to } = dayBoundsFor(d, tz);
+    const hour = Number(
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: tz,
+        hour: "2-digit",
+        hour12: false,
+      }).format(new Date()),
+    );
     const punches = listPunches({ siteId: site.id, from, to, limit: 500 });
     const pins = punches.filter((p) => p.method === "supervisor_pin");
     if (pins.length >= 2) {
@@ -207,17 +210,17 @@ export function scanAnomalies(day?: string) {
     }
 
     // Límites de jornada: se mira desde dos semanas atrás para tener semanas completas y rachas.
-    const windowStart = dayBoundsUtc(shiftDay(d, -13)).from;
+    const windowStart = dayBoundsFor(shiftDay(d, -13), tz).from;
     const recentFrom = shiftDay(d, -6);
     const history = listPunches({ siteId: site.id, from: windowStart, to, order: "asc", limit: 5000 });
-    const rules = laborRules();
+    const rules = laborRules(code);
     const over: Array<{ employeeId: string; name: string; findings: string[] }> = [];
     for (const emp of listEmployees(site.id)) {
       const mine = history.filter(
         (p) => p.employeeId === emp.id && (p.decision === "matched" || p.decision === "queued"),
       );
       if (!mine.length) continue;
-      const findings = analyzeLabor(mine, TIMEZONE, rules).findings.filter((f) => f.date >= recentFrom);
+      const findings = analyzeLabor(mine, tz, rules, overtimeCapFor(code)).findings.filter((f) => f.date >= recentFrom);
       if (findings.length) over.push({ employeeId: emp.id, name: emp.name, findings: findings.map((f) => f.message) });
     }
     if (over.length) {

@@ -4,7 +4,7 @@
 // y descuenta las ausencias injustificadas. NO calcula seguridad social, incapacidades,
 // prestaciones ni retenciones: eso lo liquida el sistema de nómina que recibe este dato.
 // El sueldo base se informa solo como referencia.
-import { COUNTRY_CODE } from "./config.ts";
+import { countryCodeOf } from "./config.ts";
 import { officialHolidays } from "./holidays.ts";
 
 export type Dated<T> = Array<{ from: string; value: T }>;
@@ -23,6 +23,8 @@ export type HoursPayParams = {
   extraHolidays: string[];
   /** Desfase local respecto de UTC en minutos (Colombia: -300). */
   offsetMin: number;
+  /** País de la tienda. Sin él, los festivos salen de NEXT_PUBLIC_APP_COUNTRY. */
+  countryCode?: string | null;
 };
 
 const LEGAL_DEFAULTS_CO: Omit<HoursPayParams, "extraHolidays" | "offsetMin"> = {
@@ -54,7 +56,12 @@ const LEGAL_DEFAULTS_CR: typeof LEGAL_DEFAULTS_CO = {
   nocturnaFin: 5 * 60,
 };
 
-export const LEGAL_DEFAULTS: Omit<HoursPayParams, "extraHolidays" | "offsetMin"> = COUNTRY_CODE === "CR" ? LEGAL_DEFAULTS_CR : LEGAL_DEFAULTS_CO;
+/** Parámetros legales del país. Sin código (o con uno aún sin módulo) usa el país del ambiente. */
+export function legalDefaultsFor(countryCode?: string | null): Omit<HoursPayParams, "extraHolidays" | "offsetMin" | "countryCode"> {
+  return countryCodeOf(countryCode) === "CR" ? LEGAL_DEFAULTS_CR : LEGAL_DEFAULTS_CO;
+}
+
+export const LEGAL_DEFAULTS: Omit<HoursPayParams, "extraHolidays" | "offsetMin" | "countryCode"> = legalDefaultsFor();
 
 // Dominical y festivo van por separado: Siesa los recibe con códigos distintos (006/007 y 008/009).
 // Un festivo que cae en domingo cuenta como festivo.
@@ -162,7 +169,7 @@ export function hoursToPay(input: HoursPayInput, params: HoursPayParams): HoursP
     const year = Number(date.slice(0, 4));
     let set = holidayCache.get(year);
     if (!set) {
-      set = new Set([...officialHolidays(year), ...params.extraHolidays]);
+      set = new Set([...officialHolidays(year, params.countryCode), ...params.extraHolidays]);
       holidayCache.set(year, set);
     }
     if (set.has(date)) return "fest";

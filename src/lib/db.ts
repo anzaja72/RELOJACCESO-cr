@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Database from "better-sqlite3";
 import { ulid } from "ulidx";
-import { TERMINAL_ONLINE_MS, TIMEZONE, UTC_OFFSET } from "@/lib/config";
+import { isIanaTimeZone, regionFor, TERMINAL_ONLINE_MS, TIMEZONE, UTC_OFFSET } from "@/lib/config";
 import { dispatchWebhook } from "@/lib/webhook";
 import type {
   AttendanceRow,
@@ -34,6 +34,7 @@ const globalForDb = globalThis as unknown as {
   __bioV3?: boolean;
   __bioV4?: boolean;
   __bioStores?: boolean;
+  __bioCountries?: boolean;
 };
 
 function createDb() {
@@ -55,12 +56,16 @@ function createDb() {
 export function getDb() {
   if (!globalForDb.__bioDb) {
     globalForDb.__bioDb = createDb();
-  } else if (!globalForDb.__bioV3 || !globalForDb.__bioV4 || !globalForDb.__bioStores) {
-    migrateV3(globalForDb.__bioDb);
-    migrateV4(globalForDb.__bioDb);
-    migrateStores(globalForDb.__bioDb);
-    globalForDb.__bioV3 = true;
-    globalForDb.__bioStores = true;
+  } else {
+    if (!globalForDb.__bioV3 || !globalForDb.__bioV4 || !globalForDb.__bioStores) {
+      migrateV3(globalForDb.__bioDb);
+      migrateV4(globalForDb.__bioDb);
+      migrateStores(globalForDb.__bioDb);
+      globalForDb.__bioV3 = true;
+      globalForDb.__bioStores = true;
+    }
+    // Un proceso que ya tenía la base abierta (recarga) también recibe la columna de zona horaria.
+    if (!globalForDb.__bioCountries) ensureCountryTimezones(globalForDb.__bioDb);
   }
   return globalForDb.__bioDb;
 }
@@ -311,12 +316,14 @@ function migrateV2(db: Database.Database) {
     db.exec("ALTER TABLE punches ADD COLUMN novelty TEXT");
   }
 
+  ensureCountryTimezones(db);
   const country = db.prepare("SELECT COUNT(*) as n FROM countries").get() as { n: number };
   if (country.n === 0) {
-    db.prepare("INSERT INTO countries (id, code, name) VALUES (?,?,?)").run(
+    db.prepare("INSERT INTO countries (id, code, name, timezone) VALUES (?,?,?,?)").run(
       "cty_co",
       "CO",
       "Colombia",
+      "America/Bogota",
     );
     db.prepare("INSERT INTO zones (id, country_id, code, name) VALUES (?,?,?,?)").run(
       "zone_andina",
@@ -622,6 +629,69 @@ const slug = (text: string) =>
     .replace(/^_+|_+$/g, "")
     .slice(0, 40) || "x";
 
+/**
+ * Zona horaria por país. Idempotente: en una base vieja agrega la columna y rellena
+ * CO/CR (o el país del ambiente) solo donde aún no hay zona. No pisa un valor ya guardado.
+ */
+export function ensureCountryTimezones(db: Database.Database) {
+  if (!hasColumn(db, "countries", "timezone")) {
+    db.exec("ALTER TABLE countries ADD COLUMN timezone TEXT");
+  }
+  const pending = db.prepare("SELECT id, code FROM countries WHERE timezone IS NULL OR timezone = ''").all() as Array<{
+    id: string;
+    code: string;
+  }>;
+  const set = db.prepare("UPDATE countries SET timezone = ? WHERE id = ?");
+  for (const row of pending) set.run(regionFor(row.code).timezone, row.id);
+  globalForDb.__bioCountries = true;
+}
+
+export type Country = { id: string; code: string; name: string; timezone: string };
+
+function assertCountryFields(code: string, name: string, timezone: string) {
+  if (!/^[A-Z]{2}$/.test(code)) throw new Error("El código debe ser ISO de 2 letras (ej. CO, CR)");
+  if (!name || name.length > 60) throw new Error("El nombre del país es obligatorio (máx. 60 caracteres)");
+  if (!isIanaTimeZone(timezone)) throw new Error("Zona horaria IANA no válida (ej. America/Bogota)");
+}
+
+/** Crea un país. El código ISO y el nombre son únicos. */
+export function createCountry(input: { code: string; name: string; timezone: string; by: string }): Country {
+  const db = getDb();
+  const code = input.code.trim().toUpperCase();
+  const name = input.name.trim();
+  const timezone = input.timezone.trim();
+  assertCountryFields(code, name, timezone);
+  if (db.prepare("SELECT 1 FROM countries WHERE code = ?").get(code)) throw new Error("Ya existe un país con ese código");
+  if (db.prepare("SELECT 1 FROM countries WHERE lower(name) = lower(?)").get(name)) throw new Error("Ya existe un país con ese nombre");
+  let id = `cty_${code.toLowerCase()}`;
+  if (db.prepare("SELECT 1 FROM countries WHERE id = ?").get(id)) id = `${id}_${ulid().slice(-6).toLowerCase()}`;
+  db.prepare("INSERT INTO countries (id, code, name, timezone) VALUES (?,?,?,?)").run(id, code, name, timezone);
+  recordEvent(db, "country.created", { id, code, name, timezone, by: input.by });
+  return { id, code, name, timezone };
+}
+
+/** Edita código, nombre o zona horaria. Devuelve null si el país no existe. */
+export function updateCountry(
+  id: string,
+  patch: { code?: string; name?: string; timezone?: string },
+  by: string,
+): Country | null {
+  const db = getDb();
+  const current = db.prepare("SELECT id, code, name, timezone FROM countries WHERE id = ?").get(id) as Country | undefined;
+  if (!current) return null;
+  const code = patch.code == null ? current.code : patch.code.trim().toUpperCase();
+  const name = patch.name == null ? current.name : patch.name.trim();
+  const timezone = patch.timezone == null ? current.timezone : patch.timezone.trim();
+  assertCountryFields(code, name, timezone);
+  if (db.prepare("SELECT 1 FROM countries WHERE code = ? AND id <> ?").get(code, id)) throw new Error("Ya existe un país con ese código");
+  if (db.prepare("SELECT 1 FROM countries WHERE lower(name) = lower(?) AND id <> ?").get(name, id)) {
+    throw new Error("Ya existe un país con ese nombre");
+  }
+  db.prepare("UPDATE countries SET code = ?, name = ?, timezone = ? WHERE id = ?").run(code, name, timezone, id);
+  recordEvent(db, "country.updated", { id, code, name, timezone, by });
+  return { id, code, name, timezone };
+}
+
 /** Crea una región (zona) dentro de un país. Error si el país no existe o el nombre ya está en uso. */
 export function createZone(input: { name: string; countryId: string; by: string }) {
   const db = getDb();
@@ -641,7 +711,7 @@ export function createZone(input: { name: string; countryId: string; by: string 
 }
 
 /** Crea una sede. El código es único y se guarda en mayúsculas. */
-export function createSite(input: { code: string; name: string; city: string; zoneId: string; by: string }) {
+export function createSite(input: { code: string; name: string; city: string; zoneId: string; timezone?: string; by: string }) {
   const db = getDb();
   const code = input.code.trim().toUpperCase();
   const name = input.name.trim();
@@ -653,12 +723,17 @@ export function createSite(input: { code: string; name: string; city: string; zo
     | { id: string; country_id: string }
     | undefined;
   if (!zone) throw new Error("Región no encontrada");
+  const country = db.prepare("SELECT timezone FROM countries WHERE id = ?").get(zone.country_id) as
+    | { timezone: string | null }
+    | undefined;
+  const timezone = (input.timezone?.trim() || country?.timezone || TIMEZONE).trim();
+  if (!isIanaTimeZone(timezone)) throw new Error("Zona horaria IANA no válida (ej. America/Bogota)");
   if (db.prepare("SELECT 1 FROM sites WHERE code = ?").get(code)) throw new Error("Ya existe una sede con ese código");
   const id = `site_${slug(code)}`;
   if (db.prepare("SELECT 1 FROM sites WHERE id = ?").get(id)) throw new Error("Ya existe una sede con ese identificador");
   db.prepare(
     "INSERT INTO sites (id, code, name, city, timezone, country_id, zone_id) VALUES (?,?,?,?,?,?,?)",
-  ).run(id, code, name, city, TIMEZONE, zone.country_id, zone.id);
+  ).run(id, code, name, city, timezone, zone.country_id, zone.id);
   recordEvent(db, "site.created", { id, code, name, siteId: id, zoneId: zone.id, by: input.by });
   return getSiteByCode(id)!;
 }
@@ -666,7 +741,7 @@ export function createSite(input: { code: string; name: string; city: string; zo
 /** Cambia nombre, ciudad o región de una sede. El código no cambia: lo usan tablets y reportes. */
 export function updateSite(
   id: string,
-  patch: { name?: string; city?: string; zoneId?: string },
+  patch: { name?: string; city?: string; zoneId?: string; timezone?: string },
   by: string,
 ) {
   const db = getDb();
@@ -678,6 +753,12 @@ export function updateSite(
   if (!city || city.length > 60) throw new Error("La ciudad es obligatoria (máx. 60 caracteres)");
   let zoneId = site.zoneId ?? null;
   let countryId = site.countryId ?? null;
+  let timezone = site.timezone;
+  if (patch.timezone != null) {
+    const next = patch.timezone.trim();
+    if (!isIanaTimeZone(next)) throw new Error("Zona horaria IANA no válida (ej. America/Bogota)");
+    timezone = next;
+  }
   if (patch.zoneId && patch.zoneId !== zoneId) {
     const zone = db.prepare("SELECT id, country_id FROM zones WHERE id = ?").get(patch.zoneId) as
       | { id: string; country_id: string }
@@ -686,14 +767,15 @@ export function updateSite(
     zoneId = zone.id;
     countryId = zone.country_id;
   }
-  db.prepare("UPDATE sites SET name = ?, city = ?, zone_id = ?, country_id = ? WHERE id = ?").run(
+  db.prepare("UPDATE sites SET name = ?, city = ?, timezone = ?, zone_id = ?, country_id = ? WHERE id = ?").run(
     name,
     city,
+    timezone,
     zoneId,
     countryId,
     site.id,
   );
-  recordEvent(db, "site.updated", { id: site.id, siteId: site.id, name, city, zoneId, by });
+  recordEvent(db, "site.updated", { id: site.id, siteId: site.id, name, city, zoneId, timezone, by });
   return getSiteByCode(site.id)!;
 }
 

@@ -13,6 +13,8 @@ import { useSessionRole } from "@/lib/use-session";
 import { ROLE_LABEL, scopeLabel, type CountryRow, type ZoneRow } from "@/lib/scope-label";
 import type { Employee, Site, Terminal } from "@/lib/types";
 
+const TIMEZONES = ["America/Bogota", "America/Costa_Rica", "America/Panama", "America/Guayaquil", "America/Lima", "America/Mexico_City"];
+
 type Data = {
   sites: Site[];
   zones: ZoneRow[];
@@ -39,8 +41,9 @@ export default function StructurePage() {
   const [status, setStatus] = useState<string | null>(null);
   const role = useSessionRole();
   const [zoneForm, setZoneForm] = useState({ name: "", countryId: "" });
-  const [siteForm, setSiteForm] = useState({ code: "", name: "", city: "", zoneId: "" });
-  const [editing, setEditing] = useState<{ id: string; name: string; city: string; zoneId: string } | null>(null);
+  const [siteForm, setSiteForm] = useState({ code: "", name: "", city: "", zoneId: "", timezone: "" });
+  const [editing, setEditing] = useState<{ id: string; name: string; city: string; zoneId: string; timezone: string } | null>(null);
+  const [tzTouched, setTzTouched] = useState(false);
   // Diseño «Tiendas» (dic-2026): tabla con filtros, panel de horarios y alta guiada en tres pasos.
   const [zoneF, setZoneF] = useState("");
   const [cityF, setCityF] = useState("");
@@ -52,6 +55,8 @@ export default function StructurePage() {
   // Horario vigente hoy de cada tienda (por día de la semana, 7-dic-2026).
   const [weekHours, setWeekHours] = useState<Awaited<ReturnType<typeof stores.currentSiteHours>>["current"]>({});
   const [zoneOpen, setZoneOpen] = useState(false);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [countryForm, setCountryForm] = useState({ id: "", code: "", name: "", timezone: "America/Bogota" });
 
   const isSuper = role === "superadmin";
   const isApprover = isSuper || role === "zone_manager" || role === "site_manager";
@@ -100,6 +105,14 @@ export default function StructurePage() {
   // Las revocadas ya no pueden marcar: no se muestran ni cuentan.
   const tabletsOf = (siteId: string) => data?.terminals.filter((t) => t.siteId === siteId && !t.revoked) ?? [];
   const zoneName = (id?: string | null) => data?.zones.find((z) => z.id === id)?.name ?? "—";
+  const timezoneOfZone = (zoneId: string) => {
+    const zone = data?.zones.find((z) => z.id === zoneId);
+    return data?.countries.find((c) => c.id === zone?.country_id)?.timezone || "";
+  };
+  const zoneLabel = (z: ZoneRow) => {
+    const country = data?.countries.find((c) => c.id === z.country_id);
+    return country?.name ? `${z.name} · ${country.name}` : z.name;
+  };
   const q = query.trim().toLowerCase();
   const sites = (data?.sites ?? []).filter(
     (s) =>
@@ -126,7 +139,9 @@ export default function StructurePage() {
   }
 
   function openWizard() {
-    setSiteForm({ code: "", name: "", city: "", zoneId: zoneF || data?.zones[0]?.id || "" });
+    const zoneId = zoneF || data?.zones[0]?.id || "";
+    setTzTouched(false);
+    setSiteForm({ code: "", name: "", city: "", zoneId, timezone: timezoneOfZone(zoneId) });
     setExtra({ opensHm: "", closesHm: "", tablet: "" });
     setStep(1);
     setWizard(true);
@@ -161,7 +176,7 @@ export default function StructurePage() {
           Región
           <select className="native-select" value={zoneF} onChange={(e) => { setZoneF(e.target.value); setCityF(""); }}>
             <option value="">Todas las regiones</option>
-            {data?.zones.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}
+            {data?.zones.map((z) => <option key={z.id} value={z.id}>{zoneLabel(z)}</option>)}
           </select>
         </label>
         <label>
@@ -180,6 +195,9 @@ export default function StructurePage() {
         </Button>
         {isSuper && (
           <>
+            <Button variant="outline" onClick={() => { setCountryForm({ id: "", code: "", name: "", timezone: "America/Bogota" }); setCountryOpen(true); }}>
+              <Plus className="size-4" /> Nuevo país
+            </Button>
             <Button variant="outline" onClick={() => setZoneOpen(true)}>
               <Plus className="size-4" /> Región
             </Button>
@@ -218,15 +236,30 @@ export default function StructurePage() {
                         <div className="form" style={{ minWidth: 240 }}>
                           <Input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} aria-label="Nombre de la sede" />
                           <Input value={editing.city} onChange={(e) => setEditing({ ...editing, city: e.target.value })} aria-label="Ciudad" />
-                          <select className="native-select" value={editing.zoneId} onChange={(e) => setEditing({ ...editing, zoneId: e.target.value })} aria-label="Región">
-                            {data?.zones.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}
+                          <select
+                            className="native-select"
+                            value={editing.zoneId}
+                            onChange={(e) => {
+                              const zoneId = e.target.value;
+                              setEditing({ ...editing, zoneId, timezone: tzTouched ? editing.timezone : timezoneOfZone(zoneId) || editing.timezone });
+                            }}
+                            aria-label="Región"
+                          >
+                            {data?.zones.map((z) => <option key={z.id} value={z.id}>{zoneLabel(z)}</option>)}
                           </select>
+                          <Input
+                            value={editing.timezone}
+                            onChange={(e) => { setTzTouched(true); setEditing({ ...editing, timezone: e.target.value }); }}
+                            aria-label="Zona horaria"
+                            list="site-timezones"
+                            placeholder="America/Bogota"
+                          />
                           <div className="flex gap-2">
                             <Button
                               size="sm"
                               onClick={() =>
                                 void run(async () => {
-                                  await api.updateSite(editing.id, { name: editing.name, city: editing.city, zoneId: editing.zoneId });
+                                  await api.updateSite(editing.id, { name: editing.name, city: editing.city, zoneId: editing.zoneId, timezone: editing.timezone });
                                   setEditing(null);
                                 }, "Sede actualizada.")
                               }
@@ -289,7 +322,7 @@ export default function StructurePage() {
                           </Button>
                         )}
                         {isSuper && !isEditing && (
-                          <Button variant="outline" size="sm" onClick={() => setEditing({ id: site.id, name: site.name, city: site.city, zoneId: site.zoneId ?? "" })}>
+                          <Button variant="outline" size="sm" onClick={() => { setTzTouched(false); setEditing({ id: site.id, name: site.name, city: site.city, zoneId: site.zoneId ?? "", timezone: site.timezone }); }}>
                             <Pencil className="size-3.5" /> Editar
                           </Button>
                         )}
@@ -362,9 +395,65 @@ export default function StructurePage() {
         )}
         <p className="muted" style={{ marginTop: 8 }}>
           Superadmin y auditor ven todas las regiones; el gerente de zona, las sedes de su región; el gerente de sede y el operador, solo su sede.
-          Solo el superadmin agrega tiendas y tablets. Cada tablet se activa abriendo /kiosco en el propio equipo con el usuario kiosco de su tienda.
+          Solo el superadmin agrega países, regiones, tiendas y tablets. Cada tablet se activa abriendo /kiosco en el propio equipo con el usuario kiosco de su tienda.
         </p>
       </div>
+
+      <datalist id="site-timezones">
+        {TIMEZONES.map((tz) => <option key={tz} value={tz} />)}
+      </datalist>
+
+      {countryOpen && isSuper && data && (
+        <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label={countryForm.id ? "Editar país" : "Nuevo país"} onClick={() => setCountryOpen(false)}>
+          <div className="dialog-card" onClick={(e) => e.stopPropagation()}>
+            <h2>{countryForm.id ? "Editar país" : "Nuevo país"}</h2>
+            <p className="muted" style={{ marginBottom: 10 }}>El código ISO y el nombre no se pueden repetir. La zona horaria se propone al crear tiendas de sus regiones.</p>
+            {data.countries.length > 0 && (
+              <ul className="grid gap-1" style={{ marginBottom: 12 }}>
+                {data.countries.map((c) => (
+                  <li key={c.id} className="flex items-center justify-between gap-2">
+                    <span>{c.name}{c.code ? ` (${c.code})` : ""}{c.timezone ? ` · ${c.timezone}` : ""}</span>
+                    <button
+                      type="button"
+                      className="link-btn"
+                      onClick={() => setCountryForm({ id: c.id, code: c.code ?? "", name: c.name, timezone: c.timezone || "America/Bogota" })}
+                    >
+                      Editar
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Label>Código ISO</Label>
+            <Input value={countryForm.code} maxLength={2} onChange={(e) => setCountryForm({ ...countryForm, code: e.target.value.toUpperCase() })} placeholder="CR" />
+            <Label>Nombre</Label>
+            <Input value={countryForm.name} onChange={(e) => setCountryForm({ ...countryForm, name: e.target.value })} placeholder="Costa Rica" />
+            <Label>Zona horaria</Label>
+            <Input value={countryForm.timezone} onChange={(e) => setCountryForm({ ...countryForm, timezone: e.target.value })} list="site-timezones" placeholder="America/Costa_Rica" />
+            {error && <p className="err-text" role="alert">{error}</p>}
+            <div className="dialog-actions">
+              <Button variant="outline" onClick={() => setCountryOpen(false)}>Cancelar</Button>
+              {countryForm.id && (
+                <Button variant="outline" onClick={() => setCountryForm({ id: "", code: "", name: "", timezone: "America/Bogota" })}>Nuevo</Button>
+              )}
+              <Button
+                disabled={!/^[A-Za-z]{2}$/.test(countryForm.code.trim()) || !countryForm.name.trim() || !countryForm.timezone.trim()}
+                onClick={() =>
+                  void run(async () => {
+                    const body = { code: countryForm.code.trim(), name: countryForm.name.trim(), timezone: countryForm.timezone.trim() };
+                    if (countryForm.id) await api.updateCountry(countryForm.id, body);
+                    else await api.createCountry(body);
+                    setCountryForm({ id: "", code: "", name: "", timezone: "America/Bogota" });
+                    setCountryOpen(false);
+                  }, countryForm.id ? "País actualizado." : "País creado.")
+                }
+              >
+                {countryForm.id ? "Guardar país" : "Crear país"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {zoneOpen && isSuper && data && (
         <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label="Nueva región" onClick={() => setZoneOpen(false)}>
@@ -375,7 +464,9 @@ export default function StructurePage() {
             <Label>País</Label>
             <select className="native-select" value={zoneForm.countryId} onChange={(e) => setZoneForm({ ...zoneForm, countryId: e.target.value })}>
               <option value="">Elija un país</option>
-              {data.countries.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {data.countries.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}{c.code ? ` (${c.code})` : ""}{c.timezone ? ` · ${c.timezone}` : ""}</option>
+              ))}
             </select>
             <div className="dialog-actions">
               <Button variant="outline" onClick={() => setZoneOpen(false)}>Cancelar</Button>
@@ -425,10 +516,26 @@ export default function StructurePage() {
                     <label className="field"><span>Ciudad</span><Input value={siteForm.city} onChange={(e) => setSiteForm({ ...siteForm, city: e.target.value })} placeholder="Barranquilla" /></label>
                     <label className="field">
                       <span>Región</span>
-                      <select className="native-select" value={siteForm.zoneId} onChange={(e) => setSiteForm({ ...siteForm, zoneId: e.target.value })}>
+                      <select
+                        className="native-select"
+                        value={siteForm.zoneId}
+                        onChange={(e) => {
+                          const zoneId = e.target.value;
+                          setSiteForm({ ...siteForm, zoneId, timezone: tzTouched ? siteForm.timezone : timezoneOfZone(zoneId) || siteForm.timezone });
+                        }}
+                      >
                         <option value="">Elija una región</option>
-                        {data.zones.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}
+                        {data.zones.map((z) => <option key={z.id} value={z.id}>{zoneLabel(z)}</option>)}
                       </select>
+                    </label>
+                    <label className="field">
+                      <span>Zona horaria</span>
+                      <Input
+                        value={siteForm.timezone}
+                        onChange={(e) => { setTzTouched(true); setSiteForm({ ...siteForm, timezone: e.target.value }); }}
+                        list="site-timezones"
+                        placeholder="America/Bogota"
+                      />
                     </label>
                   </div>
                 </>

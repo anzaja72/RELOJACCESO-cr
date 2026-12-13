@@ -1,7 +1,7 @@
 // Cálculo de horas trabajadas y valores: ordinarias vs extra (diurna/nocturna/festiva).
 import type { Punch } from "./types";
-import { dayBoundsUtc, OFFSET_MIN, TIMEZONE, UTC_OFFSET } from "./config.ts";
-import { BUCKETS, hoursToPay, LEGAL_DEFAULTS, type Bucket } from "./payroll-co.ts";
+import { COUNTRY_CODE, dayBoundsFor, dayBoundsUtc, OFFSET_MIN, offsetMinAt, regionFor, TIMEZONE, UTC_OFFSET } from "./config.ts";
+import { BUCKETS, hoursToPay, legalDefaultsFor, type Bucket } from "./payroll-co.ts";
 
 export type DaySchedule = { startMin: number; endMin: number; breakMin: number };
 
@@ -41,9 +41,9 @@ export function hmToMin(hm: string) {
   return h * 60 + m;
 }
 
-function localSec(iso: string): number {
+function localSec(iso: string, timeZone = TIMEZONE): number {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: TIMEZONE,
+    timeZone,
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -55,8 +55,17 @@ function localSec(iso: string): number {
   return parts[0] * 3600 + parts[1] * 60 + parts[2];
 }
 
-function localDayOf(iso: string): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TIMEZONE }).format(new Date(iso));
+function localDayOf(iso: string, timeZone = TIMEZONE): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date(iso));
+}
+
+/** Reloj y desfase de la tienda. Sin país, coinciden con el ambiente. */
+function clockFor(countryCode?: string | null, timeZone?: string | null) {
+  const region = regionFor(countryCode);
+  const tz = timeZone || region.timezone;
+  const offsetMin = tz === TIMEZONE ? OFFSET_MIN : tz === region.timezone ? region.offsetMin : offsetMinAt(tz);
+  const foreign = (countryCode === "CO" || countryCode === "CR") && countryCode !== COUNTRY_CODE;
+  return { timeZone: tz, offsetMin, countryCode: region.code, foreign, legal: legalDefaultsFor(countryCode) };
 }
 
 function weekKey(day: string): string {
@@ -74,19 +83,19 @@ function weekKey(day: string): string {
  */
 export const ROUND_HALF_FROM_MIN = 20;
 export const ROUND_UP_FROM_MIN = 50;
-const OFFSET_MS = OFFSET_MIN * 60_000;
 
-export function roundMarkIso(iso: string): string {
-  const local = Date.parse(iso) + OFFSET_MS;
+export function roundMarkIso(iso: string, offsetMin = OFFSET_MIN): string {
+  const offsetMs = offsetMin * 60_000;
+  const local = Date.parse(iso) + offsetMs;
   const hourStart = Math.floor(local / 3600_000) * 3600_000;
   const minute = Math.floor((local - hourStart) / 60_000);
   const add = minute < ROUND_HALF_FROM_MIN ? 0 : minute < ROUND_UP_FROM_MIN ? 30 : 60;
-  return new Date(hourStart + add * 60_000 - OFFSET_MS).toISOString();
+  return new Date(hourStart + add * 60_000 - offsetMs).toISOString();
 }
 
 /** Las mismas marcas con la hora redondeada (la marca original no cambia en la base). */
-export function roundPunches<T extends { capturedAt: string }>(punches: T[]): T[] {
-  return punches.map((p) => ({ ...p, capturedAt: roundMarkIso(p.capturedAt) }));
+export function roundPunches<T extends { capturedAt: string }>(punches: T[], offsetMin = OFFSET_MIN): T[] {
+  return punches.map((p) => ({ ...p, capturedAt: roundMarkIso(p.capturedAt, offsetMin) }));
 }
 
 export type ShiftBuild = {
@@ -111,7 +120,8 @@ const MAX_SHIFT_MS = 16 * 3600_000;
  * `cappedIntervals` lo corta al fin de la jornada programada. Antes se contaba hasta la siguiente
  * entrada, que suele ser al día siguiente, e inflaba las horas extra.
  */
-export function buildShifts(punches: Punch[], opts: { assumedBreakMin?: (day: string) => number } = {}): ShiftBuild {
+export function buildShifts(punches: Punch[], opts: { assumedBreakMin?: (day: string) => number; timeZone?: string } = {}): ShiftBuild {
+  const tz = opts.timeZone || TIMEZONE;
   const sorted = [...punches]
     .filter((p) => p.decision === "matched" || p.decision === "queued")
     .filter((p) => p.type === "IN" || p.type === "OUT" || p.type === "BREAK_START" || p.type === "BREAK_END")
@@ -125,7 +135,7 @@ export function buildShifts(punches: Punch[], opts: { assumedBreakMin?: (day: st
     if (p.type === "IN") {
       if (start) out.intervals.push({ from: start, to: null, day: shiftDay ?? undefined });
       start = p.capturedAt;
-      shiftDay = localDayOf(p.capturedAt);
+      shiftDay = localDayOf(p.capturedAt, tz);
       breakStart = null;
     } else if (p.type === "BREAK_START" && start && !breakStart) {
       out.intervals.push({ from: start, to: p.capturedAt, day: shiftDay ?? undefined });
@@ -139,7 +149,7 @@ export function buildShifts(punches: Punch[], opts: { assumedBreakMin?: (day: st
       if (start && Date.parse(p.capturedAt) - Date.parse(start) > MAX_SHIFT_MS) {
         // Salida de otro día: la entrada quedó sin salida y esta salida no tiene entrada.
         out.intervals.push({ from: start, to: null, day: shiftDay ?? undefined });
-        out.missingInDays.add(localDayOf(p.capturedAt));
+        out.missingInDays.add(localDayOf(p.capturedAt, tz));
       } else if (start) {
         out.intervals.push({ from: start, to: p.capturedAt, day: shiftDay ?? undefined });
       } else if (breakStart && shiftDay) {
@@ -148,7 +158,7 @@ export function buildShifts(punches: Punch[], opts: { assumedBreakMin?: (day: st
         if (resume < p.capturedAt) out.intervals.push({ from: resume, to: p.capturedAt, day: shiftDay });
         out.assumedBreakDays.add(shiftDay);
       } else {
-        out.missingInDays.add(localDayOf(p.capturedAt));
+        out.missingInDays.add(localDayOf(p.capturedAt, tz));
       }
       start = null;
       breakStart = null;
@@ -171,16 +181,17 @@ export function workedIntervals(punches: Punch[]): Array<{ from: string; to: str
 export function cappedIntervals(
   intervals: Array<{ from: string; to: string | null; day?: string }>,
   scheduleFor: (day: string) => DaySchedule | null,
+  timeZone = TIMEZONE,
 ): Array<{ from: string; to: string; day?: string }> {
   return intervals.map((iv) => {
     if (iv.to) return { from: iv.from, to: iv.to, day: iv.day };
-    const day = iv.day ?? localDayOf(iv.from);
+    const day = iv.day ?? localDayOf(iv.from, timeZone);
     const sched = scheduleFor(day);
-    const { from: dayStart } = dayBoundsUtc(day);
+    const { from: dayStart } = dayBoundsFor(day, timeZone);
     if (!sched) return { from: iv.from, to: iv.from, day };
     let capMs = new Date(dayStart).getTime() + sched.endMin * 60_000;
     // Turno nocturno (end antes que start): el corte es al día siguiente.
-    if (sched.endMin < sched.startMin && localSec(iv.from) >= sched.startMin * 60) {
+    if (sched.endMin < sched.startMin && localSec(iv.from, timeZone) >= sched.startMin * 60) {
       capMs += 86_400_000;
     }
     const cap = new Date(capMs).toISOString();
@@ -270,11 +281,16 @@ export function periodHours(input: {
   months: string[];
   extraHolidays: string[];
   inRange?: (day: string) => boolean;
+  /** País de la tienda (CO, CR, …). Sin él, valen las reglas del ambiente. */
+  countryCode?: string | null;
+  /** Zona IANA de la tienda. Sin ella, la del país o la del ambiente. */
+  timeZone?: string | null;
 }) {
   const { scheduleFor } = input;
-  const rounded = roundPunches(input.punches);
-  const built = buildShifts(rounded, { assumedBreakMin: (day) => scheduleFor(day)?.breakMin ?? 0 });
-  const intervals = cappedIntervals(built.intervals, scheduleFor).filter((iv) => !input.inRange || input.inRange(iv.day ?? localDayOf(iv.from)));
+  const clock = clockFor(input.countryCode, input.timeZone);
+  const rounded = roundPunches(input.punches, clock.offsetMin);
+  const built = buildShifts(rounded, { assumedBreakMin: (day) => scheduleFor(day)?.breakMin ?? 0, timeZone: clock.timeZone });
+  const intervals = cappedIntervals(built.intervals, scheduleFor, clock.timeZone).filter((iv) => !input.inRange || input.inRange(iv.day ?? localDayOf(iv.from, clock.timeZone)));
   const hours = Object.fromEntries(BUCKETS.map((b) => [b, 0])) as Record<Bucket, number>;
   const hoursByDay: Record<string, Record<Bucket, number>> = {};
   const minutesByDay: Record<string, number> = {};
@@ -288,7 +304,7 @@ export function periodHours(input: {
         monthlySalary: 0,
         weeklyHours: 0,
       },
-      { ...LEGAL_DEFAULTS, extraHolidays: input.extraHolidays, offsetMin: OFFSET_MIN },
+      { ...clock.legal, extraHolidays: input.extraHolidays, offsetMin: clock.offsetMin, countryCode: clock.countryCode },
     );
     for (const b of BUCKETS) hours[b] = Math.round((hours[b] + pay.hours[b]) * 100) / 100;
     Object.assign(hoursByDay, pay.hoursByDay);
@@ -305,10 +321,24 @@ export function summarizeMonth(input: {
   contract: { monthlySalary: number; weeklyHours: number } | null;
   cfg: PayCfg;
   unjustifiedAbsenceDays?: number;
+  countryCode?: string | null;
+  timeZone?: string | null;
 }): MonthPayroll {
   const { month, cfg, scheduleFor } = input;
-  const built = buildShifts(roundPunches(input.punches), { assumedBreakMin: (day) => scheduleFor(day)?.breakMin ?? 0 });
-  const intervals = cappedIntervals(built.intervals, scheduleFor);
+  const clock = clockFor(input.countryCode, input.timeZone);
+  const built = buildShifts(roundPunches(input.punches, clock.offsetMin), { assumedBreakMin: (day) => scheduleFor(day)?.breakMin ?? 0, timeZone: clock.timeZone });
+  const intervals = cappedIntervals(built.intervals, scheduleFor, clock.timeZone);
+  // Los ajustes globales (multiplicadores, ventana nocturna) son del país del ambiente.
+  // Una tienda de otro país conserva sus parámetros legales.
+  const tuned = clock.foreign
+    ? clock.legal
+    : {
+        ...clock.legal,
+        extraDiurna: Math.max(0, cfg.multDay - 1),
+        extraNocturna: Math.max(0, cfg.multNight - 1),
+        nocturnaInicio: [{ from: "0000-01-01", value: cfg.nightStartMin }],
+        nocturnaFin: cfg.nightEndMin,
+      };
   const pay = hoursToPay(
     {
       month,
@@ -321,13 +351,10 @@ export function summarizeMonth(input: {
       unjustifiedAbsenceDays: input.unjustifiedAbsenceDays,
     },
     {
-      ...LEGAL_DEFAULTS,
-      extraDiurna: Math.max(0, cfg.multDay - 1),
-      extraNocturna: Math.max(0, cfg.multNight - 1),
-      nocturnaInicio: [{ from: "0000-01-01", value: cfg.nightStartMin }],
-      nocturnaFin: cfg.nightEndMin,
+      ...tuned,
       extraHolidays: cfg.holidays,
-      offsetMin: OFFSET_MIN,
+      offsetMin: clock.offsetMin,
+      countryCode: clock.countryCode,
     },
   );
   const weeklyHours: Record<string, number> = {};
