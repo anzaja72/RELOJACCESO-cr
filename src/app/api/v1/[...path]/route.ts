@@ -65,8 +65,10 @@ import {
   createTerminal,
   TerminalUnavailableError,
   createEmployee,
+  createCountry,
   createSite,
   createZone,
+  updateCountry,
   updateSite,
   employeePunchableAtSite,
   getDb,
@@ -566,6 +568,12 @@ async function handleGet(request: Request, parts: string[]) {
     const actor = readActor(request);
     const sites = actor ? listSitesScoped(scopeOf(actor)) : listSites();
     return json({ sites, countries: listCountries(), zones: listZones() }, 200, request);
+  }
+
+  if (route === "countries") {
+    const actor = requireActor(request);
+    if (isResponse(actor)) return actor;
+    return json({ countries: listCountries() }, 200, request);
   }
 
   return json({ error: "Ruta no encontrada", code: "NOT_FOUND", path: route }, 404, request);
@@ -1157,7 +1165,24 @@ async function handlePost(request: Request, parts: string[]) {
     return json({ id }, 201, request);
   }
 
-  // Estructura (regiones y sedes): solo el superadmin la cambia.
+  // Estructura (países, regiones y sedes): solo el superadmin la cambia.
+  if (route === "countries") {
+    const actor = requireSuperadmin(request);
+    if (isResponse(actor)) return actor;
+    const body = await parseJson<{ code?: string; name?: string; timezone?: string }>(request);
+    try {
+      const country = createCountry({
+        code: body.code ?? "",
+        name: body.name ?? "",
+        timezone: body.timezone ?? "",
+        by: actor.email,
+      });
+      return json({ country }, 201, request);
+    } catch (error) {
+      return badRequest(error instanceof Error ? error.message : "No se pudo crear", { code: "VALIDATION" }, request);
+    }
+  }
+
   if (route === "zones") {
     const actor = requireSuperadmin(request);
     if (isResponse(actor)) return actor;
@@ -1173,13 +1198,14 @@ async function handlePost(request: Request, parts: string[]) {
   if (route === "sites") {
     const actor = requireSuperadmin(request);
     if (isResponse(actor)) return actor;
-    const body = await parseJson<{ code?: string; name?: string; city?: string; zoneId?: string }>(request);
+    const body = await parseJson<{ code?: string; name?: string; city?: string; zoneId?: string; timezone?: string }>(request);
     try {
       const site = createSite({
         code: body.code ?? "",
         name: body.name ?? "",
         city: body.city ?? "",
         zoneId: body.zoneId ?? "",
+        timezone: body.timezone,
         by: actor.email,
       });
       return json({ site }, 201, request);
@@ -1273,10 +1299,22 @@ async function handlePatch(request: Request, parts: string[]) {
       return serverError(error, request);
     }
   }
+  if (parts[0] === "countries" && parts[1] && parts.length === 2) {
+    const actor = requireSuperadmin(request);
+    if (isResponse(actor)) return actor;
+    const body = await parseJson<{ code?: string; name?: string; timezone?: string }>(request);
+    try {
+      const country = updateCountry(parts[1], body, actor.email);
+      if (!country) return json({ error: "No encontrado", code: "NOT_FOUND" }, 404, request);
+      return json({ country }, 200, request);
+    } catch (error) {
+      return badRequest(error instanceof Error ? error.message : "No se pudo guardar", { code: "VALIDATION" }, request);
+    }
+  }
   if (parts[0] === "sites" && parts[1] && parts.length === 2) {
     const actor = requireSuperadmin(request);
     if (isResponse(actor)) return actor;
-    const body = await parseJson<{ name?: string; city?: string; zoneId?: string }>(request);
+    const body = await parseJson<{ name?: string; city?: string; zoneId?: string; timezone?: string }>(request);
     try {
       const site = updateSite(parts[1], body, actor.email);
       if (!site) return json({ error: "No encontrada", code: "NOT_FOUND" }, 404, request);

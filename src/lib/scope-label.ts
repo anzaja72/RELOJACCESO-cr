@@ -12,7 +12,7 @@ export const ROLE_LABEL: Record<SessionUser["role"], string> = {
 };
 
 export type ZoneRow = { id: string; name: string; country_id: string };
-export type CountryRow = { id: string; name: string };
+export type CountryRow = { id: string; code?: string; name: string; timezone?: string | null };
 
 /** Frase corta con lo que el usuario puede ver: "Región Andina · 1 sede". */
 export function scopeLabel(user: SessionUser, sites: Site[], zones: ZoneRow[]) {

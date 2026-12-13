@@ -12,7 +12,7 @@ import {
   upsertPunch,
 } from "@/lib/db";
 import { officialHolidays as holidaysOfYear } from "@/lib/holidays";
-import { insertAlert, payrollCfg, siteIdsForScope } from "@/lib/db-ops";
+import { insertAlert, listCountries, payrollCfg, siteIdsForScope } from "@/lib/db-ops";
 import { periodHours } from "@/lib/payroll";
 import { BUCKET_LABEL, BUCKETS, type Bucket } from "@/lib/payroll-co";
 import { can, type Permission } from "@/lib/permissions";
@@ -1557,13 +1557,13 @@ const MARK_SLOT: Record<string, keyof PayrollDay["marks"]> = { IN: "in", BREAK_S
  * Marcas de cada jornada, asignadas al día en que empezó (un turno nocturno lleva su salida de madrugada al día
  * anterior). Guarda la primera marca de cada tipo y, para la salida, la última.
  */
-function marksByShiftDay(punches: Punch[]) {
+function marksByShiftDay(punches: Punch[], timeZone = TIMEZONE) {
   const out = new Map<string, PayrollDay["marks"]>();
   let current: string | null = null;
   for (const p of [...punches].sort((a, b) => a.capturedAt.localeCompare(b.capturedAt))) {
     const slot = MARK_SLOT[p.type];
     if (!slot) continue;
-    const local = localDateTime(p.capturedAt, TIMEZONE_CO);
+    const local = localDateTime(p.capturedAt, timeZone);
     if (p.type === "IN" || !current) current = local.date;
     const day = out.get(current) ?? { in: null, breakOut: null, breakIn: null, out: null };
     if (slot === "out" || !day[slot]) day[slot] = local.hm;
@@ -1572,7 +1572,6 @@ function marksByShiftDay(punches: Punch[]) {
   }
   return out;
 }
-const TIMEZONE_CO = TIMEZONE;
 
 /** Horas trabajadas de un período (máx. 31 días) por categoría de nómina, tardanzas, almuerzos, ausencias y novedades. Sin salarios ni valores. */
 export function payrollHours(
@@ -1597,14 +1596,19 @@ export function payrollHours(
   const cfg = payrollCfg();
   const holidays = new Set(cfg.holidays);
   const inRange = (d: string) => d >= from && d <= to;
-  const holidayYears = new Map<number, Set<string>>();
-  const officialHolidays = (d: string) => {
-    const y = Number(d.slice(0, 4));
-    if (!holidayYears.has(y)) holidayYears.set(y, new Set(holidaysOfYear(y)));
-    return holidayYears.get(y)!;
+  const countryCodeById = new Map(listCountries().map((c) => [c.id, c.code]));
+  const holidayYears = new Map<string, Set<string>>();
+  const officialHolidays = (d: string, countryCode?: string | null) => {
+    const key = `${countryCode ?? ""}:${d.slice(0, 4)}`;
+    let set = holidayYears.get(key);
+    if (!set) {
+      set = new Set(holidaysOfYear(Number(d.slice(0, 4)), countryCode));
+      holidayYears.set(key, set);
+    }
+    return set;
   };
-  const kindOf = (d: string): PayrollDay["dayKind"] => {
-    if (holidays.has(d) || officialHolidays(d).has(d)) return "festivo";
+  const kindOf = (d: string, countryCode?: string | null): PayrollDay["dayKind"] => {
+    if (holidays.has(d) || officialHolidays(d, countryCode).has(d)) return "festivo";
     return new Date(`${d}T12:00:00Z`).getUTCDay() === 0 ? "domingo" : "";
   };
 
@@ -1621,11 +1625,14 @@ export function payrollHours(
       const c = cells.get(day);
       return c?.kind === "turno" && c.startHm && c.endHm ? { startMin: hmToMin(c.startHm), endMin: hmToMin(c.endHm), breakMin: c.lunchMin ?? 0 } : null;
     };
+    const site = sites.get(e.siteId);
+    const countryCode = site?.countryId ? countryCodeById.get(site.countryId) : undefined;
+    const tz = site?.timezone || TIMEZONE;
     const punches = listPunches({ employeeId: e.id, from: `${addDays(from, -1)}T00:00:00Z`, to: `${addDays(to, 2)}T12:00:00Z`, limit: 10000, order: "asc" }).filter(
       (p) => p.decision === "matched" || p.decision === "queued",
     );
     // Regla de nómina: cada marca se redondea a la media hora antes de calcular (ver `periodHours`).
-    const period = periodHours({ punches, scheduleFor, months, extraHolidays: cfg.holidays, inRange });
+    const period = periodHours({ punches, scheduleFor, months, extraHolidays: cfg.holidays, inRange, countryCode, timeZone: tz });
     const { hours, hoursByDay, rounded, built } = period;
     const lunchFor = (day: string) => scheduleFor(day)?.breakMin ?? 0;
     const workedDays = new Set(Object.entries(period.minutesByDay).filter(([, min]) => min > 0).map(([day]) => day));
@@ -1644,8 +1651,8 @@ export function payrollHours(
     const workedWithoutPlan = [...workedDays].filter((d) => inRange(d) && cells.get(d)?.kind !== "turno").sort();
 
     // Detalle por día para el archivo «cálculo detallado».
-    const original = marksByShiftDay(punches);
-    const roundedMarks = marksByShiftDay(rounded);
+    const original = marksByShiftDay(punches, tz);
+    const roundedMarks = marksByShiftDay(rounded, tz);
     const detail: PayrollDay[] = dates
       .filter((d) => original.has(d) || cells.has(d) || hoursByDay[d])
       .map((d) => {
@@ -1666,7 +1673,7 @@ export function payrollHours(
         if (lateMin > 0) notes.push(`Llegó ${lateMin} min tarde`);
         return {
           date: d,
-          dayKind: kindOf(d),
+          dayKind: kindOf(d, countryCode),
           planned:
             c?.kind === "turno"
               ? `${c.startHm}–${c.endHm}${c.lunchMin ? ` · almuerzo ${c.lunchMin} min` : ""}`

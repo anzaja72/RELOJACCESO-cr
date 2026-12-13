@@ -4,10 +4,10 @@ import { getDb, listEmployees, listPunches, listSites, listTerminals, recordEven
 import { daysOfMonth, hmToMin, summarizeMonth, type DaySchedule, type PayCfg } from "@/lib/payroll";
 import { supervisorPin } from "@/lib/secrets";
 import { verifyChain, type ChainRow } from "@/lib/integrity";
-import { DEFAULT_RULES, type LaborRules } from "@/lib/labor";
+import { rulesForCountry, type LaborRules } from "@/lib/labor";
 import { hashPassword, verifyPassword, type Role, type SessionUser } from "@/lib/session";
 import type { Employee, Punch } from "@/lib/types";
-import { TIMEZONE, dayBoundsUtc, localNoon } from "@/lib/config";
+import { COUNTRY_CODE, TIMEZONE, dayBoundsUtc, localNoon } from "@/lib/config";
 import { postSigned } from "@/lib/webhook";
 
 export type UserRow = {
@@ -24,7 +24,12 @@ export type UserRow = {
 };
 
 export function listCountries() {
-  return getDb().prepare("SELECT * FROM countries ORDER BY name").all();
+  return getDb().prepare("SELECT * FROM countries ORDER BY name").all() as Array<{
+    id: string;
+    code: string;
+    name: string;
+    timezone: string | null;
+  }>;
 }
 
 export function listZones(countryId?: string) {
@@ -778,11 +783,12 @@ export function reportDashboard(input: {
     s.lateDays += r.lateDays;
     siteAgg.set(r.employee.siteId, s);
   }
-  const siteNames = new Map(listSites().map((s) => [s.id, s.name]));
+  const siteById = new Map(listSites().map((s) => [s.id, s]));
+  const countryCodeById = new Map(listCountries().map((c) => [c.id, c.code]));
   const sitesByPunct = [...siteAgg.values()]
     .map((s) => ({
       ...s,
-      name: siteNames.get(s.siteId) ?? s.siteId,
+      name: siteById.get(s.siteId)?.name ?? s.siteId,
       avgLateMin: Math.round((s.lateMin / s.presentDays) * 10) / 10,
     }))
     .sort((a, b) => a.avgLateMin - b.avgLateMin || a.lateDays - b.lateDays);
@@ -793,7 +799,8 @@ export function reportDashboard(input: {
   const lastDay = daysOfMonth(month).at(-1) ?? firstDay;
   const punches = punchesBetween(
     new Date(new Date(dayBoundsUtc(firstDay).from).getTime() - 86_400_000).toISOString(),
-    dayBoundsUtc(lastDay).to,
+    // Dos horas de más: una tienda de otro huso (Costa Rica vs Colombia) cierra el día más tarde.
+    new Date(new Date(dayBoundsUtc(lastDay).to).getTime() + 2 * 3_600_000).toISOString(),
   );
   const shifts = new Map(listShifts().map((s) => [String((s as Record<string, unknown>).id), s as Record<string, unknown>]));
   const contracts = new Map(
@@ -815,6 +822,7 @@ export function reportDashboard(input: {
   const payroll = employees.map((e) => {
     const contract = contracts.get(e.id);
     const empSched = schedByEmp.get(e.id);
+    const site = siteById.get(e.siteId);
     const summary = summarizeMonth({
       month,
       punches: punches.filter((p) => p.employeeId === e.id),
@@ -824,13 +832,15 @@ export function reportDashboard(input: {
         : null,
       cfg,
       unjustifiedAbsenceDays: perEmp.get(e.id)?.unjustified ?? 0,
+      countryCode: site?.countryId ? countryCodeById.get(site.countryId) : undefined,
+      timeZone: site?.timezone,
     });
     return {
       employeeId: e.id,
       name: e.name,
       code: e.code,
       siteId: e.siteId,
-      siteName: siteNames.get(e.siteId) ?? e.siteId,
+      siteName: site?.name ?? e.siteId,
       hasContract: Boolean(contract),
       currency: String(contract?.currency ?? "COP"),
       ...summary,
@@ -979,17 +989,23 @@ export function dumpMasters(siteIds?: string[] | null, opts?: { includeUsers?: b
   };
 }
 
-/** Límites de jornada: configurables en settings, con los valores por defecto de labor.ts. */
-export function laborRules(): LaborRules {
+/**
+ * Límites de jornada. Los ajustes globales aplican al país del ambiente.
+ * Un país distinto (la tienda de Costa Rica en una instancia de Colombia, o al revés) usa sus topes legales.
+ */
+export function laborRules(countryCode?: string | null): LaborRules {
+  const base = rulesForCountry(countryCode);
+  const foreign = (countryCode === "CO" || countryCode === "CR") && countryCode !== COUNTRY_CODE;
+  if (foreign) return base;
   const num = (key: string, fallback: number) => {
     const n = Number(getSetting(key));
     return Number.isFinite(n) && n > 0 ? n : fallback;
   };
   return {
-    maxDailyHours: num("labor_max_daily_hours", DEFAULT_RULES.maxDailyHours),
+    maxDailyHours: num("labor_max_daily_hours", base.maxDailyHours),
     // Una sola regla semanal: "max_weekly_hours" (la de Ajustes); la clave labor_* queda por compatibilidad.
-    maxWeeklyHours: num("max_weekly_hours", num("labor_max_weekly_hours", DEFAULT_RULES.maxWeeklyHours)),
-    restEveryDays: DEFAULT_RULES.restEveryDays,
+    maxWeeklyHours: num("max_weekly_hours", num("labor_max_weekly_hours", base.maxWeeklyHours)),
+    restEveryDays: base.restEveryDays,
   };
 }
 
